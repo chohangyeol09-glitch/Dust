@@ -3,10 +3,12 @@
 #include "GameScene.h"
 #include "TitleScene.h"
 #include "CollisionManager.h"
+#include "NKTScene.h"
 void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"Game");
 	RegisterScene<TitleScene>(L"Title");
+	RegisterScene<NKTScene>(L"NKT");
 
 	LoadScene(L"Title");
 }
@@ -77,7 +79,7 @@ void SceneManager::Flush()
 	if (m_nextScene == nullptr)
 		return;
 
-	//GET_SINGLE(CollisionManager)->Clear();
+	GET_SINGLE(CollisionManager)->Clear();
 	if (m_curScene != nullptr)
 		m_curScene->Release();
 

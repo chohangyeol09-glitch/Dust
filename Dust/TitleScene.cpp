@@ -8,6 +8,8 @@ void TitleScene::OnUpdate()
 {
 	if (GET_KEYDOWN(Key::ENTER))
 		GET_SINGLE(SceneManager)->LoadScene(L"Game");
+	if (GET_KEYDOWN(Key::N))
+		GET_SINGLE(SceneManager)->LoadScene(L"NKT");
 }
 
 void TitleScene::OnRender(HDC hdc)

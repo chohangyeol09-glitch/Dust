@@ -50,6 +50,9 @@
     <Filter Include="Engine\06.Component\Physics">
       <UniqueIdentifier>{9268f860-db64-48a5-8b7f-770c428eaa93}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\NKT">
+      <UniqueIdentifier>{3f1c2a7e-8d4b-4c6e-9a51-2b7d0e6f4c18}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -209,5 +212,31 @@
       <Filter>Engine\06.Component\Physics</Filter>
     </ClCompile>
     <ClCompile Include="TitleScene.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NKTScene.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClInclude Include="TestBox.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClInclude Include="TestBall.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClInclude Include="MousePusher.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClCompile Include="NKTScene.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="TestBox.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="TestBall.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="MousePusher.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
