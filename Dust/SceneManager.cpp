@@ -1,12 +1,12 @@
 #include "pch.h"
 #include "SceneManager.h"
-//#include "GameScene.h"
-//#include "TitleScene.h"
-//#include "CollisionManager.h"
+#include "GameScene.h"
+#include "TitleScene.h"
+#include "CollisionManager.h"
 void SceneManager::Init()
 {
-	//RegisterScene<GameScene>(L"Game");
-	//RegisterScene<TitleScene>(L"Title");
+	RegisterScene<GameScene>(L"Game");
+	RegisterScene<TitleScene>(L"Title");
 
 	LoadScene(L"Title");
 }
