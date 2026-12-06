@@ -5,6 +5,7 @@ const DustInfo DUST_INFOS[] =
 {
 	{ "일반 먼지",     20.f,  24.f,     1.f,  1,    BrushType::NormalDust },
 };
+
 static_assert(std::size(DUST_INFOS) == (size_t)DustType::END,
 	"DUST_INFOS에 안 들어간 먼지가 있음");
 

@@ -18,6 +18,12 @@ constexpr float RESULT_H = 180.f;
 constexpr float EXIT_W = 120.f;       
 constexpr float EXIT_H = 36.f;        
 constexpr float EXIT_FROM_BOTTOM = 30.f;
+constexpr float HUD_Y = 20.f;      
+constexpr float HUD_W = 120.f;     
+constexpr float HUD_H = 24.f;      
+constexpr BYTE  HUD_ALPHA = 200;   
+constexpr float TIME_W = 150.f;
+constexpr float TIME_MARGIN = 8.f; 
 
 void GameScene::Init()
 {
@@ -47,7 +53,21 @@ void GameScene::OnRender(HDC hdc)
 		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, 120 }, { WINDOW_WIDTH, 36 },
 			L"능력 선택", RGB(255, 255, 255));
 	}
+
+	if (m_round != nullptr && m_state != GameState::Result)
+	{
+		wstring hud = std::format(L"{} / {}", GET_SINGLE(GameManager)->GetRoundScore(), m_round->targetValue);
+		Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2, HUD_Y }, { HUD_W, HUD_H }, RGB(255, 255, 255), HUD_ALPHA);
+		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, HUD_Y }, { HUD_W, HUD_H }, hud);
+	}
+
+	int seconds = std::max(0, (int)std::ceil(m_timeLeft));
+	wstring timeText = std::format(L"남은 시간 {}초", seconds);
+	Vec2 timePos{ TIME_MARGIN + TIME_W / 2.f, HUD_Y };
+	Utils::DrawAlpha(hdc, timePos, { TIME_W, HUD_H }, RGB(255, 255, 255), HUD_ALPHA);
+	Utils::DrawTextColorBox(hdc, timePos, { TIME_W, HUD_H }, timeText);
 }
+
 
 void GameScene::CreateWalls()
 {
@@ -171,6 +191,7 @@ void GameScene::EndRound()
 
 	if (gm->IsLastRound())
 	{
+		gm->MarkStageCleared(gm->GetStageIndex());
 		ShowResult(L"스테이지 클리어");
 		gm->ResetRun();
 		return;

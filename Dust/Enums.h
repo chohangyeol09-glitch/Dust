@@ -22,6 +22,7 @@ enum class BrushType
 	NormalDust,  
 	Button,      
 	ButtonHover, 
+	ButtonLocked,
 	END
 };
 

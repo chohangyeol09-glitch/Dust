@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "ResultPanel.h"
 
-constexpr BYTE  DIM_ALPHA = 150; 
+constexpr BYTE  ALPHA = 150; 
 constexpr float TITLE_Y = 32.f;  
 constexpr float LINE_Y = 74.f;   
 constexpr float LINE_OFFSET = 26.f; 
@@ -10,7 +10,7 @@ constexpr float TEXT_HEIGHT = 24.f;
 void ResultPanel::Render(HDC hdc)
 {
 	Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 }, { WINDOW_WIDTH, WINDOW_HEIGHT },
-		RGB(0, 0, 0), DIM_ALPHA);
+		RGB(0, 0, 0), ALPHA);
 
 	Vec2 pos = GetPos();
 	Vec2 size = GetSize();

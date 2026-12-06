@@ -3,15 +3,15 @@
 
 bool ResourceManager::Init()
 {
+	RegisterBrushes();
+	RegisterPens();
 	wchar_t pathBuf[MAX_PATH] = {};
 	GetModuleFileName(nullptr, pathBuf, MAX_PATH);
 	fs::path parentPath = fs::path(pathBuf).parent_path();
 	m_resPath = parentPath.parent_path() / L"build" / L"Resource";
-	if(!fs::exists(m_resPath))
+	if (!fs::exists(m_resPath))
 		return false;
 	RegisterTextures();
-	RegisterBrushes();
-	RegisterPens();
 	return true;
 }
 
@@ -24,6 +24,7 @@ void ResourceManager::RegisterBrushes()
 	m_brushes[(int)BrushType::NormalDust] = ::CreateSolidBrush(RGB(45, 45, 45));
 	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
 	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
+	m_brushes[(int)BrushType::ButtonLocked] = ::CreateSolidBrush(RGB(180, 180, 180));
 }
 
 void ResourceManager::RegisterPens()

@@ -50,3 +50,10 @@ void GameManager::AddMoney(int amount)
 	m_money += amount;
 	m_runMoney += amount;
 }
+
+bool GameManager::IsStageUnlocked(int stageIndex) const
+{
+	if (stageIndex < 0 || stageIndex >= StageData::GetStageCount())
+		return false;
+	return stageIndex == 0 || IsStageCleared(stageIndex - 1);
+}
