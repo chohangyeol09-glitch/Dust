@@ -18,7 +18,6 @@ void TitleScene::Init()
 
 void TitleScene::OnUpdate()
 {
-	// NKT 테스트 씬 진입 (master에서 추가된 기능)
 	if (GET_KEYDOWN(Key::N))
 		GET_SINGLE(SceneManager)->LoadScene(L"NKT");
 }
