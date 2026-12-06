@@ -14,16 +14,24 @@ bool ResourceManager::Init()
 	RegisterPens();
 	return true;
 }
+
 void ResourceManager::RegisterBrushes()
 {
 	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
 	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
+	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(255, 255, 255));
+	m_brushes[(int)BrushType::Wall] = ::CreateSolidBrush(RGB(120, 120, 120));
+	m_brushes[(int)BrushType::NormalDust] = ::CreateSolidBrush(RGB(45, 45, 45));
+	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
+	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
 }
 
 void ResourceManager::RegisterPens()
 {
 	m_pens[(int)PenType::Green] = ::CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
+	m_pens[(int)PenType::Black] = ::CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
+	m_pens[(int)PenType::ButtonHover] = ::CreatePen(PS_SOLID, 2, RGB(230, 120, 0));
 }
 
 void ResourceManager::Release()

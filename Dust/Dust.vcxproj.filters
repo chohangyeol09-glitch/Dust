@@ -139,7 +139,28 @@
     <ClInclude Include="Rigidbody.h">
       <Filter>Engine\06.Component\Physics</Filter>
     </ClInclude>
-    <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="GameManager.h">
+      <Filter>Engine\02.Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="Random.h">
+      <Filter>Engine\01.Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Dust.h" />
+    <ClInclude Include="Wall.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h" />
+    <ClInclude Include="TitleScene.h">
+      <Filter>Engine\04.Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Structs.h">
+      <Filter>Engine\99.Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="DustData.h" />
+    <ClInclude Include="ResultPanel.h" />
+    <ClInclude Include="StageData.h">
+      <Filter>Game</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -211,7 +232,22 @@
     <ClCompile Include="Rigidbody.cpp">
       <Filter>Engine\06.Component\Physics</Filter>
     </ClCompile>
-    <ClCompile Include="TitleScene.cpp" />
+    <ClCompile Include="GameManager.cpp">
+      <Filter>Engine\02.Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="Dust.cpp" />
+    <ClCompile Include="Wall.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>Engine\04.Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="DustData.cpp" />
+    <ClCompile Include="ResultPanel.cpp" />
+    <ClCompile Include="StageData.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

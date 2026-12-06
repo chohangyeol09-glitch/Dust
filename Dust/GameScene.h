@@ -1,14 +1,34 @@
 #pragma once
 #include "Scene.h"
+struct RoundInfo;
+class Button;
+class ResultPanel;
+
 class GameScene : public Scene
 {
 public:
-	// Scene을(를) 통해 상속됨
 	void Init() override;
 protected:
 	void OnUpdate() override;
 	void OnRender(HDC hdc) override;
 private:
-	float m_fade = 1.f;
+	void CreateWalls();
+	void CreateWall(Vec2 pos, Vec2 size);
+	void CreateAbilityButtons();
+	void CreateResultUI();
+	void StartRound();
+	void UpdatePlaying();
+	void UpdateCheatKey();
+	void EndRound();
+	void ShowResult(const wstring& title);
+	void OnAbilitySelected(int abilityId);
+	Vec2 GetRandomSpawnPos(float radius) const;
+private:
+	static constexpr int ABILITY_COUNT = 3;
+	GameState m_state = GameState::Playing;
+	const RoundInfo* m_round = nullptr;   
+	float m_timeLeft = 0.f;               
+	Button* m_abilityButtons[ABILITY_COUNT] = {}; 
+	ResultPanel* m_resultPanel = nullptr; 
+	Button* m_exitButton = nullptr;       
 };
-

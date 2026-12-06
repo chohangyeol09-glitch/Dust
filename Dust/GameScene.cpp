@@ -1,33 +1,219 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "GameScene.h"
 #include "SceneManager.h"
 #include "CollisionManager.h"
-// 템플릿 메서드
-void GameScene::OnUpdate()
-{
-	m_fade = std::max(0.f, m_fade - fDT / 0.5f);
-	if (GET_KEYDOWN(Key::C))
-		Time::HitStop(0.1f);
-	Time::SetScale(GET_KEY(Key::V) ? 0.5f : 1.f);
-	// 게임씬만의 update
-	if (GET_KEYDOWN(Key::ESC))
-		GET_SINGLE(SceneManager)->LoadScene(L"Title");
-}
-void GameScene::OnRender(HDC hdc)
-{
-	// 게임씬만의 render
-	if (m_fade > 0.f)
-		Utils::DrawAlpha(hdc,
-			{ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 },
-			{ WINDOW_WIDTH, WINDOW_HEIGHT },
-			RGB(0, 0, 0), (BYTE)(m_fade * 255.f)); // 0 ~ 255
-}
+#include "GameManager.h"
+#include "StageData.h"
+#include "DustData.h"    
+#include "Dust.h"
+#include "Wall.h"
+#include "Button.h"
+#include "ResultPanel.h"
+#include "Random.h"
+
+constexpr float WALL_THICK = 64.f;    
+constexpr float SPAWN_MARGIN = 4.f;   
+constexpr float RESULT_W = 280.f;     
+constexpr float RESULT_H = 180.f;     
+constexpr float EXIT_W = 120.f;       
+constexpr float EXIT_H = 36.f;        
+constexpr float EXIT_FROM_BOTTOM = 30.f;
 
 void GameScene::Init()
 {
-	auto* cm = GET_SINGLE(CollisionManager);
+	m_state = GameState::Playing;
+	m_round = nullptr;
+	m_timeLeft = 0.f;
 
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Wall, Layer::Dust, true);
+
+	CreateWalls();
+	CreateAbilityButtons();
+	CreateResultUI();
+	StartRound();
 }
 
+void GameScene::OnUpdate()
+{
+	if (m_state == GameState::Playing)
+		UpdatePlaying();
+}
 
+void GameScene::OnRender(HDC hdc)
+{
+	if (m_state == GameState::SelectAbility)
+	{
+		Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2, 120 }, { WINDOW_WIDTH, 36 }, RGB(0, 0, 0), 150);
+		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, 120 }, { WINDOW_WIDTH, 36 },
+			L"능력 선택", RGB(255, 255, 255));
+	}
+}
 
+void GameScene::CreateWalls()
+{
+	const float w = (float)WINDOW_WIDTH;
+	const float h = (float)WINDOW_HEIGHT;
+	const float half = WALL_THICK / 2.f;
+	CreateWall({ w / 2.f, -half }, { w + WALL_THICK * 2.f, WALL_THICK });   
+	CreateWall({ w / 2.f, h + half }, { w + WALL_THICK * 2.f, WALL_THICK }); 
+	CreateWall({ -half, h / 2.f }, { WALL_THICK, h + WALL_THICK * 2.f });   
+	CreateWall({ w + half, h / 2.f }, { WALL_THICK, h + WALL_THICK * 2.f });
+}
+
+void GameScene::CreateWall(Vec2 pos, Vec2 size)
+{
+	Wall* wall = AddObject<Wall>(Layer::Wall);
+	wall->SetPos(pos);
+	wall->SetSize(size);
+}
+
+void GameScene::CreateAbilityButtons()
+{
+	for (int i = 0; i < ABILITY_COUNT; ++i)
+	{
+		int abilityId = i + 1; 
+		Button* button = AddObject<Button>(Layer::UI);
+		button->SetPos({ WINDOW_WIDTH / 2 + (i - 1) * 170, WINDOW_HEIGHT / 2 + 20 });
+		button->SetSize({ 140, 48 });
+		button->SetText(std::format(L"능력 {}", abilityId));
+		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
+		button->SetActive(false); 
+		m_abilityButtons[i] = button;
+	}
+}
+
+void GameScene::CreateResultUI()
+{
+	const Vec2 center{ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
+
+	m_resultPanel = AddObject<ResultPanel>(Layer::UI);
+	m_resultPanel->SetPos(center);
+	m_resultPanel->SetSize({ RESULT_W, RESULT_H });
+	m_resultPanel->SetActive(false);  
+
+	m_exitButton = AddObject<Button>(Layer::UI);
+	m_exitButton->SetPos({ center.x, center.y + RESULT_H / 2.f - EXIT_FROM_BOTTOM });
+	m_exitButton->SetSize({ EXIT_W, EXIT_H });
+	m_exitButton->SetZOrder(1);
+	m_exitButton->SetText(L"나가기");
+	m_exitButton->SetOnClick([]() { GET_SINGLE(SceneManager)->LoadScene(L"Title"); });
+	m_exitButton->SetActive(false);
+}
+
+void GameScene::StartRound()
+{
+	GameManager* gm = GET_SINGLE(GameManager);
+	m_round = gm->GetCurrentRoundInfo();
+	if (m_round == nullptr)
+	{
+		m_state = GameState::Result;
+		GET_SINGLE(SceneManager)->LoadScene(L"Title");
+		return;
+	}
+
+	gm->ResetRoundScore();
+	m_timeLeft = m_round->timeLimit;
+	m_state = GameState::Playing;
+	Time::SetScale(1.f);
+
+	for (const DustSpawnInfo spawn : m_round->spawns)
+	{
+		float radius = DustData::GetInfo(spawn.type).size / 2.f;
+		for (int i = 0; i < spawn.count; ++i)
+			Dust::Spawn(spawn.type, GetRandomSpawnPos(radius));
+	}
+}
+
+void GameScene::UpdatePlaying()
+{
+	UpdateCheatKey();
+	m_timeLeft -= fDT;
+	if (m_timeLeft <= 0.f || Dust::GetAliveCount() == 0)
+		EndRound();
+}
+
+void GameScene::UpdateCheatKey()
+{
+	if (GET_KEYDOWN(Key::F2))
+	{
+		vector<Dust*> targets = Dust::GetAll();   
+		for (Dust* dust : targets)
+			dust->Catch();
+	}
+	if (GET_KEYDOWN(Key::F3))
+	{
+		for (Dust* dust : Dust::GetAll())
+		{
+			if (dust->IsDead())
+				continue;
+			dust->Catch();
+			break;
+		}
+	}
+	if (GET_KEYDOWN(Key::F4))
+		m_timeLeft = 0.f;
+}
+
+void GameScene::EndRound()
+{
+	GameManager* gm = GET_SINGLE(GameManager);
+	int score = gm->GetRoundScore();
+	int targetValue = m_round->targetValue;
+
+	Time::SetScale(0.f);
+
+	if (score < targetValue)
+	{
+		ShowResult(L"실패"); 
+		gm->ResetRun();
+		return;
+	}
+
+	if (gm->IsLastRound())
+	{
+		ShowResult(L"스테이지 클리어");
+		gm->ResetRun();
+		return;
+	}
+
+	m_state = GameState::SelectAbility;
+	for (Button* button : m_abilityButtons)
+		button->SetActive(true);
+}
+
+void GameScene::ShowResult(const wstring& title)
+{
+	GameManager* gm = GET_SINGLE(GameManager);
+	m_state = GameState::Result;
+	m_resultPanel->SetTitle(title);
+	m_resultPanel->SetLines({
+		std::format(L"진행한 라운드: {} / {}", gm->GetRoundIndex() + 1, gm->GetRoundCount()),
+		std::format(L"획득한 골드: {}", gm->GetRunMoney()),
+		});
+	m_resultPanel->SetActive(true);
+	m_exitButton->SetActive(true);
+}
+
+void GameScene::OnAbilitySelected(int abilityId)
+{
+	if (m_state != GameState::SelectAbility)
+		return;
+
+	GameManager* gm = GET_SINGLE(GameManager);
+	gm->AddAbility(abilityId);
+
+	for (Button* button : m_abilityButtons)
+		button->SetActive(false);
+
+	for (Dust* dust : Dust::GetAll())
+		dust->Destroy();
+
+	gm->NextRound();
+	StartRound();
+}
+
+Vec2 GameScene::GetRandomSpawnPos(float radius) const
+{
+	float gap = radius + SPAWN_MARGIN;
+	return { Random::Range(gap, WINDOW_WIDTH - gap), Random::Range(gap, WINDOW_HEIGHT - gap) };
+}
