@@ -15,10 +15,12 @@ void NKTScene::Init()
 
 	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
+	//쓰레받기
 	DustPan* box = AddObject<DustPan>(Layer::BackGround);
 	box->SetPos(center);
 	box->SetSize({ 64, 64 });
 
+	//벽
 	auto addWall = [this](Vec2 pos, Vec2 size)
 		{
 			TestBox* wall = AddObject<TestBox>(Layer::BackGround);
@@ -33,10 +35,12 @@ void NKTScene::Init()
 	addWall({ -T / 2, H / 2 },    { T, H + T * 2 });
 	addWall({ W + T / 2, H / 2 }, { T, H + T * 2 });
 
-	TestBall* ball = AddObject<TestBall>(Layer::Default);
-	ball->SetPos(center + Vec2{ -150, 0 });
-	ball->SetSize({ 32, 32 });
+	//먼지
+	TestBall* dust = AddObject<TestBall>(Layer::Default);
+	dust->SetPos(center + Vec2{ -150, 0 });
+	dust->SetSize({ 32, 32 });
 
+	//빗자루
 	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
 	pusher->SetPos(Input::GetMousePos());
 	pusher->SetSize({ 24, 24 });

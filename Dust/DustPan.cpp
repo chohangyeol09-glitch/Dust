@@ -17,7 +17,7 @@ void DustPan::OnCollisionStay(Collider* other)
 
 	Vec2 diff = ball->GetPos() - GetPos();
 	Vec2 half = GetSize() / 2;
-	if (std::fabs(diff.x) < half.x && std::fabs(diff.y) < half.y)
+	if (std::abs(diff.x) < half.x && std::abs(diff.y) < half.y)
 	{
 		if (!ball->IsLocked())
 			ball->Lock(GetPos());

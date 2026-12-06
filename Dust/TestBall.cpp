@@ -7,8 +7,8 @@ TestBall::TestBall()
 {
 	m_rb = AddComponent<Rigidbody>();
 	m_rb->SetUseGravity(false);
-	m_rb->SetAirDrag(1.5f);//공기저항
-	m_rb->SetBounce(0.6f);//튕기는거
+	//m_rb->SetAirDrag(1.5f);//공기저항
+	//m_rb->SetBounce(0.6f);//튕기는거
 	m_rb->SetMaxVelocity({ 800.f, 800.f });
 
 	AddComponent<CircleCollider>();
