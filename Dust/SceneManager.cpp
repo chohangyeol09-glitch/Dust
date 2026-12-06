@@ -3,10 +3,12 @@
 #include "GameScene.h"
 #include "TitleScene.h"
 #include "CollisionManager.h"
+#include "NKTScene.h"
 void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"Game");
 	RegisterScene<TitleScene>(L"Title");
+	RegisterScene<NKTScene>(L"NKT");
 
 	LoadScene(L"Title");
 }

@@ -159,12 +159,15 @@
     <ClInclude Include="Collider.h" />
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="Defines.h" />
+    <ClInclude Include="DustPan.h" />
     <ClInclude Include="Dust.h" />
     <ClInclude Include="DustData.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="MousePusher.h" />
+    <ClInclude Include="NKTScene.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Random.h" />
     <ClInclude Include="Resource.h" />
@@ -173,6 +176,8 @@
     <ClInclude Include="StageData.h" />
     <ClInclude Include="Structs.h" />
     <ClInclude Include="targetver.h" />
+    <ClInclude Include="TestBall.h" />
+    <ClInclude Include="TestBox.h" />
     <ClInclude Include="Core.h" />
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="Wall.h" />
@@ -198,10 +203,13 @@
     <ClCompile Include="CircleCollider.cpp" />
     <ClCompile Include="Collider.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
+    <ClCompile Include="DustPan.cpp" />
     <ClCompile Include="Dust.cpp" />
     <ClCompile Include="DustData.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="MousePusher.cpp" />
+    <ClCompile Include="NKTScene.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -210,6 +218,8 @@
     <ClCompile Include="Core.cpp" />
     <ClCompile Include="ResultPanel.cpp" />
     <ClCompile Include="Rigidbody.cpp" />
+    <ClCompile Include="TestBall.cpp" />
+    <ClCompile Include="TestBox.cpp" />
     <ClCompile Include="StageData.cpp" />
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Wall.cpp" />

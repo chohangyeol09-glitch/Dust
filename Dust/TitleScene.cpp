@@ -16,6 +16,13 @@ void TitleScene::Init()
 		});
 }
 
+void TitleScene::OnUpdate()
+{
+	// NKT 테스트 씬 진입 (master에서 추가된 기능)
+	if (GET_KEYDOWN(Key::N))
+		GET_SINGLE(SceneManager)->LoadScene(L"NKT");
+}
+
 void TitleScene::OnRender(HDC hdc)
 {
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 - 50 }, { WINDOW_WIDTH, 60 },

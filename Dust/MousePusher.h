@@ -1,0 +1,17 @@
+﻿#pragma once
+#include "Object.h"
+class Rigidbody;
+class CircleCollider;
+//마우스 따라다니는 테스트용 충돌 원
+class MousePusher : 
+	public Object
+{
+public:
+	MousePusher();
+	void Update() override;
+	void Render(HDC hdc) override;
+private:
+	Rigidbody* m_rb = nullptr;
+	CircleCollider* m_collider = nullptr;
+	bool m_holding = false;
+};
