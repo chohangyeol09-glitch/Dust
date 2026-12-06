@@ -18,6 +18,7 @@
 #include<crtdbg.h>
 #include<filesystem>
 #include<functional>
+#include<random>
 namespace fs = std::filesystem;
 // 디버깅용 콘솔창
 #ifdef _DEBUG
@@ -47,6 +48,7 @@ using std::wstring;
 #include "Time.h"
 #include "Input.h"
 #include "Enums.h"
+#include "Structs.h"
 #include "GDISelector.h"
 
 // 정적 라이브러리
