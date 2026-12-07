@@ -25,6 +25,7 @@ void ResourceManager::RegisterBrushes()
 	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
 	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
 	m_brushes[(int)BrushType::ButtonLocked] = ::CreateSolidBrush(RGB(180, 180, 180));
+	// [TODO A-6] FastDust/HeavyDust/SplitterDust/Orange 宏矾矫 积己
 }
 
 void ResourceManager::RegisterPens()
@@ -33,6 +34,7 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 	m_pens[(int)PenType::Black] = ::CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
 	m_pens[(int)PenType::ButtonHover] = ::CreatePen(PS_SOLID, 2, RGB(230, 120, 0));
+	// [TODO B-6] Link/LinkActive 奇 积己
 }
 
 void ResourceManager::Release()

@@ -10,6 +10,7 @@ MousePusher::MousePusher()
 
 	m_collider = AddComponent<CircleCollider>();
 	m_collider->SetTrigger(true);
+	// [TODO B-4] 크기 = GetStat(StatType::PushRadius) * 2 로 SetSize (#include "GameManager.h")
 }
 
 void MousePusher::Update()

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "GameManager.h"
 #include "StageData.h"
+// [TODO B-3] #include "UpgradeData.h" 추가, 파일 끝에 강화 함수 구현
 
 void GameManager::StartRun(int stageIndex)
 {
