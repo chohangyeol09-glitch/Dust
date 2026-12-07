@@ -25,6 +25,10 @@ void ResourceManager::RegisterBrushes()
 	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
 	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
 	m_brushes[(int)BrushType::ButtonLocked] = ::CreateSolidBrush(RGB(180, 180, 180));
+	m_brushes[(int)BrushType::FastDust] = ::CreateSolidBrush(RGB(150, 150, 150));
+	m_brushes[(int)BrushType::HeavyDust] = ::CreateSolidBrush(RGB(230, 130, 40));
+	m_brushes[(int)BrushType::SplitterDust] = ::CreateSolidBrush(RGB(240, 140, 200));
+	m_brushes[(int)BrushType::Orange] = ::CreateSolidBrush(RGB(255, 170, 60));
 }
 
 void ResourceManager::RegisterPens()
@@ -33,6 +37,8 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 	m_pens[(int)PenType::Black] = ::CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
 	m_pens[(int)PenType::ButtonHover] = ::CreatePen(PS_SOLID, 2, RGB(230, 120, 0));
+	m_pens[(int)PenType::Link] = ::CreatePen(PS_SOLID, 2, RGB(150, 150, 150));
+	m_pens[(int)PenType::LinkActive] = ::CreatePen(PS_SOLID, 3, RGB(230, 120, 0));
 }
 
 void ResourceManager::Release()

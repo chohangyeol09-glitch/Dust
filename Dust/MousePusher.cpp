@@ -2,6 +2,7 @@
 #include "MousePusher.h"
 #include "Rigidbody.h"
 #include "CircleCollider.h"
+#include "GameManager.h"
 
 MousePusher::MousePusher()
 {
@@ -10,6 +11,10 @@ MousePusher::MousePusher()
 
 	m_collider = AddComponent<CircleCollider>();
 	m_collider->SetTrigger(true);
+
+	// 강화된 밀기 반경 (기본 12 = 지름 24)
+	float radius = GET_SINGLE(GameManager)->GetStat(StatType::PushRadius);
+	SetSize({ radius * 2.f, radius * 2.f });
 }
 
 void MousePusher::Update()
