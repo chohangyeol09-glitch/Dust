@@ -38,9 +38,12 @@ void NKTScene::Init()
 	addWall({ W + T / 2, H / 2 }, { T, H + T * 2 });
 
 	//먼지
-	TestBall* dust = AddObject<TestBall>(Layer::Default);
-	dust->SetPos(center + Vec2{ -150, 0 });
-	dust->SetSize({ 32, 32 });
+	for (int i = 0; i < 6; ++i)
+	{
+		TestBall* dust = AddObject<TestBall>(Layer::Default);
+		dust->SetPos(center + Vec2{ -150 - 40 * i, 0 });
+		dust->SetSize({ 32, 32 });
+	}
 
 	//빗자루
 	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);

@@ -12,7 +12,13 @@ TestBall::TestBall()
 	//m_rb->SetBounce(0.6f);//튕기는거
 	m_rb->SetMaxVelocity({ 800.f, 800.f });
 
-	AddComponent<CircleCollider>();
+	m_collider = AddComponent<CircleCollider>();
+}
+
+void TestBall::FixedUpdate(float dt)
+{
+	if (IsLocked())
+		KeepInsidePan();
 }
 
 void TestBall::Render(HDC hdc)
@@ -26,14 +32,14 @@ void TestBall::Lock(DustPan* pan)
 {
 	m_pan = pan;
 	m_rb->SetVelocity({0,0});
-
+	m_collider->SetRadius(10.f);
 	SetLayer(Layer::Dust);
 	KeepInsidePan();
 }
 
 bool TestBall::IsLocked() const
 {
-	return m_locked;
+	return m_pan != nullptr;
 }
 
 void TestBall::KeepInsidePan()
