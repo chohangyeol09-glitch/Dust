@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "StageData.h"
 
-// [TODO A-5] 2스테이지: Normal+Fast+Heavy, 3스테이지: Splitter 까지 섞기
 const vector<StageInfo> STAGES =
 {
 	{{

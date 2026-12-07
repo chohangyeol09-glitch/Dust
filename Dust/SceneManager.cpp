@@ -4,13 +4,11 @@
 #include "TitleScene.h"
 #include "CollisionManager.h"
 #include "NKTScene.h"
-// [TODO B-1] #include "UpgradeScene.h"
 void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"Game");
 	RegisterScene<TitleScene>(L"Title");
 	RegisterScene<NKTScene>(L"NKT");
-	// [TODO B-1] RegisterScene<UpgradeScene>(L"Upgrade");
 
 	LoadScene(L"Title");
 }

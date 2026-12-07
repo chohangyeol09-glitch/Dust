@@ -6,7 +6,6 @@
 #include "GameManager.h"
 #include "DustData.h"
 #include "Random.h"
-// [TODO A-4] #include "Animator.h" 추가, SPLIT_SPEED 상수 추가
 
 constexpr float DUST_AIR_DRAG = 3.f;      
 constexpr float DUST_MAX_SPEED = 1000.f;  
@@ -53,7 +52,6 @@ void Dust::Setup(DustType type)
 	m_info = &DustData::GetInfo(type);
 	SetSize({ m_info->size, m_info->size });
 	m_rigidbody->SetMass(m_info->mass);
-	// [TODO A-4] m_effectTimer = m_info->effectDelay; SetupAnimation(); 호출
 	ChangeDirection();
 }
 
@@ -62,12 +60,10 @@ void Dust::Update()
 	m_turnTimer -= fDT;
 	if (m_turnTimer <= 0.f)
 		ChangeDirection();
-	// [TODO A-4] effect 가 None 이 아니면 m_effectTimer 감소 -> 0 이하면 RunEffect()
 }
 
 void Dust::FixedUpdate(float dt)
 {
-	// [TODO B-4] speed 에 GameManager::GetStat(StatType::DustSpeed) 곱하기
 	float force = m_info->speed * m_info->mass * DUST_AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 }
@@ -76,7 +72,6 @@ void Dust::Render(HDC hdc)
 {
 	Vec2 pos = GetPos();
 	float d = GetSize().x;
-	// [TODO A-4] m_useSprite 면 return (Animator 가 그림), 안 쓰는 pos, d 변수 정리
 	GDISelector body(hdc, m_info->brush);
 	Utils::DrawEllipse(hdc, pos, GetSize());
 }
@@ -88,11 +83,8 @@ void Dust::Catch()
 	Destroy();
 	GameManager* gm = GET_SINGLE(GameManager);
 	gm->AddScore(m_info->score);  
-	// [TODO B-4] 돈 = score * GetStat(StatType::MoneyMultiplier) (최소 1)
 	gm->AddMoney(m_info->score);  
 }
-
-// [TODO A-4] 여기에 SetupAnimation(), RunEffect(), Split() 구현 추가
 
 void Dust::ChangeDirection()
 {

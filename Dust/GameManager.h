@@ -27,7 +27,6 @@ public:
 	void MarkStageCleared(int stageIndex) { m_clearedStages.insert(stageIndex); }
 	bool IsStageCleared(int stageIndex) const { return m_clearedStages.contains(stageIndex); }
 	bool IsStageUnlocked(int stageIndex) const;   
-	// [TODO B-3] GetUpgradeLevel, IsUpgradeUnlocked, IsUpgradeMaxed, CanBuy, TryBuy, GetStat 선언
 
 private:
 	int m_stageIndex = -1;
@@ -37,5 +36,4 @@ private:
 	int m_money = 0;
 	int m_runMoney = 0;
 	std::set<int> m_clearedStages;
-	// [TODO B-3] vector<int> m_upgradeLevels; 추가 (ResetRun 에서 지우지 않음)
 };

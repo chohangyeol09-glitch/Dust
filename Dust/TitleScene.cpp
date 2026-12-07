@@ -27,7 +27,6 @@ void TitleScene::Init()
 				GET_SINGLE(SceneManager)->LoadScene(L"Game");
 			});
 	}
-	// [TODO B-1] "강화" 버튼 추가 -> LoadScene(L"Upgrade")
 }
 
 void TitleScene::OnUpdate()
@@ -40,5 +39,4 @@ void TitleScene::OnRender(HDC hdc)
 {
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 - 50 }, { WINDOW_WIDTH, 60 },
 		L"DUST");
-	// [TODO B-1] (선택) 오른쪽 위에 골드 표시
 }
