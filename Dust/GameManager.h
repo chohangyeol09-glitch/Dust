@@ -28,14 +28,6 @@ public:
 	bool IsStageCleared(int stageIndex) const { return m_clearedStages.contains(stageIndex); }
 	bool IsStageUnlocked(int stageIndex) const;   
 
-	// permanent upgrades (not reset by ResetRun)
-	int  GetUpgradeLevel(int id) const;
-	bool IsUpgradeUnlocked(int id) const;   // ALL prereqs level >= 1
-	bool IsUpgradeMaxed(int id) const;
-	bool CanBuy(int id) const;              // unlocked, < maxLevel, enough money
-	bool TryBuy(int id);                    // spend money, ++level
-	float GetStat(StatType stat) const;     // base + sum(level * valuePerLevel)
-
 private:
 	int m_stageIndex = -1;
 	int m_roundIndex = 0;
@@ -44,5 +36,4 @@ private:
 	int m_money = 0;
 	int m_runMoney = 0;
 	std::set<int> m_clearedStages;
-	vector<int> m_upgradeLevels;            // index = UpgradeData node id
 };

@@ -132,7 +132,7 @@ void GameScene::StartRound()
 	}
 
 	gm->ResetRoundScore();
-	m_timeLeft = m_round->timeLimit + gm->GetStat(StatType::RoundTime);   // 강화: 추가 시간
+	m_timeLeft = m_round->timeLimit;
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
 

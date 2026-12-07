@@ -6,13 +6,11 @@
 #include "GameManager.h"
 #include "DustData.h"
 #include "Random.h"
-#include "Animator.h"
 
 constexpr float DUST_AIR_DRAG = 3.f;      
 constexpr float DUST_MAX_SPEED = 1000.f;  
 constexpr float TURN_TIME_MIN = 1.f;      
 constexpr float TURN_TIME_MAX = 3.f;      
-constexpr float SPLIT_SPEED = 220.f;      // outward speed of split children
 
 Dust::Dust()
 {
@@ -54,42 +52,7 @@ void Dust::Setup(DustType type)
 	m_info = &DustData::GetInfo(type);
 	SetSize({ m_info->size, m_info->size });
 	m_rigidbody->SetMass(m_info->mass);
-	m_effectTimer = m_info->effectDelay;
-	SetupAnimation();
 	ChangeDirection();
-}
-
-void Dust::SetupAnimation()
-{
-	m_useSprite = false;
-	const DustAnimInfo& anim = m_info->anim;
-	if (anim.textureKey == nullptr)
-	{
-		if (m_animator != nullptr)
-			m_animator->Stop();
-		return;
-	}
-
-	if (m_animator == nullptr)
-		m_animator = AddComponent<Animator>();
-
-	// clip name = texture key, so each type's clip is added only once
-	wstring clipName = anim.textureKey;
-	if (m_animator->FindAnimation(clipName) == nullptr)
-	{
-		m_animator->AddAnimation(clipName, anim.textureKey,
-			{ anim.left, anim.top }, { anim.frameWidth, anim.frameHeight },
-			{ anim.frameWidth, 0.f }, anim.frameCount, anim.frameTime, true);
-	}
-
-	// texture missing -> AddAnimation returned nullptr -> fall back to ellipse
-	if (m_animator->FindAnimation(clipName) == nullptr)
-	{
-		m_animator->Stop();
-		return;
-	}
-	m_animator->Play(clipName);
-	m_useSprite = true;
 }
 
 void Dust::Update()
@@ -97,28 +60,20 @@ void Dust::Update()
 	m_turnTimer -= fDT;
 	if (m_turnTimer <= 0.f)
 		ChangeDirection();
-
-	if (m_info->effect != DustEffect::None)
-	{
-		m_effectTimer -= fDT;
-		if (m_effectTimer <= 0.f)
-			RunEffect();
-	}
 }
 
 void Dust::FixedUpdate(float dt)
 {
-	float speed = m_info->speed * GET_SINGLE(GameManager)->GetStat(StatType::DustSpeed);
-	float force = speed * m_info->mass * DUST_AIR_DRAG;
+	float force = m_info->speed * m_info->mass * DUST_AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 }
 
 void Dust::Render(HDC hdc)
 {
-	if (m_useSprite)
-		return;   // Animator (component) draws the sprite
+	Vec2 pos = GetPos();
+	float d = GetSize().x;
 	GDISelector body(hdc, m_info->brush);
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	Utils::DrawEllipse(hdc, pos, GetSize());
 }
 
 void Dust::Catch()
@@ -127,52 +82,8 @@ void Dust::Catch()
 		return;
 	Destroy();
 	GameManager* gm = GET_SINGLE(GameManager);
-	gm->AddScore(m_info->score);
-	int money = (int)std::round(m_info->score * gm->GetStat(StatType::MoneyMultiplier));
-	gm->AddMoney(std::max(money, 1));
-}
-
-void Dust::RunEffect()
-{
-	if (IsDead())
-		return;
-	switch (m_info->effect)
-	{
-	case DustEffect::Split:
-		Split();
-		break;
-	case DustEffect::None:
-	default:
-		break;
-	}
-}
-
-void Dust::Split()
-{
-	// disappear without score, spawn children in a ring and push them outward
-	Destroy();
-	int count = m_info->childCount;
-	if (count <= 0)
-		return;
-
-	const Vec2 center = GetPos();
-	const float ringRadius = m_info->size / 2.f;
-	const float childRadius = DustData::GetInfo(m_info->childType).size / 2.f;
-	const float startAngle = Random::Range(0.f, 2.f * PI);
-	for (int i = 0; i < count; ++i)
-	{
-		Vec2 dir = Vec2::FromAngle(startAngle + 2.f * PI * i / count);
-		Vec2 pos = center + dir * ringRadius;
-		pos.x = std::clamp(pos.x, childRadius, WINDOW_WIDTH - childRadius);
-		pos.y = std::clamp(pos.y, childRadius, WINDOW_HEIGHT - childRadius);
-
-		Dust* child = Spawn(m_info->childType, pos);
-		if (child == nullptr)
-			continue;
-		// AddImpulse divides by mass -> multiply to get the same speed for any mass
-		child->m_rigidbody->AddImpulse(dir * (SPLIT_SPEED * child->m_rigidbody->GetMass()));
-		child->m_moveDir = dir;
-	}
+	gm->AddScore(m_info->score);  
+	gm->AddMoney(m_info->score);  
 }
 
 void Dust::ChangeDirection()

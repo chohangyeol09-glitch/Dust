@@ -39,7 +39,7 @@ void NKTScene::Init()
 
 	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
 	pusher->SetPos(Input::GetMousePos());
-	// 크기는 MousePusher 생성자에서 강화 스탯(PushRadius)으로 정함
+	pusher->SetSize({ 24, 24 });
 }
 
 void NKTScene::OnUpdate()

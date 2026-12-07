@@ -161,21 +161,6 @@
     <ClInclude Include="StageData.h">
       <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="UpgradeData.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeHud.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeLinks.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeNode.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="UpgradeScene.h">
-      <Filter>Engine\04.Scene</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -262,21 +247,6 @@
     <ClCompile Include="ResultPanel.cpp" />
     <ClCompile Include="StageData.cpp">
       <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeData.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeHud.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeLinks.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeNode.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="UpgradeScene.cpp">
-      <Filter>Engine\04.Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
