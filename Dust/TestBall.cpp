@@ -2,6 +2,7 @@
 #include "TestBall.h"
 #include "CircleCollider.h"
 #include "Rigidbody.h"
+#include "DustPan.h"
 
 TestBall::TestBall()
 {
@@ -21,15 +22,29 @@ void TestBall::Render(HDC hdc)
 	::SelectObject(hdc, oldBrush);
 }
 
-void TestBall::Lock(Vec2 pos)
+void TestBall::Lock(DustPan* pan)
 {
-	m_locked = true;
-	SetPos(pos);
+	m_pan = pan;
 	m_rb->SetVelocity({0,0});
-	m_rb->SetIsKinematic(true);
+
+	SetLayer(Layer::Dust);
+	KeepInsidePan();
 }
 
 bool TestBall::IsLocked() const
 {
 	return m_locked;
+}
+
+void TestBall::KeepInsidePan()
+{
+	float r = GetSize().x / 2.f;
+	Vec2 before = GetPos();
+	Vec2 after = m_pan->GetInside(before, r);
+	SetPos(after);
+
+	Vec2 vel = m_rb->GetVelocity();
+	if (after.x != before.x) vel.x = 0.f;
+	if (after.y != before.y) vel.y = 0.f;
+	m_rb->SetVelocity(vel);
 }

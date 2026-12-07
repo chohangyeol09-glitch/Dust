@@ -12,6 +12,8 @@ void NKTScene::Init()
 	auto* cm = GET_SINGLE(CollisionManager);
 	cm->SetLayerCollision(Layer::BackGround, Layer::Default, true);
 	cm->SetLayerCollision(Layer::Default, Layer::Player, true);
+	cm->SetLayerCollision(Layer::Dust, Layer::Dust, true);
+	cm->SetLayerCollision(Layer::Dust, Layer::Default, true);
 
 	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
