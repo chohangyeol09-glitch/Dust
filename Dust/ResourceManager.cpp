@@ -19,12 +19,12 @@ void ResourceManager::RegisterBrushes()
 {
 	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
 	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
-	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(255, 255, 255));
-	m_brushes[(int)BrushType::Wall] = ::CreateSolidBrush(RGB(120, 120, 120));
-	m_brushes[(int)BrushType::NormalDust] = ::CreateSolidBrush(RGB(45, 45, 45));
-	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
-	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
-	m_brushes[(int)BrushType::ButtonLocked] = ::CreateSolidBrush(RGB(180, 180, 180));
+	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(245, 245, 245));
+	m_brushes[(int)BrushType::Gray] = ::CreateSolidBrush(RGB(120, 120, 120));
+	m_brushes[(int)BrushType::Black] = ::CreateSolidBrush(RGB(10, 10, 10));
+	m_brushes[(int)BrushType::Orange] = ::CreateSolidBrush(RGB(255, 125, 0));
+	m_brushes[(int)BrushType::LightOrange] = ::CreateSolidBrush(RGB(255, 177, 100));
+	m_brushes[(int)BrushType::LightGray] = ::CreateSolidBrush(RGB(180, 180, 180));
 }
 
 void ResourceManager::RegisterPens()

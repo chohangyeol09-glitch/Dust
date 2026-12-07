@@ -12,11 +12,11 @@ void Button::Update()
 void Button::Render(HDC hdc)
 {
 	bool hover = m_enabled && IsMouseOver();
-	BrushType brushType = BrushType::Button;
+	BrushType brushType = BrushType::White;
 	if (!m_enabled)
-		brushType = BrushType::ButtonLocked;
+		brushType = BrushType::LightGray;
 	else if (hover)
-		brushType = BrushType::ButtonHover;
+		brushType = BrushType::LightOrange;
 	COLORREF textColor = m_enabled ? RGB(0, 0, 0) : RGB(110, 110, 110);
 
 	GDISelector brush(hdc, brushType);
