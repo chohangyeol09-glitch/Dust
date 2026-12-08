@@ -15,6 +15,11 @@ TestBall::TestBall()
 	m_collider = AddComponent<CircleCollider>();
 }
 
+TestBall::~TestBall()
+{
+	Lock(nullptr);
+}
+
 void TestBall::FixedUpdate(float dt)
 {
 	if (IsLocked())
