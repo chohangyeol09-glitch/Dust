@@ -26,7 +26,7 @@ Dust::Dust()
 	m_rigidbody->SetAirDrag(AIR_DRAG);
 	m_rigidbody->SetMaxVelocity({ MAX_SPEED, MAX_SPEED });
 	AddComponent<CircleCollider>();
-	AddComponent<Animator>();
+	m_animator = AddComponent<Animator>();
 
 	s_all.push_back(this);
 	Setup(DustType::Normal);
@@ -87,18 +87,20 @@ void Dust::FixedUpdate(float dt)
 
 void Dust::SetupAnimation()
 {
-	if (m_animator != nullptr)
-		m_animator->Stop();
+	if (m_animator == nullptr)
+		return;
+	m_animator->Stop();
 
 	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(m_info->textureKey);
+	if (tex == nullptr)
+		return;
 	wstring clipName = m_info->textureKey;
 	if (m_animator->FindAnimation(clipName) == nullptr)
 	{
 		int count = std::max(m_info->frameCount, 1);
-		float frameW = (float)tex->GetWidth();
+		float frameW = (float)tex->GetWidth() / count;
 		float frameH = (float)tex->GetHeight();
-
-		m_animator->AddAnimation(clipName, m_info->textureKey,{ 0.f, 0.f }, { frameW, frameH }, { frameW, 0.f },
+		m_animator->AddAnimation(clipName, m_info->textureKey, { 0.f, 0.f }, { frameW, frameH }, { frameW, 0.f },
 			count, FRAME_TIME, true);
 	}
 	m_animator->Play(clipName);
