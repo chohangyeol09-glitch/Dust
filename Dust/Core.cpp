@@ -8,6 +8,7 @@ void Core::MainUpdate()
 {
 	Time::Update();
 	Input::Update();
+
 	// 게임 로직
 	GET_SINGLE(SceneManager)->Update();
 	// 물리: 쌓인 시간만큼 1/60초씩(흔한 물리들이 기본값 60)

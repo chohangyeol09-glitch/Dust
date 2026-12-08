@@ -24,6 +24,7 @@ void DustPan::OnCollisionStay(Collider* other)
 		if (!dust->IsLocked())
 		{
 			dust->Lock(this);
+			m_dusts.push_back(dust);
 		}
 	}
 	else
@@ -34,6 +35,23 @@ void DustPan::Render(HDC hdc)
 	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, ::GetStockObject(LTGRAY_BRUSH));
 	Utils::DrawRect(hdc, GetPos(), GetSize());
 	::SelectObject(hdc, oldBrush);
+
+	float ratio = std::clamp(m_timer / m_interval, 0.f, 1.f);
+
+	Vec2 barSize = { GetSize().x - 8.f, 6.f };
+	Vec2 barPos = GetPos() + Vec2{ 0.f, GetSize().y / 2.f + 8.f };
+
+	GDISelector brush(hdc, BrushType::Gray);
+	Utils::DrawRect(hdc, barPos, barSize);
+
+	if (ratio > 0.f)
+	{
+		float fillW = barSize.x * ratio;
+		float left = barPos.x - barSize.x / 2.f;
+		Vec2 fillPos = { left + fillW / 2.f, barPos.y };
+		GDISelector brush(hdc, BrushType::Orange);
+		Utils::DrawRect(hdc, fillPos, { fillW, barSize.y });
+	}
 }
 
 Vec2 DustPan::GetInside(Vec2 pos, float radius) const
@@ -48,4 +66,23 @@ Vec2 DustPan::GetInside(Vec2 pos, float radius) const
 		std::clamp(pos.x, center.x - innerX, center.x + innerX),
 		std::clamp(pos.y, center.y - innerY, center.y + innerY)
 	};
+}
+
+void DustPan::Update()
+{
+	m_timer += fDT;
+	if (m_timer >= m_interval)
+	{
+		m_timer = 0.f;
+		CatchAllDust();
+	}
+}
+
+void DustPan::CatchAllDust()
+{
+	for (Dust* dust : m_dusts)
+	{
+		dust->Catch();
+	}
+	m_dusts.clear();
 }

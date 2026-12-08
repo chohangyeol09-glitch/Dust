@@ -16,4 +16,5 @@ private:
 	CircleCollider* m_collider = nullptr;
 	Animator* m_animator = nullptr;
 	bool m_holding = false;
+	float m_pushPower = 0.3f;
 };
