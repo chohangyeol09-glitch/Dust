@@ -4,10 +4,13 @@
 #include "TestBall.h"
 #include "Collider.h"
 #include "GameManager.h"
+#include "Animator.h"
 
 DustPan::DustPan()
 {
 	AddComponent<BoxCollider>()->SetTrigger(true);
+	m_animator = AddComponent<Animator>();
+
 }
 
 void DustPan::OnCollisionStay(Collider* other)
