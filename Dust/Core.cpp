@@ -37,7 +37,7 @@ bool Core::Init(HWND hWnd)
 	m_hWnd = hWnd;
 	m_hDC = ::GetDC(m_hWnd);
 	::SetStretchBltMode(m_hDC, COLORONCOLOR);
-
+	srand((unsigned)time(nullptr));
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
 	GET_SINGLE(SceneManager)->Init();

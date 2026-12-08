@@ -1,6 +1,7 @@
 #pragma once
 #include "Object.h"
 class Rigidbody;
+class Animator;
 
 class Dust : public Object
 {
@@ -20,11 +21,15 @@ public:
 	void Catch();
 private:
 	void ChangeDirection();
+	void SetupAnimation();
+	void RunSkill();
+	void Split();
 private:
 	const DustInfo* m_info = nullptr;
 	Rigidbody* m_rigidbody = nullptr;
 	Vec2  m_moveDir;
 	float m_turnTimer = 0.f;
-
+	Animator* m_animator = nullptr;
+	float m_skillTImer = 0.f;
 	inline static vector<Dust*> s_all;
 };

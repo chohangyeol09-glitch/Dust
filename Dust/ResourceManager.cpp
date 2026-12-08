@@ -3,15 +3,15 @@
 
 bool ResourceManager::Init()
 {
+	RegisterBrushes();
+	RegisterPens();
 	wchar_t pathBuf[MAX_PATH] = {};
 	GetModuleFileName(nullptr, pathBuf, MAX_PATH);
 	fs::path parentPath = fs::path(pathBuf).parent_path();
 	m_resPath = parentPath.parent_path() / L"build" / L"Resource";
-	if(!fs::exists(m_resPath))
+	if (!fs::exists(m_resPath))
 		return false;
 	RegisterTextures();
-	RegisterBrushes();
-	RegisterPens();
 	return true;
 }
 
@@ -19,11 +19,12 @@ void ResourceManager::RegisterBrushes()
 {
 	m_brushes[(int)BrushType::Pink] = ::CreateSolidBrush(RGB(255, 0, 255));
 	m_brushes[(int)BrushType::Hollow] = (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
-	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(255, 255, 255));
-	m_brushes[(int)BrushType::Wall] = ::CreateSolidBrush(RGB(120, 120, 120));
-	m_brushes[(int)BrushType::NormalDust] = ::CreateSolidBrush(RGB(45, 45, 45));
-	m_brushes[(int)BrushType::Button] = ::CreateSolidBrush(RGB(245, 245, 245));
-	m_brushes[(int)BrushType::ButtonHover] = ::CreateSolidBrush(RGB(255, 230, 150));
+	m_brushes[(int)BrushType::White] = ::CreateSolidBrush(RGB(245, 245, 245));
+	m_brushes[(int)BrushType::Gray] = ::CreateSolidBrush(RGB(120, 120, 120));
+	m_brushes[(int)BrushType::Black] = ::CreateSolidBrush(RGB(10, 10, 10));
+	m_brushes[(int)BrushType::Orange] = ::CreateSolidBrush(RGB(255, 125, 0));
+	m_brushes[(int)BrushType::LightOrange] = ::CreateSolidBrush(RGB(255, 177, 100));
+	m_brushes[(int)BrushType::LightGray] = ::CreateSolidBrush(RGB(180, 180, 180));
 }
 
 void ResourceManager::RegisterPens()
@@ -58,10 +59,10 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 
 void ResourceManager::RegisterTextures()
 {
-	LoadTexture(L"Player", L"Texture\\water_player.bmp");
-	LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
-	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
-	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
+	LoadTexture(L"Dust_Normal", L"Texture\\dust_normal.bmp");
+	LoadTexture(L"Dust_Fast", L"Texture\\dust_fast.bmp");
+	LoadTexture(L"Dust_Heavy", L"Texture\\dust_heavy.bmp");
+	LoadTexture(L"Dust_Splitter", L"Texture\\dust_splitter.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

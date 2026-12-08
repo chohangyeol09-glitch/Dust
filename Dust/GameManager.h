@@ -20,10 +20,13 @@ public:
 	void ResetRoundScore() { m_roundScore = 0; }
 	void AddScore(int score);
 	int  GetRoundScore() const { return m_roundScore; }
-
 	void AddMoney(int amount);
 	int  GetMoney() const { return m_money; }
 	int GetRunMoney() const { return m_runMoney; }
+
+	void MarkStageCleared(int stageIndex) { m_clearedStages.insert(stageIndex); }
+	bool IsStageCleared(int stageIndex) const { return m_clearedStages.contains(stageIndex); }
+	bool IsStageUnlocked(int stageIndex) const;   
 
 private:
 	int m_stageIndex = -1;
@@ -32,5 +35,5 @@ private:
 	int m_roundScore = 0;
 	int m_money = 0;
 	int m_runMoney = 0;
+	std::set<int> m_clearedStages;
 };
-

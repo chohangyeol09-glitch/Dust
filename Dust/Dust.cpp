@@ -6,20 +6,27 @@
 #include "GameManager.h"
 #include "DustData.h"
 #include "Random.h"
+#include "Animator.h"
+//#include "Random.h"
+#include "ResourceManager.h"
 
-constexpr float DUST_AIR_DRAG = 3.f;      
-constexpr float DUST_MAX_SPEED = 1000.f;  
-constexpr float TURN_TIME_MIN = 1.f;      
-constexpr float TURN_TIME_MAX = 3.f;      
+constexpr float AIR_DRAG = 3.f;
+constexpr float MAX_SPEED = 1000.f;
+constexpr float TURN_TIME_MIN = 1.f;
+constexpr float TURN_TIME_MAX = 3.f;
+constexpr int SPLIT_COUNT = 2;
+constexpr float FRAME_TIME = 0.1f;
+constexpr DustType SPLIT_CHILD = DustType::Normal;
 
 Dust::Dust()
 {
 	m_rigidbody = AddComponent<Rigidbody>();
 	m_rigidbody->SetUseGravity(false);
 	m_rigidbody->SetFriction(0.f);
-	m_rigidbody->SetAirDrag(DUST_AIR_DRAG);
-	m_rigidbody->SetMaxVelocity({ DUST_MAX_SPEED, DUST_MAX_SPEED });
+	m_rigidbody->SetAirDrag(AIR_DRAG);
+	m_rigidbody->SetMaxVelocity({ MAX_SPEED, MAX_SPEED });
 	AddComponent<CircleCollider>();
+	AddComponent<Animator>();
 
 	s_all.push_back(this);
 	Setup(DustType::Normal);
@@ -52,6 +59,8 @@ void Dust::Setup(DustType type)
 	m_info = &DustData::GetInfo(type);
 	SetSize({ m_info->size, m_info->size });
 	m_rigidbody->SetMass(m_info->mass);
+	m_skillTImer = m_info->skillDelay;
+	SetupAnimation();
 	ChangeDirection();
 }
 
@@ -60,20 +69,65 @@ void Dust::Update()
 	m_turnTimer -= fDT;
 	if (m_turnTimer <= 0.f)
 		ChangeDirection();
+
+	if (m_info->skill != DustSkill::None)
+	{
+		m_skillTImer -= fDT;
+		if (m_skillTImer <= 0.f)
+			RunSkill();
+	}
 }
 
 void Dust::FixedUpdate(float dt)
 {
-	float force = m_info->speed * m_info->mass * DUST_AIR_DRAG;
+	float force = m_info->speed * m_info->mass * AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 }
 
+
+void Dust::SetupAnimation()
+{
+	if (m_animator != nullptr)
+		m_animator->Stop();
+
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(m_info->textureKey);
+	wstring clipName = m_info->textureKey;
+	if (m_animator->FindAnimation(clipName) == nullptr)
+	{
+		int count = std::max(m_info->frameCount, 1);
+		float frameW = (float)tex->GetWidth();
+		float frameH = (float)tex->GetHeight();
+
+		m_animator->AddAnimation(clipName, m_info->textureKey,{ 0.f, 0.f }, { frameW, frameH }, { frameW, 0.f },
+			count, FRAME_TIME, true);
+	}
+	m_animator->Play(clipName);
+}
 void Dust::Render(HDC hdc)
 {
+	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
+}
+
+void Dust::RunSkill()
+{
+	if (IsDead())
+		return;
+	switch (m_info->skill)
+	{
+	case DustSkill::None:
+		break;
+	case DustSkill::Split:
+		Split();
+		break;
+	}
+}
+
+void Dust::Split()
+{
+	Destroy();  
 	Vec2 pos = GetPos();
-	float d = GetSize().x;
-	GDISelector body(hdc, m_info->brush);
-	Utils::DrawEllipse(hdc, pos, GetSize());
+	for (int i = 0; i < SPLIT_COUNT; ++i)
+		Spawn(SPLIT_CHILD, pos);
 }
 
 void Dust::Catch()

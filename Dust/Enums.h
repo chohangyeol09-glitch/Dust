@@ -18,10 +18,11 @@ enum class BrushType
 	Hollow,      
 	Pink,
 	White,       
-	Wall,        
-	NormalDust,  
-	Button,      
-	ButtonHover, 
+	Gray,        
+	Black,  
+	Orange, 
+	LightOrange, 
+	LightGray,
 	END
 };
 
@@ -30,7 +31,7 @@ enum class PenType
 	Green,
 	Red,
 	Black,        
-	ButtonHover,  
+	ButtonHover,
 	END
 };
 
@@ -42,7 +43,16 @@ enum class FontType
 enum class DustType
 {
 	Normal,
+	Fast,
+	Heavy,
+	Split,
 	END
+};
+
+enum class DustSkill
+{
+	None,
+	Split
 };
 
 enum class GameState

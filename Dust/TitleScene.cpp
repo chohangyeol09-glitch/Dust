@@ -2,18 +2,31 @@
 #include "TitleScene.h"
 #include "SceneManager.h"
 #include "GameManager.h"
+#include "StageData.h"
 #include "Button.h"
+
+constexpr float STAGE_BUTTON_SIZE = 64.f;                     
+constexpr float STAGE_BUTTON_GAP = 110.f;                     
+constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 40.f;
+
 void TitleScene::Init()
 {
-	Button* startButton = AddObject<Button>(Layer::UI);
-	startButton->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 40 });
-	startButton->SetSize({ 200, 56 });
-	startButton->SetText(L"스테이지 1 시작");
-	startButton->SetOnClick([]()
-		{
-			GET_SINGLE(GameManager)->StartRun(0);
-			GET_SINGLE(SceneManager)->LoadScene(L"Game");
-		});
+	GameManager* gm = GET_SINGLE(GameManager);
+	int stageCount = StageData::GetStageCount();
+	for (int i = 0; i < stageCount; ++i)
+	{
+		Button* button = AddObject<Button>(Layer::UI);
+		float x = WINDOW_WIDTH / 2.f + (i - (stageCount - 1) / 2.f) * STAGE_BUTTON_GAP;
+		button->SetPos({ x, STAGE_BUTTON_Y });
+		button->SetSize({ STAGE_BUTTON_SIZE, STAGE_BUTTON_SIZE });
+		button->SetText(std::to_wstring(i + 1));
+		button->SetEnabled(gm->IsStageUnlocked(i));
+		button->SetOnClick([i]()
+			{
+				GET_SINGLE(GameManager)->StartRun(i);
+				GET_SINGLE(SceneManager)->LoadScene(L"Game");
+			});
+	}
 }
 
 void TitleScene::OnUpdate()

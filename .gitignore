@@ -21,7 +21,11 @@ mono_crash.*
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
-x64/
+# x64 / output: 빌드 결과물(exe, obj, pdb)은 무시하고 리소스 폴더(build/)만 커밋
+**/x64/*
+!**/x64/build/
+**/[Oo]utput/*
+!**/[Oo]utput/build/
 x86/
 [Ww][Ii][Nn]32/
 [Aa][Rr][Mm]/

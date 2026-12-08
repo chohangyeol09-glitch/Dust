@@ -161,9 +161,7 @@
     <ClInclude Include="StageData.h">
       <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="DustPan.h">
-      <Filter>Game\NKT</Filter>
-    </ClInclude>
+    <ClInclude Include="DustPan.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -251,9 +249,7 @@
     <ClCompile Include="StageData.cpp">
       <Filter>Game</Filter>
     </ClCompile>
-    <ClCompile Include="DustPan.cpp">
-      <Filter>Game\NKT</Filter>
-    </ClCompile>
+    <ClCompile Include="DustPan.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">
