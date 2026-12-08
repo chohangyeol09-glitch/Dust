@@ -17,8 +17,8 @@ void MousePusher::Update()
 	Vec2 mouse = Input::GetMousePos();
 
 	//float dt = fDT;
-	////속도가 있어야 관성이 있어서 밀리더라 근데 이게 어울리는지는 모르겠음
 	//m_rb->SetVelocity(dt > 0.f ? (mouse - GetPos()) / dt : Vec2{});
+	//속도가 있어야 관성이 있어서 밀리더라 근데 이게 어울리는지는 모르겠음
 	SetPos(mouse);
 
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게

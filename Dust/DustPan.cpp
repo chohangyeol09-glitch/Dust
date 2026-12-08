@@ -3,6 +3,7 @@
 #include "BoxCollider.h"
 #include "TestBall.h"
 #include "Collider.h"
+#include "GameManager.h"
 
 DustPan::DustPan()
 {
@@ -11,17 +12,18 @@ DustPan::DustPan()
 
 void DustPan::OnCollisionStay(Collider* other)
 {
-	TestBall* ball = dynamic_cast<TestBall*>(other->GetOwner());
-	if (ball == nullptr)
+	TestBall* dust = dynamic_cast<TestBall*>(other->GetOwner());
+	if (dust == nullptr)
 		return;
 
-	Vec2 diff = ball->GetPos() - GetPos();
+	Vec2 diff = dust->GetPos() - GetPos();
 	Vec2 half = GetSize() / 2;
 	if (std::abs(diff.x) < half.x && std::abs(diff.y) < half.y)
 	{
-		if (!ball->IsLocked())
+		if (!dust->IsLocked())
 		{
-			ball->Lock(this);
+			dust->Lock(this);
+			GET_SINGLE(GameManager)->AddScore(dust->GetPoint());
 		}
 	}
 	else

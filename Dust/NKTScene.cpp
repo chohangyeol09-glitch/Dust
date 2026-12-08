@@ -6,6 +6,7 @@
 #include "TestBall.h"
 #include "MousePusher.h"
 #include "DustPan.h"
+#include "GameManager.h"
 
 void NKTScene::Init()
 {
@@ -14,6 +15,9 @@ void NKTScene::Init()
 	cm->SetLayerCollision(Layer::Default, Layer::Player, true);
 	cm->SetLayerCollision(Layer::Dust, Layer::Dust, true);
 	cm->SetLayerCollision(Layer::Dust, Layer::Default, true);
+
+	auto* gm =  GET_SINGLE(GameManager);
+	gm->ResetRoundScore();
 
 	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
@@ -43,6 +47,7 @@ void NKTScene::Init()
 		TestBall* dust = AddObject<TestBall>(Layer::Default);
 		dust->SetPos(center + Vec2{ -150 - 40 * i, 0 });
 		dust->SetSize({ 32, 32 });
+		dust->SetGrade(Grade::Common);
 	}
 
 	//빗자루
@@ -61,4 +66,9 @@ void NKTScene::OnRender(HDC hdc)
 {
 	Utils::DrawTextColorBox(hdc, {30, 10}, { WINDOW_WIDTH, 100 },
 		L"NKT");
+
+	int score = GET_SINGLE(GameManager)->GetRoundScore();
+	Utils::DrawTextColorBox(hdc, 
+		{ WINDOW_WIDTH / 2, 20 }, { WINDOW_WIDTH, 30 },
+		L"Score : " + std::to_wstring(score));
 }
