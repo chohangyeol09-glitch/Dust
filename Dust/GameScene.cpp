@@ -10,6 +10,8 @@
 #include "Button.h"
 #include "ResultPanel.h"
 #include "Random.h"
+#include "MousePusher.h"
+#include "DustPan.h"
 
 constexpr float WALL_THICK = 64.f;    
 constexpr float SPAWN_MARGIN = 4.f;   
@@ -32,12 +34,17 @@ void GameScene::Init()
 
 
 
-	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Wall, Layer::Dust, true);
+	auto cm = GET_SINGLE(CollisionManager);
+	cm->SetLayerCollision(Layer::Wall, Layer::Dust, true);
+	cm->SetLayerCollision(Layer::Dust, Layer::Player, true);
+	cm->SetLayerCollision(Layer::Dust, Layer::Dust, true);
+	cm->SetLayerCollision(Layer::Dust, Layer::Default, true);
 
 	CreateWalls();
 	CreateAbilityButtons();
 	CreateResultUI();
 	StartRound();
+	CreateTools();
 }
 
 void GameScene::OnUpdate()
@@ -236,4 +243,17 @@ Vec2 GameScene::GetRandomSpawnPos(float radius) const
 {
 	float gap = radius + SPAWN_MARGIN;
 	return { Random::Range(gap, WINDOW_WIDTH - gap), Random::Range(gap, WINDOW_HEIGHT - gap) };
+}
+
+void GameScene::CreateTools()
+{
+	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
+
+	DustPan* box = AddObject<DustPan>(Layer::Default);
+	box->SetPos(center);
+	box->SetSize({ 64, 64 });
+
+	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
+	pusher->SetPos(Input::GetMousePos());
+	pusher->SetSize({ 32, 48 });
 }

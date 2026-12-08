@@ -1,9 +1,10 @@
 #include "pch.h"
 #include "DustPan.h"
 #include "BoxCollider.h"
-#include "TestBall.h"
 #include "Collider.h"
 #include "GameManager.h"
+#include "Dust.h"
+#include "CollisionManager.h"
 
 DustPan::DustPan()
 {
@@ -12,7 +13,7 @@ DustPan::DustPan()
 
 void DustPan::OnCollisionStay(Collider* other)
 {
-	TestBall* dust = dynamic_cast<TestBall*>(other->GetOwner());
+	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
 	if (dust == nullptr)
 		return;
 
@@ -23,7 +24,6 @@ void DustPan::OnCollisionStay(Collider* other)
 		if (!dust->IsLocked())
 		{
 			dust->Lock(this);
-			GET_SINGLE(GameManager)->AddScore(dust->GetPoint());
 		}
 	}
 	else

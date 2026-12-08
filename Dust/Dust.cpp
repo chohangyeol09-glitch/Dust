@@ -9,6 +9,7 @@
 #include "Animator.h"
 //#include "Random.h"
 #include "ResourceManager.h"
+#include "DustPan.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
@@ -30,6 +31,8 @@ Dust::Dust()
 
 	s_all.push_back(this);
 	Setup(DustType::Normal);
+
+	m_collider = AddComponent<CircleCollider>();
 }
 
 Dust::~Dust()
@@ -82,6 +85,9 @@ void Dust::FixedUpdate(float dt)
 {
 	float force = m_info->speed * m_info->mass * AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
+
+	if (IsLocked())
+		KeepInsidePan();
 }
 
 
@@ -132,6 +138,19 @@ void Dust::Split()
 		Spawn(SPLIT_CHILD, pos);
 }
 
+void Dust::KeepInsidePan()
+{
+	float r = GetSize().x / 2.f;
+	Vec2 before = GetPos();
+	Vec2 after = m_pan->GetInside(before, r);
+	SetPos(after);
+
+	Vec2 vel = m_rigidbody->GetVelocity();
+	if (after.x != before.x) vel.x = 0.f;
+	if (after.y != before.y) vel.y = 0.f;
+	m_rigidbody->SetVelocity(vel);
+}
+
 void Dust::Catch()
 {
 	if (IsDead())
@@ -140,6 +159,15 @@ void Dust::Catch()
 	GameManager* gm = GET_SINGLE(GameManager);
 	gm->AddScore(m_info->score);  
 	gm->AddMoney(m_info->score);  
+}
+
+void Dust::Lock(DustPan* pan)
+{
+	m_pan = pan;
+	m_rigidbody->SetVelocity({ 0,0 });
+	m_collider->SetRadius(10.f);
+	SetLayer(Layer::Default);
+	KeepInsidePan();
 }
 
 void Dust::ChangeDirection()

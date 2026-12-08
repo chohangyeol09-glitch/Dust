@@ -2,6 +2,8 @@
 #include "Object.h"
 class Rigidbody;
 class Animator;
+class DustPan;
+class CircleCollider;
 
 class Dust : public Object
 {
@@ -19,11 +21,15 @@ public:
 
 	void Setup(DustType type);
 	void Catch();
+
+	void Lock(DustPan* pan);
+	bool IsLocked() const { return m_pan != nullptr; }
 private:
 	void ChangeDirection();
 	void SetupAnimation();
 	void RunSkill();
 	void Split();
+	void KeepInsidePan();
 private:
 	const DustInfo* m_info = nullptr;
 	Rigidbody* m_rigidbody = nullptr;
@@ -32,4 +38,7 @@ private:
 	Animator* m_animator = nullptr;
 	float m_skillTImer = 0.f;
 	inline static vector<Dust*> s_all;
+
+	DustPan* m_pan = nullptr;
+	CircleCollider* m_collider = nullptr;
 };

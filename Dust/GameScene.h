@@ -23,6 +23,8 @@ private:
 	void ShowResult(const wstring& title);
 	void OnAbilitySelected(int abilityId);
 	Vec2 GetRandomSpawnPos(float radius) const;
+
+	void CreateTools();
 private:
 	static constexpr int ABILITY_COUNT = 3;
 	GameState m_state = GameState::Playing;

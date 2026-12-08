@@ -3,11 +3,11 @@ enum class Layer
 {
 	BackGround,
 	Default,
+	Dust,
 	Player,
 	PlayerBullet,
 	EnemyBullet,
 	Wall,
-	Dust,
 	UI,
 	Effect,
 	END
