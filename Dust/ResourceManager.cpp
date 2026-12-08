@@ -59,10 +59,10 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 
 void ResourceManager::RegisterTextures()
 {
-	LoadTexture(L"Player", L"Texture\\water_player.bmp");
-	LoadTexture(L"Player_m", L"Texture\\water_player_m.bmp");
-	LoadTexture(L"Player_walk", L"Texture\\water_walk_sheet.bmp");
-	LoadTexture(L"Player_splash", L"Texture\\water_splash_sheet.bmp");
+	LoadTexture(L"Dust_Normal", L"Texture\\dust_normal.bmp");
+	LoadTexture(L"Dust_Fast", L"Texture\\dust_fast.bmp");
+	LoadTexture(L"Dust_Heavy", L"Texture\\dust_heavy.bmp");
+	LoadTexture(L"Dust_Splitter", L"Texture\\dust_splitter.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

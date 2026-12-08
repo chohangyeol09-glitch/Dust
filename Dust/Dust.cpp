@@ -7,13 +7,16 @@
 #include "DustData.h"
 #include "Random.h"
 #include "Animator.h"
-#include "Random.h"
+//#include "Random.h"
+#include "ResourceManager.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
 constexpr float TURN_TIME_MIN = 1.f;
 constexpr float TURN_TIME_MAX = 3.f;
-constexpr float SPLIT_SPEED = 200.f;
+constexpr int SPLIT_COUNT = 2;
+constexpr float FRAME_TIME = 0.1f;
+constexpr DustType SPLIT_CHILD = DustType::Normal;
 
 Dust::Dust()
 {
@@ -23,6 +26,7 @@ Dust::Dust()
 	m_rigidbody->SetAirDrag(AIR_DRAG);
 	m_rigidbody->SetMaxVelocity({ MAX_SPEED, MAX_SPEED });
 	AddComponent<CircleCollider>();
+	AddComponent<Animator>();
 
 	s_all.push_back(this);
 	Setup(DustType::Normal);
@@ -63,13 +67,13 @@ void Dust::Setup(DustType type)
 void Dust::Update()
 {
 	m_turnTimer -= fDT;
-	if (m_turnTimer <= 0)
+	if (m_turnTimer <= 0.f)
 		ChangeDirection();
 
-	if (m_info->skill != DustSkill::Split)
+	if (m_info->skill != DustSkill::None)
 	{
 		m_skillTImer -= fDT;
-		if (m_skillTImer <= 0)
+		if (m_skillTImer <= 0.f)
 			RunSkill();
 	}
 }
@@ -83,22 +87,25 @@ void Dust::FixedUpdate(float dt)
 
 void Dust::SetupAnimation()
 {
-	const DustAnimInfo& anim = m_info->anim;
+	if (m_animator != nullptr)
+		m_animator->Stop();
 
-	if (m_animator == nullptr)
-	{
-		m_animator = AddComponent<Animator>();
-	}
-
-	wstring clipName = anim.textureKey;
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(m_info->textureKey);
+	wstring clipName = m_info->textureKey;
 	if (m_animator->FindAnimation(clipName) == nullptr)
 	{
-		m_animator->AddAnimation(clipName, anim.textureKey,
-			{ anim.left, anim.top }, { anim.frameWidth, anim.frameHeight },
-			{ anim.frameWidth, 0.f }, anim.frameCount, anim.frameTime, true);
-	}
+		int count = std::max(m_info->frameCount, 1);
+		float frameW = (float)tex->GetWidth();
+		float frameH = (float)tex->GetHeight();
 
+		m_animator->AddAnimation(clipName, m_info->textureKey,{ 0.f, 0.f }, { frameW, frameH }, { frameW, 0.f },
+			count, FRAME_TIME, true);
+	}
 	m_animator->Play(clipName);
+}
+void Dust::Render(HDC hdc)
+{
+	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
 }
 
 void Dust::RunSkill()
@@ -117,28 +124,10 @@ void Dust::RunSkill()
 
 void Dust::Split()
 {
-	Destroy();
-	int count = m_info->childCount;
-	if (count <= 0)
-		return;
-
-	const Vec2 center = GetPos();
-	const float ringRadius = m_info->size / 2.f;
-	const float childRadius = DustData::GetInfo(m_info->childType).size / 2.f;
-	const float startAngle = Random::Range(0.f, 2.f * PI);
-	for (int i = 0; i < count; ++i)
-	{
-		Vec2 dir = Vec2::FromAngle(startAngle + 2.f * PI * i / count);
-		Vec2 pos = center + dir * ringRadius;
-		pos.x = std::clamp(pos.x, childRadius, WINDOW_WIDTH - childRadius);
-		pos.y = std::clamp(pos.y, childRadius, WINDOW_HEIGHT - childRadius);
-
-		Dust* child = Spawn(m_info->childType, pos);
-		if (child == nullptr)
-			continue;
-		child->m_rigidbody->AddImpulse(dir * (SPLIT_SPEED * child->m_rigidbody->GetMass()));
-		child->m_moveDir = dir;
-	}
+	Destroy();  
+	Vec2 pos = GetPos();
+	for (int i = 0; i < SPLIT_COUNT; ++i)
+		Spawn(SPLIT_CHILD, pos);
 }
 
 void Dust::Catch()

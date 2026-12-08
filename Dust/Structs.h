@@ -2,16 +2,14 @@
 struct DustInfo
 {
 	const char* name;
-	float size;
+	float size;               
 	float speed;
 	float mass;
 	int score;
-	BrushType brush;
+	const wchar_t* textureKey;
+	int frameCount;           
 	DustSkill skill = DustSkill::None;
 	float skillDelay = 0.f;
-	DustType childType = DustType::Normal;
-	int childCount = 0;
-	DustAnimInfo anim = {};
 };
 
 struct DustSpawnInfo
