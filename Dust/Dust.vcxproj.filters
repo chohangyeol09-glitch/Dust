@@ -53,6 +53,9 @@
     <Filter Include="Game\NKT">
       <UniqueIdentifier>{3f1c2a7e-8d4b-4c6e-9a51-2b7d0e6f4c18}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\CHG">
+      <UniqueIdentifier>{ab982f7d-3fa3-4b0e-90dc-56925f958211}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Defines.h">
@@ -145,23 +148,40 @@
     <ClInclude Include="Random.h">
       <Filter>Engine\01.Core</Filter>
     </ClInclude>
-    <ClInclude Include="Dust.h" />
-    <ClInclude Include="Wall.h">
-      <Filter>Game</Filter>
-    </ClInclude>
-    <ClInclude Include="Button.h" />
     <ClInclude Include="TitleScene.h">
       <Filter>Engine\04.Scene</Filter>
     </ClInclude>
     <ClInclude Include="Structs.h">
       <Filter>Engine\99.Headers</Filter>
     </ClInclude>
-    <ClInclude Include="DustData.h" />
-    <ClInclude Include="ResultPanel.h" />
     <ClInclude Include="StageData.h">
-      <Filter>Game</Filter>
+      <Filter>Game\CHG</Filter>
     </ClInclude>
-    <ClInclude Include="DustPan.h" />
+    <ClInclude Include="Wall.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="Dust.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="DustData.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="DustPan.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultPanel.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeData.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="UIPanel.h">
+      <Filter>Game\CHG</Filter>
+    </ClInclude>
+    <ClInclude Include="UpgradeNode.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -236,20 +256,37 @@
     <ClCompile Include="GameManager.cpp">
       <Filter>Engine\02.Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Dust.cpp" />
-    <ClCompile Include="Wall.cpp">
-      <Filter>Game</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp" />
     <ClCompile Include="TitleScene.cpp">
       <Filter>Engine\04.Scene</Filter>
     </ClCompile>
-    <ClCompile Include="DustData.cpp" />
-    <ClCompile Include="ResultPanel.cpp" />
     <ClCompile Include="StageData.cpp">
-      <Filter>Game</Filter>
+      <Filter>Game\CHG</Filter>
     </ClCompile>
-    <ClCompile Include="DustPan.cpp" />
+    <ClCompile Include="Wall.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="Dust.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="DustData.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="DustPan.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultPanel.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeData.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="UIPanel.cpp">
+      <Filter>Game\CHG</Filter>
+    </ClCompile>
+    <ClCompile Include="UpgradeNode.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

@@ -40,3 +40,17 @@ struct DustAnimInfo
 	int frameCount = 1;
 	float frameTime = 0.1f;
 };
+
+struct UpgradeNodeInfo
+{
+	const wchar_t* name;
+	const wchar_t* desc;
+	int column;
+	int row;
+	vector<int> prereqs;
+	PrereqRule rule = PrereqRule::All;
+	int cost;
+	int maxLevel;
+	StatType stat;
+	float valuePerLevel;
+};

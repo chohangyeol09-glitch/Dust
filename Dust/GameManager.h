@@ -28,6 +28,13 @@ public:
 	bool IsStageCleared(int stageIndex) const { return m_clearedStages.contains(stageIndex); }
 	bool IsStageUnlocked(int stageIndex) const;   
 
+	int GetUpgradeLevel(int id) const;
+	bool IsUpgradeUnlocked(int id) const;
+	bool IsUpgradeMaxed(int id) const;
+	bool CanBuy(int id) const;
+	bool TryBuy(int id);
+	float GetStat(StatType stat) const;
+	bool HasUpgrade(StatType stat) const { return GetStat(stat) > 0.f; }
 private:
 	int m_stageIndex = -1;
 	int m_roundIndex = 0;
@@ -36,4 +43,5 @@ private:
 	int m_money = 0;
 	int m_runMoney = 0;
 	std::set<int> m_clearedStages;
+	vector<int> m_upgradeLevels;
 };
