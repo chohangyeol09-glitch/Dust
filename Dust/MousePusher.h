@@ -2,6 +2,7 @@
 #include "Object.h"
 class Rigidbody;
 class CircleCollider;
+class Animator;
 //마우스 따라다니는 테스트용 충돌 원
 class MousePusher : 
 	public Object
@@ -13,5 +14,6 @@ public:
 private:
 	Rigidbody* m_rb = nullptr;
 	CircleCollider* m_collider = nullptr;
+	Animator* m_animator = nullptr;
 	bool m_holding = false;
 };

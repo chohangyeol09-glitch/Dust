@@ -2,6 +2,7 @@
 #include "MousePusher.h"
 #include "Rigidbody.h"
 #include "CircleCollider.h"
+#include "Animator.h"
 
 MousePusher::MousePusher()
 {
@@ -10,6 +11,15 @@ MousePusher::MousePusher()
 
 	m_collider = AddComponent<CircleCollider>();
 	m_collider->SetTrigger(true);
+
+	m_animator = AddComponent<Animator>();
+	m_animator->AddAnimation(L"Idle", L"BroomStick_m",
+		{ 0, 0 }, { 320, 480 }, { 320, 0 }, 1, 0.1f, true);
+	m_animator->AddAnimation(L"Sweep", L"BroomStick_m",
+		{ 0, 0 }, { 320, 480 }, { 320, 0 }, 2, 0.4f, true)
+		->SetEndEvent([this]() { m_animator->Play(L"Idle"); });
+
+	m_animator->Play(L"Idle");
 }
 
 void MousePusher::Update()
@@ -28,9 +38,8 @@ void MousePusher::Update()
 
 void MousePusher::Render(HDC hdc)
 {
-	// 홀드 중이면 채워서 아니면 테두리만
-	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc,
-		::GetStockObject(m_holding ? DKGRAY_BRUSH : HOLLOW_BRUSH));
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
-	::SelectObject(hdc, oldBrush);
+	if (GET_KEY(Key::LBUTTON))
+		m_animator->Play(L"Sweep");
+	else
+		m_animator->Play(L"Idle");
 }

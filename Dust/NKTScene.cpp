@@ -53,7 +53,7 @@ void NKTScene::Init()
 	//빗자루
 	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
 	pusher->SetPos(Input::GetMousePos());
-	pusher->SetSize({ 24, 24 });
+	pusher->SetSize({ 32, 48 });
 }
 
 void NKTScene::OnUpdate()
