@@ -18,6 +18,7 @@ class TestBall :
 {
 public:
 	TestBall();
+	~TestBall();
 	void FixedUpdate(float dt) override;
 	void Render(HDC hdc) override;
 	

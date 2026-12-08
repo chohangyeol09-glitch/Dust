@@ -64,6 +64,9 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Dust_Fast", L"Texture\\dust_fast.bmp");
 	LoadTexture(L"Dust_Heavy", L"Texture\\dust_heavy.bmp");
 	LoadTexture(L"Dust_Split", L"Texture\\dust_split.bmp");
+
+	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
+	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
