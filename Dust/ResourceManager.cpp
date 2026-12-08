@@ -60,9 +60,10 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 void ResourceManager::RegisterTextures()
 {
 	LoadTexture(L"Dust_Normal", L"Texture\\dust_normal.bmp");
+	LoadTexture(L"Dust_Normal_m", L"Texture\\dust_normal_m_m.bmp");
 	LoadTexture(L"Dust_Fast", L"Texture\\dust_fast.bmp");
 	LoadTexture(L"Dust_Heavy", L"Texture\\dust_heavy.bmp");
-	LoadTexture(L"Dust_Splitter", L"Texture\\dust_splitter.bmp");
+	LoadTexture(L"Dust_Split", L"Texture\\dust_split.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
