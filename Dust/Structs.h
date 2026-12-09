@@ -48,7 +48,6 @@ struct UpgradeNodeInfo
 	int column;
 	int row;
 	vector<int> prereqs;
-	PrereqRule rule = PrereqRule::All;
 	int cost;
 	int maxLevel;
 	StatType stat;

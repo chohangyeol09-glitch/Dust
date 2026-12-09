@@ -182,6 +182,10 @@
       <Filter>Game\CHG</Filter>
     </ClInclude>
     <ClInclude Include="UpgradeNode.h" />
+    <ClInclude Include="UpgradeLink.h" />
+    <ClInclude Include="UpgradeScene.h">
+      <Filter>Engine\04.Scene</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -287,6 +291,10 @@
       <Filter>Game\CHG</Filter>
     </ClCompile>
     <ClCompile Include="UpgradeNode.cpp" />
+    <ClCompile Include="UpgradeLink.cpp" />
+    <ClCompile Include="UpgradeScene.cpp">
+      <Filter>Engine\04.Scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

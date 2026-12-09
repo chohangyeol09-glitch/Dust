@@ -61,28 +61,15 @@ bool GameManager::IsStageUnlocked(int stageIndex) const
 
 int GameManager::GetUpgradeLevel(int id) const
 {
-	if (id < 0 || id >= (int)m_upgradeLevels.size())
-	{
-		return 0;	
-	}
 	return m_upgradeLevels[id];
 }
 
 bool GameManager::IsUpgradeUnlocked(int id) const
 {
-	const UpgradeNodeInfo& node = UpgradeData::GetUpgradeInfo(id);
-	if (node.prereqs.empty())
-		return true;
-
-	bool any = false;
-	bool all = true;
-	for (int pre : node.prereqs)
-	{
-		bool preUpgraded = GetUpgradeLevel(pre) >= 1;
-		any = any || preUpgraded;
-		all = all && preUpgraded;
-	}
-	return node.rule == PrereqRule::All ? all : any;
+	for (int pre : UpgradeData::GetUpgradeInfo(id).prereqs)
+		if (GetUpgradeLevel(pre) < 1)
+			return false;
+	return true;
 }
 
 bool GameManager::IsUpgradeMaxed(int id) const
@@ -100,8 +87,9 @@ bool GameManager::TryBuy(int id)
 	if (id < 0 || id >= UpgradeData::GetCount() || !CanBuy(id))
 		return false;
 
-	if ((int)m_upgradeLevels.size() < UpgradeData::GetCount())
-		m_upgradeLevels.resize(UpgradeData::GetCount(), 0);
+	m_money -= UpgradeData::GetUpgradeInfo(id).cost;
+	++m_upgradeLevels[id];
+	return true;
 }
 
 float GameManager::GetStat(StatType stat) const

@@ -86,9 +86,3 @@ enum class StatType
 	ChoiceCount,          // 능력 선택지 +1
 	END
 };
-
-enum class PrereqRule 
-{
-	All,
-	Any 
-};

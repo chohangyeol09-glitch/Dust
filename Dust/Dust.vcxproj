@@ -188,7 +188,9 @@
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="UIPanel.h" />
     <ClInclude Include="UpgradeData.h" />
+    <ClInclude Include="UpgradeLink.h" />
     <ClInclude Include="UpgradeNode.h" />
+    <ClInclude Include="UpgradeScene.h" />
     <ClInclude Include="Wall.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Time.h" />
@@ -233,7 +235,9 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="UIPanel.cpp" />
     <ClCompile Include="UpgradeData.cpp" />
+    <ClCompile Include="UpgradeLink.cpp" />
     <ClCompile Include="UpgradeNode.cpp" />
+    <ClCompile Include="UpgradeScene.cpp" />
     <ClCompile Include="Wall.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="Time.cpp" />

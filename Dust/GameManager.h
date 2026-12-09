@@ -1,4 +1,5 @@
 #pragma once
+#include "UpgradeData.h"
 class GameManager
 {
 	DECLARE_SINGLE(GameManager);
@@ -43,5 +44,5 @@ private:
 	int m_money = 0;
 	int m_runMoney = 0;
 	std::set<int> m_clearedStages;
-	vector<int> m_upgradeLevels;
+	vector<int> m_upgradeLevels = vector<int>(UpgradeData::GetCount());
 };
