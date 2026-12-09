@@ -3,6 +3,7 @@
 #include "Rigidbody.h"
 #include "CircleCollider.h"
 #include "Animator.h"
+#include "Dust.h"
 
 MousePusher::MousePusher()
 {
@@ -25,17 +26,16 @@ MousePusher::MousePusher()
 void MousePusher::Update()
 {
 	Vec2 mouse = Input::GetMousePos();
-
-	float dt = fDT;
-	m_rb->SetVelocity(dt > 0.f 
-		? (mouse - GetPos()).Normalized() * m_pushPower/ dt 
-		: Vec2{});
-	//속도가 있어야 관성이 있어서 밀리더라 근데 이게 어울리는지는 모르겠음
-	SetPos(mouse);
+	Vec2 move = mouse - GetPos();
+	if (move.LengthSquared() > 1.f)
+	{
+		Vec2 newDir = move.Normalized();
+		m_dir = (m_dir + (newDir - m_dir) * 0.2f).Normalized();
+	}
 
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게
+	SetPos(mouse);
 	m_holding = GET_KEY(Key::LBUTTON);
-	m_collider->SetTrigger(!m_holding);
 }
 
 void MousePusher::Render(HDC hdc)
@@ -44,4 +44,24 @@ void MousePusher::Render(HDC hdc)
 		m_animator->Play(L"Sweep");
 	else
 		m_animator->Play(L"Idle");
+}
+
+void MousePusher::OnCollisionStay(Collider* other)
+{
+	if (!m_holding)
+		return;
+
+	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
+	if (dust == nullptr || dust->IsLocked())
+		return;
+
+	Rigidbody* rb = dust->GetComponent<Rigidbody>();
+	if (rb == nullptr)
+		return;
+
+	Vec2 toBroom = GetPos() - dust->GetPos();
+	Vec2 vel = rb->GetVelocity();
+
+	Vec2 accel = toBroom * m_pullPower - vel * m_damping;
+	rb->AddForce(accel * rb->GetMass());
 }

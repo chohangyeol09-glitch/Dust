@@ -11,10 +11,15 @@ public:
 	MousePusher();
 	void Update() override;
 	void Render(HDC hdc) override;
+	void OnCollisionStay(Collider* other) override;
 private:
 	Rigidbody* m_rb = nullptr;
 	CircleCollider* m_collider = nullptr;
 	Animator* m_animator = nullptr;
 	bool m_holding = false;
+	Vec2 m_dir = { 1.f, 0.f };
+
 	float m_pushPower = 0.3f;
+	float m_pullPower = 80.f;
+	float m_damping = 10.f;
 };
