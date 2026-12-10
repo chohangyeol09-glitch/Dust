@@ -63,5 +63,5 @@ void MousePusher::OnCollisionStay(Collider* other)
 	Vec2 vel = rb->GetVelocity();
 
 	Vec2 accel = toBroom * m_pullPower - vel * m_damping;
-	rb->AddForce(accel * rb->GetMass());
+	rb->AddForce(accel);
 }

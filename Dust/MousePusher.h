@@ -20,6 +20,6 @@ private:
 	Vec2 m_dir = { 1.f, 0.f };
 
 	float m_pushPower = 0.3f;
-	float m_pullPower = 80.f;
-	float m_damping = 10.f;
+	float m_pullPower = 80.f;//클수록 먼지가 잘 따라옴
+	float m_damping = 10.f;//클수록 느리게 따라옴
 };
