@@ -30,13 +30,15 @@ struct StageInfo
 	vector<RoundInfo> rounds;
 };
 
-struct DustAnimInfo
+struct UpgradeNodeInfo
 {
-	const wchar_t* textureKey = nullptr; 
-	float left = 0.f;
-	float top = 0.f;
-	float frameWidth = 0.f; 
-	float frameHeight = 0.f;
-	int frameCount = 1;
-	float frameTime = 0.1f;
+	const wchar_t* name;
+	const wchar_t* desc;
+	int column;
+	int row;
+	vector<int> prereqs;
+	int cost;
+	int maxLevel;
+	StatType stat;
+	float valuePerLevel;
 };

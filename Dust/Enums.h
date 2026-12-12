@@ -8,8 +8,9 @@ enum class Layer
 	PlayerBullet,
 	EnemyBullet,
 	Wall,
-	UI,
+	Skill,
 	Effect,
+	UI,
 	END
 };
 
@@ -32,6 +33,8 @@ enum class PenType
 	Red,
 	Black,        
 	ButtonHover,
+	LinkOn,
+	LinkOff,
 	END
 };
 
@@ -60,4 +63,27 @@ enum class GameState
 	Playing,
 	SelectAbility,
 	Result
+};
+
+enum class StatType
+{
+	BroomRadius,          // ���� +%
+	BroomPower,           // �̴� �� +%
+	SkillCooldown,        // ��� ��ų ��ٿ� -% (���� ����)
+	UnlockRobotVacuum,    // �ر���
+	RobotDuration,        // ���� �ð� +��
+	RobotSpeed,           // �̵� �ӵ� +%
+	RobotSize,            // ũ��(������ �ε����� ����) +%
+	UnlockVacuum,         // �ر���
+	VacuumRadius,         // ���Ƶ��̴� ���� +%
+	VacuumPower,          // �����ޱ� ������ ������ �� +%
+	UnlockWeapon2,        // �ر��� (���Ⱑ �������� �̸� ����)
+	DustPanSize,          // ũ�� +%
+	MagnetDustPan,        // �ر���: �ֺ� ���� ������
+	MagnetRadius,         // �ڼ� ���� +%
+	GoldRate,             // ��� ȹ�淮 +%
+	BonusScore,           // ������ ���� +1
+	RoundTime,            // ���� �ð� +��
+	ChoiceCount,          // �ɷ� ������ +1
+	END
 };

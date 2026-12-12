@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "GameManager.h"
 #include "StageData.h"
+#include "UpgradeData.h"
 
 void GameManager::StartRun(int stageIndex)
 {
@@ -14,6 +15,7 @@ void GameManager::ResetRun()
 	m_roundIndex = 0;
 	m_abilities.clear();
 	m_runMoney = 0;
+	m_moneyCarry = 0.f;
 }
 
 int GameManager::GetRoundCount() const
@@ -56,4 +58,59 @@ bool GameManager::IsStageUnlocked(int stageIndex) const
 	if (stageIndex < 0 || stageIndex >= StageData::GetStageCount())
 		return false;
 	return stageIndex == 0 || IsStageCleared(stageIndex - 1);
+}
+
+int GameManager::GetUpgradeLevel(int id) const
+{
+	if (id < 0 || id >= (int)m_upgradeLevels.size())
+		return 0;
+	return m_upgradeLevels[id];
+}
+
+bool GameManager::IsUpgradeUnlocked(int id) const
+{
+	for (int i : UpgradeData::GetUpgradeInfo(id).prereqs)
+		if (GetUpgradeLevel(i) < 1)
+			return false;
+	return true;
+}
+
+bool GameManager::IsUpgradeMaxed(int id) const
+{
+	return GetUpgradeLevel(id) >= UpgradeData::GetUpgradeInfo(id).maxLevel;
+}
+
+bool GameManager::CanBuy(int id) const
+{
+	return IsUpgradeUnlocked(id) && !IsUpgradeMaxed(id) && m_money >= UpgradeData::GetUpgradeInfo(id).cost;
+}
+
+bool GameManager::TryBuy(int id)
+{
+	if (id < 0 || id >= UpgradeData::GetCount() || !CanBuy(id))
+		return false;
+
+	m_money -= UpgradeData::GetUpgradeInfo(id).cost;
+	++m_upgradeLevels[id];
+	return true;
+}
+
+float GameManager::GetStat(StatType stat) const
+{
+	float sum = 0.f;
+	for (int i = 0; i < UpgradeData::GetCount(); ++i)
+	{
+		const UpgradeNodeInfo& node = UpgradeData::GetUpgradeInfo(i);
+		if (node.stat == stat)
+			sum += node.valuePerLevel * m_upgradeLevels[i];
+	}
+	return sum;
+}
+
+void GameManager::EarnMoney(int baseAmount)
+{
+	float total = baseAmount * (1.f + GetStat(StatType::GoldRate)) + m_moneyCarry;
+	int whole = (int)total;
+	m_moneyCarry = total - whole;
+	AddMoney(whole);
 }

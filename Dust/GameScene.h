@@ -25,12 +25,15 @@ private:
 	Vec2 GetRandomSpawnPos(float radius) const;
 
 	void CreateTools();
+	void UpdateRobotSkill();
+	bool CanUseRobot() const;
 private:
-	static constexpr int ABILITY_COUNT = 3;
 	GameState m_state = GameState::Playing;
 	const RoundInfo* m_round = nullptr;   
 	float m_timeLeft = 0.f;               
-	Button* m_abilityButtons[ABILITY_COUNT] = {}; 
+	vector<Button*> m_abilityButtons;
 	ResultPanel* m_resultPanel = nullptr; 
 	Button* m_exitButton = nullptr;       
+	float m_robotCooldown = 0.f;
+	bool  m_robotCheat = false;
 };

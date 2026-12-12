@@ -33,6 +33,8 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::Red] = ::CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 	m_pens[(int)PenType::Black] = ::CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
 	m_pens[(int)PenType::ButtonHover] = ::CreatePen(PS_SOLID, 2, RGB(230, 120, 0));
+	m_pens[(int)PenType::LinkOn] = ::CreatePen(PS_SOLID, 2, RGB(60, 60, 60));
+	m_pens[(int)PenType::LinkOff] = ::CreatePen(PS_SOLID, 1, RGB(190, 190, 190));
 }
 
 void ResourceManager::Release()

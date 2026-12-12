@@ -7,7 +7,6 @@
 #include "DustData.h"
 #include "Random.h"
 #include "Animator.h"
-//#include "Random.h"
 #include "ResourceManager.h"
 #include "DustPan.h"
 
@@ -62,7 +61,7 @@ void Dust::Setup(DustType type)
 	m_info = &DustData::GetInfo(type);
 	SetSize({ m_info->size, m_info->size });
 	m_rigidbody->SetMass(m_info->mass);
-	m_skillTImer = m_info->skillDelay;
+	m_skillTimer = m_info->skillDelay;
 	SetupAnimation();
 	ChangeDirection();
 }
@@ -75,8 +74,8 @@ void Dust::Update()
 
 	if (m_info->skill != DustSkill::None)
 	{
-		m_skillTImer -= fDT;
-		if (m_skillTImer <= 0.f)
+		m_skillTimer -= fDT;
+		if (m_skillTimer <= 0.f)
 			RunSkill();
 	}
 }
@@ -111,6 +110,7 @@ void Dust::SetupAnimation()
 	}
 	m_animator->Play(clipName);
 }
+
 void Dust::Render(HDC hdc)
 {
 	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
@@ -157,8 +157,9 @@ void Dust::Catch()
 		return;
 	Destroy();
 	GameManager* gm = GET_SINGLE(GameManager);
-	gm->AddScore(m_info->score);  
-	gm->AddMoney(m_info->score);  
+	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
+	gm->AddScore(score);  
+	gm->EarnMoney(score);  
 }
 
 void Dust::Lock(DustPan* pan)
