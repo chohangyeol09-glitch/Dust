@@ -23,6 +23,7 @@ public:
 	int  GetRoundScore() const { return m_roundScore; }
 	void AddMoney(int amount);
 	int  GetMoney() const { return m_money; }
+	void EarnMoney(int baseAmount);
 	int GetRunMoney() const { return m_runMoney; }
 
 	void MarkStageCleared(int stageIndex) { m_clearedStages.insert(stageIndex); }
@@ -43,6 +44,7 @@ private:
 	int m_roundScore = 0;
 	int m_money = 0;
 	int m_runMoney = 0;
+	float m_moneyCarry = 0.f;
 	std::set<int> m_clearedStages;
 	vector<int> m_upgradeLevels = vector<int>(UpgradeData::GetCount());
 };

@@ -21,10 +21,8 @@ constexpr float CONTENT_PAD = 20.f;
 constexpr float PAGE_RATIO = 0.65f; 
 constexpr float SCROLL_LERP = 10.f;
 constexpr float KEY_SCROLL_SPEED = 400.f;
-constexpr float WHEEL_SCROLL = 80.f;
-constexpr int   CHEAT_MONEY = 100;
 
-UIPanel* AddPanel(Scene* scene, Vec2 pos, Vec2 size)
+static UIPanel* AddPanel(Scene* scene, Vec2 pos, Vec2 size)
 {
 	UIPanel* panel = scene->AddObject<UIPanel>(Layer::UI);
 	panel->SetPos(pos);
@@ -33,7 +31,7 @@ UIPanel* AddPanel(Scene* scene, Vec2 pos, Vec2 size)
 	return panel;
 }
 
-Button* AddButton(Scene* scene, const wstring& text, Vec2 pos, Vec2 size, std::function<void()> onClick)
+static Button* AddButton(Scene* scene, const wstring& text, Vec2 pos, Vec2 size, std::function<void()> onClick)
 {
 	Button* button = scene->AddObject<Button>(Layer::UI);
 	button->SetPos(pos);
@@ -53,13 +51,13 @@ void UpgradeScene::Init()
 
 	int maxColumn = 0;
 	int count = UpgradeData::GetCount();
-	for (int id = 0; id < count; ++id)
+	for (int i = 0; i < count; ++i)
 	{
-		const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(id);
+		const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(i);
 		Vec2 world{ FIRST_COL_X + info.column * COL_GAP, ROW0_Y + info.row * ROW_GAP };
 		UpgradeNode* node = AddObject<UpgradeNode>(Layer::Default);
 		node->SetSize({ NODE_W, NODE_H });
-		node->Init(this, id, world);
+		node->Init(this, i, world);
 		m_nodes.push_back(node);
 		maxColumn = std::max(maxColumn, info.column);
 	}
@@ -88,7 +86,7 @@ void UpgradeScene::OnUpdate()
 		Scroll(-KEY_SCROLL_SPEED * fDT);
 	if (GET_KEY(Key::D) || GET_KEY(Key::RIGHT))
 		Scroll(KEY_SCROLL_SPEED * fDT);
-	if (GET_KEY(Key::ESC))
+	if (GET_KEYDOWN(Key::ESC))
 		GET_SINGLE(SceneManager)->LoadScene(L"Title");
 
 	m_viewX += (m_targetX - m_viewX) * std::min(1.f, SCROLL_LERP * fDT);
@@ -98,6 +96,8 @@ void UpgradeScene::OnUpdate()
 	m_leftBtn->SetEnabled(m_targetX > 0.f);
 	m_rightBtn->SetEnabled(m_targetX < m_maxViewX);
 
+	if (GET_KEYDOWN(Key::F5))
+		GET_SINGLE(GameManager)->AddMoney(100);
 }
 
 void UpgradeScene::OnRender(HDC hdc)
@@ -123,7 +123,7 @@ void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 	COLORREF stateColor = RGB(0, 0, 0);
 	if (gm->IsUpgradeMaxed(id))
 		state = L"최대 레벨";
-	else if (gm->IsUpgradeMaxed(id))
+	else if (!gm->IsUpgradeUnlocked(id))
 	{
 		state = L"잠김: 선행 노드 미구매";
 		stateColor = RGB(110, 110, 110);

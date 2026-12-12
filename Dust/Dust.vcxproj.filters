@@ -186,6 +186,7 @@
     <ClInclude Include="UpgradeScene.h">
       <Filter>Engine\04.Scene</Filter>
     </ClInclude>
+    <ClInclude Include="RobotVacuum.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -295,6 +296,7 @@
     <ClCompile Include="UpgradeScene.cpp">
       <Filter>Engine\04.Scene</Filter>
     </ClCompile>
+    <ClCompile Include="RobotVacuum.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

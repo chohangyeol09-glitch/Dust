@@ -15,6 +15,7 @@ void GameManager::ResetRun()
 	m_roundIndex = 0;
 	m_abilities.clear();
 	m_runMoney = 0;
+	m_moneyCarry = 0.f;
 }
 
 int GameManager::GetRoundCount() const
@@ -61,13 +62,15 @@ bool GameManager::IsStageUnlocked(int stageIndex) const
 
 int GameManager::GetUpgradeLevel(int id) const
 {
+	if (id < 0 || id >= (int)m_upgradeLevels.size())
+		return 0;
 	return m_upgradeLevels[id];
 }
 
 bool GameManager::IsUpgradeUnlocked(int id) const
 {
-	for (int pre : UpgradeData::GetUpgradeInfo(id).prereqs)
-		if (GetUpgradeLevel(pre) < 1)
+	for (int i : UpgradeData::GetUpgradeInfo(id).prereqs)
+		if (GetUpgradeLevel(i) < 1)
 			return false;
 	return true;
 }
@@ -95,12 +98,19 @@ bool GameManager::TryBuy(int id)
 float GameManager::GetStat(StatType stat) const
 {
 	float sum = 0.f;
-	int count = std::min((int)m_upgradeLevels.size(), UpgradeData::GetCount());
-	for (int i = 0; i < count; ++i)
+	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
 		const UpgradeNodeInfo& node = UpgradeData::GetUpgradeInfo(i);
 		if (node.stat == stat)
 			sum += node.valuePerLevel * m_upgradeLevels[i];
 	}
 	return sum;
+}
+
+void GameManager::EarnMoney(int baseAmount)
+{
+	float total = baseAmount * (1.f + GetStat(StatType::GoldRate)) + m_moneyCarry;
+	int whole = (int)total;
+	m_moneyCarry = total - whole;
+	AddMoney(whole);
 }

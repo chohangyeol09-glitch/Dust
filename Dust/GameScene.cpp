@@ -10,6 +10,7 @@
 #include "Button.h"
 #include "ResultPanel.h"
 #include "Random.h"
+#include "RobotVacuum.h"
 
 constexpr float WALL_THICK = 64.f;    
 constexpr float SPAWN_MARGIN = 4.f;   
@@ -23,16 +24,23 @@ constexpr float HUD_W = 120.f;
 constexpr float HUD_H = 24.f;      
 constexpr float TIME_W = 150.f;
 constexpr float TIME_MARGIN = 8.f; 
+constexpr int BASE_ABILITY_COUNT = 3;
+constexpr float ABILITY_GAP = 150.f;
+constexpr float ROBOT_COOLDOWN = 8.f;
+constexpr float ROBOT_MIN_COOLDOWN = 1.f;
+constexpr float ROBOT_HUD_W = 150.f;
 
 void GameScene::Init()
 {
 	m_state = GameState::Playing;
 	m_round = nullptr;
 	m_timeLeft = 0.f;
-
-
+	m_robotCooldown = 0.f;
+	m_robotCheat = false;
 
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Wall, Layer::Dust, true);
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Skill, Layer::Dust, true);
+
 
 	CreateWalls();
 	CreateAbilityButtons();
@@ -65,6 +73,14 @@ void GameScene::OnRender(HDC hdc)
 		Utils::DrawTextColorBox(hdc, timePos, { TIME_W, HUD_H }, timeText);
 	}
 
+	if (CanUseRobot())
+	{
+		wstring robotText = (m_robotCooldown > 0.f)
+			? std::format(L"로봇(Q) {:.1f}초", m_robotCooldown)
+			: L"로봇(Q) 준비";
+		Vec2 robotPos { WINDOW_WIDTH - TIME_MARGIN - ROBOT_HUD_W / 2.f, HUD_Y };
+		Utils::DrawTextColorBox(hdc, robotPos, { ROBOT_HUD_W, HUD_H }, robotText);
+	}
 }
 
 
@@ -88,16 +104,19 @@ void GameScene::CreateWall(Vec2 pos, Vec2 size)
 
 void GameScene::CreateAbilityButtons()
 {
-	for (int i = 0; i < ABILITY_COUNT; ++i)
+	m_abilityButtons.clear();   
+	int count = BASE_ABILITY_COUNT + (int)GET_SINGLE(GameManager)->GetStat(StatType::ChoiceCount);
+	for (int i = 0; i < count; ++i)
 	{
-		int abilityId = i + 1; 
+		int abilityId = i + 1;
 		Button* button = AddObject<Button>(Layer::UI);
-		button->SetPos({ WINDOW_WIDTH / 2 + (i - 1) * 170, WINDOW_HEIGHT / 2 + 20 });
+		float x = WINDOW_WIDTH / 2.f + (i - (count - 1) / 2.f) * ABILITY_GAP;  
+		button->SetPos({ x, WINDOW_HEIGHT / 2.f + 20.f });
 		button->SetSize({ 140, 48 });
 		button->SetText(std::format(L"능력 {}", abilityId));
 		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
-		button->SetActive(false); 
-		m_abilityButtons[i] = button;
+		button->SetActive(false);
+		m_abilityButtons.push_back(button);   
 	}
 }
 
@@ -132,6 +151,7 @@ void GameScene::StartRound()
 
 	gm->ResetRoundScore();
 	m_timeLeft = m_round->timeLimit;
+	m_robotCooldown = 0.f;
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
 
@@ -146,6 +166,7 @@ void GameScene::StartRound()
 void GameScene::UpdatePlaying()
 {
 	UpdateCheatKey();
+	UpdateRobotSkill();
 	m_timeLeft -= fDT;
 	if (m_timeLeft <= 0.f || Dust::GetAliveCount() == 0)
 		EndRound();
@@ -156,7 +177,7 @@ void GameScene::UpdateCheatKey()
 	if (GET_KEYDOWN(Key::F2))
 	{
 		vector<Dust*> targets = Dust::GetAll();   
-		for (Dust* dust : targets)
+		for (Dust* dust : Dust::GetAll())
 			dust->Catch();
 	}
 	if (GET_KEYDOWN(Key::F3))
@@ -171,6 +192,12 @@ void GameScene::UpdateCheatKey()
 	}
 	if (GET_KEYDOWN(Key::F4))
 		m_timeLeft = 0.f;
+
+	if (GET_KEYDOWN(Key::F5))
+	{
+		m_robotCheat = !m_robotCheat;
+		m_robotCooldown = 0.f;
+	}
 }
 
 void GameScene::EndRound()
@@ -227,6 +254,7 @@ void GameScene::OnAbilitySelected(int abilityId)
 
 	for (Dust* dust : Dust::GetAll())
 		dust->Destroy();
+	RobotVacuum::DestroyAll();
 
 	gm->NextRound();
 	StartRound();
@@ -236,4 +264,26 @@ Vec2 GameScene::GetRandomSpawnPos(float radius) const
 {
 	float gap = radius + SPAWN_MARGIN;
 	return { Random::Range(gap, WINDOW_WIDTH - gap), Random::Range(gap, WINDOW_HEIGHT - gap) };
+}
+
+void GameScene::UpdateRobotSkill()
+{
+	if (!CanUseRobot())
+		return;
+
+	m_robotCooldown = std::max(0.f, m_robotCooldown - fDT);
+	if (m_robotCooldown > 0.f || !GET_KEYDOWN(Key::Q))
+		return;
+
+	Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
+	Vec2 dir = Input::GetMousePos() - center;
+	RobotVacuum::Spawn(center, dir);
+
+	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  // SkillCooldown은 음수
+	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
+}
+
+bool GameScene::CanUseRobot() const
+{
+	return m_robotCheat || GET_SINGLE(GameManager)->HasUpgrade(StatType::UnlockRobotVacuum);
 }

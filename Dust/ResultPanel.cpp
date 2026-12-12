@@ -14,11 +14,10 @@ void ResultPanel::Render(HDC hdc)
 
 	Vec2 pos = GetPos();
 	Vec2 size = GetSize();
-	{
-		GDISelector brush(hdc, BrushType::White);
-		GDISelector pen(hdc, PenType::Black);
-		Utils::DrawRect(hdc, pos, size);
-	}
+	
+	GDISelector brush(hdc, BrushType::White);
+	GDISelector pen(hdc, PenType::Black);
+	Utils::DrawRect(hdc, pos, size);
 
 	float top = pos.y - size.y / 2.f;
 	Utils::DrawTextColorBox(hdc, { pos.x, top + TITLE_Y }, { size.x, TEXT_HEIGHT }, m_title);

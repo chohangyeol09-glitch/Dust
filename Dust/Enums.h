@@ -8,8 +8,9 @@ enum class Layer
 	EnemyBullet,
 	Wall,
 	Dust,
-	UI,
+	Skill,
 	Effect,
+	UI,
 	END
 };
 
