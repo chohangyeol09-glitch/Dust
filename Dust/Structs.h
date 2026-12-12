@@ -42,3 +42,4 @@ struct UpgradeNodeInfo
 	StatType stat;
 	float valuePerLevel;
 };
+

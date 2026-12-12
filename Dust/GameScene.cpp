@@ -110,21 +110,21 @@ void GameScene::CreateWall(Vec2 pos, Vec2 size)
 
 void GameScene::CreateAbilityButtons()
 {
-	m_abilityButtons.clear();   
+	m_abilityButtons.clear();
 	int count = BASE_ABILITY_COUNT + (int)GET_SINGLE(GameManager)->GetStat(StatType::ChoiceCount);
 	for (int i = 0; i < count; ++i)
 	{
 		int abilityId = i + 1;
-		Button* button = AddObject<Button>(Layer::UI);
-		float x = WINDOW_WIDTH / 2.f + (i - (count - 1) / 2.f) * ABILITY_GAP;  
-		button->SetPos({ x, WINDOW_HEIGHT / 2.f + 20.f });
-		button->SetSize({ 140, 48 });
-		button->SetText(std::format(L"능력 {}", abilityId));
-		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
+		float x = WINDOW_WIDTH / 2.f + (i - (count - 1) / 2.f) * ABILITY_GAP;
+		Button* button = Button::Create(this, std::format(L"능력 {}", abilityId),
+			{ x, WINDOW_HEIGHT / 2.f + 20.f }, { 140, 48 },
+			[this, abilityId]() { OnAbilitySelected(abilityId); });
 		button->SetActive(false);
-		m_abilityButtons.push_back(button);   
+		m_abilityButtons.push_back(button);
 	}
 }
+
+
 
 void GameScene::CreateResultUI()
 {
@@ -135,12 +135,9 @@ void GameScene::CreateResultUI()
 	m_resultPanel->SetSize({ RESULT_W, RESULT_H });
 	m_resultPanel->SetActive(false);  
 
-	m_exitButton = AddObject<Button>(Layer::UI);
-	m_exitButton->SetPos({ center.x, center.y + RESULT_H / 2.f - EXIT_FROM_BOTTOM });
-	m_exitButton->SetSize({ EXIT_W, EXIT_H });
-	m_exitButton->SetZOrder(1);
-	m_exitButton->SetText(L"나가기");
-	m_exitButton->SetOnClick([]() { GET_SINGLE(SceneManager)->LoadScene(L"Title"); });
+	m_exitButton = Button::Create(this, L"나f가기",
+		{ center.x, center.y + RESULT_H / 2.f - EXIT_FROM_BOTTOM }, { EXIT_W, EXIT_H },
+		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
 	m_exitButton->SetActive(false);
 }
 

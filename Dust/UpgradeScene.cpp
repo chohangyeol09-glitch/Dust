@@ -31,17 +31,6 @@ static UIPanel* AddPanel(Scene* scene, Vec2 pos, Vec2 size)
 	return panel;
 }
 
-static Button* AddButton(Scene* scene, const wstring& text, Vec2 pos, Vec2 size, std::function<void()> onClick)
-{
-	Button* button = scene->AddObject<Button>(Layer::UI);
-	button->SetPos(pos);
-	button->SetSize(size);
-	button->SetText(text);
-	button->SetOnClick(std::move(onClick));
-	button->SetZOrder(1);
-	return button;
-}
-
 void UpgradeScene::Init()
 {
 	m_nodes.clear();
@@ -72,11 +61,11 @@ void UpgradeScene::Init()
 	AddPanel(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
 	AddPanel(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
 	
-	AddButton(this, L"뒤로", { 40.f, TOP_BAR_H / 2.f }, { 64.f, 24.f },
-		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Title"); });
-	m_leftBtn = AddButton(this, L"<", { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
+	Button::Create(this, L"뒤로", { 40.f, TOP_BAR_H / 2.f }, { 64.f, 24.f },
+		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Lobby"); });
+	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(-WINDOW_WIDTH * PAGE_RATIO); });
-	m_rightBtn = AddButton(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
+	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(WINDOW_WIDTH * PAGE_RATIO); });
 }
 

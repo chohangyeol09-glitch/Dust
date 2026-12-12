@@ -16,6 +16,26 @@ const vector<StageInfo> STAGES =
 		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 25.f},
 		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 25.f},
 	}},
+	{{
+		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 23.f},
+		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 25.f},
+	}},
+	{{
+		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 23.f},
+		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 25.f},
+	}},
+	{{
+		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 23.f},
+		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 25.f},
+	}},
+	{{
+		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 23.f},
+		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 25.f},
+	}},
 };
 
 int StageData::GetStageCount()

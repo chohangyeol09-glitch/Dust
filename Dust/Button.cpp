@@ -1,5 +1,18 @@
 #include "pch.h"
 #include "Button.h"
+#include "Scene.h"
+
+Button* Button::Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
+	std::function<void()> onClick)
+{
+	Button* button = scene->AddObject<Button>(Layer::UI);
+	button->SetPos(pos);
+	button->SetSize(size);
+	button->SetText(text);
+	button->SetOnClick(std::move(onClick));
+	button->SetZOrder(1); 
+	return button;
+}
 
 void Button::Update()
 {
