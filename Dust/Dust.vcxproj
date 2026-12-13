@@ -192,6 +192,7 @@
     <ClInclude Include="UpgradeLink.h" />
     <ClInclude Include="UpgradeNode.h" />
     <ClInclude Include="UpgradeScene.h" />
+    <ClInclude Include="VacuumSkill.h" />
     <ClInclude Include="Wall.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Time.h" />
@@ -240,6 +241,7 @@
     <ClCompile Include="UpgradeLink.cpp" />
     <ClCompile Include="UpgradeNode.cpp" />
     <ClCompile Include="UpgradeScene.cpp" />
+    <ClCompile Include="VacuumSkill.cpp" />
     <ClCompile Include="Wall.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="Time.cpp" />

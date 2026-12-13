@@ -4,6 +4,7 @@
 #include "CircleCollider.h"
 #include "Animator.h"
 #include "Dust.h"
+#include "VacuumSkill.h"
 
 MousePusher::MousePusher()
 {
@@ -12,6 +13,8 @@ MousePusher::MousePusher()
 
 	m_collider = AddComponent<CircleCollider>();
 	m_collider->SetTrigger(true);
+
+	m_vacuumSkill = AddComponent<VacuumSkill>();
 
 	m_animator = AddComponent<Animator>();
 	m_animator->AddAnimation(L"Idle", L"BroomStick_m",
@@ -25,6 +28,14 @@ MousePusher::MousePusher()
 
 void MousePusher::Update()
 {
+	if(GET_KEYDOWN(Key::F2))
+		SetMode(m_mode == BroomMode::Push ? BroomMode::Dribble : BroomMode::Push);
+	if (GET_KEYDOWN(Key::F3))
+	{
+		cout << "야르렁";
+		m_vacuumSkill->SetUnlocked(!m_vacuumSkill->IsUnlocked());
+	}
+
 	Vec2 mouse = Input::GetMousePos();
 	Vec2 move = mouse - GetPos();
 	if (move.LengthSquared() > 1.f)
