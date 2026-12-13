@@ -8,6 +8,7 @@
 constexpr float STAGE_BUTTON_SIZE = 64.f;                     
 constexpr float STAGE_BUTTON_GAP = 110.f;                     
 constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 40.f;
+constexpr float UPGRADE_BUTTON_Y = STAGE_BUTTON_Y + 70.f;
 
 void TitleScene::Init()
 {
@@ -27,6 +28,15 @@ void TitleScene::Init()
 				GET_SINGLE(SceneManager)->LoadScene(L"Game");
 			});
 	}
+
+	Button* upgrade = AddObject<Button>(Layer::UI);
+	upgrade->SetPos({ WINDOW_WIDTH / 2.f, UPGRADE_BUTTON_Y });
+	upgrade->SetSize({ 120.f, 32.f });
+	upgrade->SetText(L"강화");
+	upgrade->SetOnClick([]()
+		{
+			GET_SINGLE(SceneManager)->LoadScene(L"Upgrade");
+		});
 }
 
 void TitleScene::OnUpdate()
@@ -39,4 +49,7 @@ void TitleScene::OnRender(HDC hdc)
 {
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 - 50 }, { WINDOW_WIDTH, 60 },
 		L"DUST");
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 90.f, 20.f }, { 160.f, 24.f },
+		std::format(L"돈: {}G", GET_SINGLE(GameManager)->GetMoney()),
+		RGB(0, 0, 0), DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 }

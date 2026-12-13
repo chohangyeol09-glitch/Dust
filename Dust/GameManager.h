@@ -1,4 +1,5 @@
 #pragma once
+#include "UpgradeData.h"
 class GameManager
 {
 	DECLARE_SINGLE(GameManager);
@@ -22,12 +23,20 @@ public:
 	int  GetRoundScore() const { return m_roundScore; }
 	void AddMoney(int amount);
 	int  GetMoney() const { return m_money; }
+	void EarnMoney(int baseAmount);
 	int GetRunMoney() const { return m_runMoney; }
 
 	void MarkStageCleared(int stageIndex) { m_clearedStages.insert(stageIndex); }
 	bool IsStageCleared(int stageIndex) const { return m_clearedStages.contains(stageIndex); }
 	bool IsStageUnlocked(int stageIndex) const;   
 
+	int GetUpgradeLevel(int id) const;
+	bool IsUpgradeUnlocked(int id) const;
+	bool IsUpgradeMaxed(int id) const;
+	bool CanBuy(int id) const;
+	bool TryBuy(int id);
+	float GetStat(StatType stat) const;
+	bool HasUpgrade(StatType stat) const { return GetStat(stat) > 0.f; }
 private:
 	int m_stageIndex = -1;
 	int m_roundIndex = 0;
@@ -35,5 +44,7 @@ private:
 	int m_roundScore = 0;
 	int m_money = 0;
 	int m_runMoney = 0;
+	float m_moneyCarry = 0.f;
 	std::set<int> m_clearedStages;
+	vector<int> m_upgradeLevels = vector<int>(UpgradeData::GetCount());
 };
