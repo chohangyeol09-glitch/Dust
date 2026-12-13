@@ -3,6 +3,9 @@
 class Rigidbody;
 class CircleCollider;
 class Animator;
+
+enum class BroomMode { Push, Dribble };
+
 //마우스 따라다니는 테스트용 충돌 원
 class MousePusher : 
 	public Object
@@ -12,12 +15,14 @@ public:
 	void Update() override;
 	void Render(HDC hdc) override;
 	void OnCollisionStay(Collider* other) override;
+	void SetMode(BroomMode mode);
 private:
 	Rigidbody* m_rb = nullptr;
 	CircleCollider* m_collider = nullptr;
 	Animator* m_animator = nullptr;
 	bool m_holding = false;
 	Vec2 m_dir = { 1.f, 0.f };
+	BroomMode m_mode = BroomMode::Push;
 
 	float m_pushPower = 0.3f;
 	float m_pullPower = 80.f;//클수록 먼지가 잘 따라옴

@@ -36,6 +36,9 @@ void MousePusher::Update()
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게
 	SetPos(mouse);
 	m_holding = GET_KEY(Key::LBUTTON);
+
+	if (m_mode == BroomMode::Push)
+		m_collider->SetTrigger(!m_holding);
 }
 
 void MousePusher::Render(HDC hdc)
@@ -48,7 +51,7 @@ void MousePusher::Render(HDC hdc)
 
 void MousePusher::OnCollisionStay(Collider* other)
 {
-	if (!m_holding)
+	if (m_mode != BroomMode::Dribble || !m_holding)
 		return;
 
 	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
@@ -64,4 +67,19 @@ void MousePusher::OnCollisionStay(Collider* other)
 
 	Vec2 accel = toBroom * m_pullPower - vel * m_damping;
 	rb->AddForce(accel);
+}
+
+void MousePusher::SetMode(BroomMode mode)
+{
+	m_mode = mode;
+	if (m_mode == BroomMode::Push)
+	{
+		m_collider->SetRadius(0.f);
+		m_collider->SetTrigger(true);
+	}
+	else
+	{
+		m_collider->SetRadius(40.f);
+		m_collider->SetTrigger(true);
+	}
 }
