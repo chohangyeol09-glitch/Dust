@@ -13,7 +13,7 @@ public:
 	void Render(HDC hdc) override;
 	Vec2 GetInside(Vec2 pos, float radius) const;
 
-	void SetBaseSize(float addSize) 
+	void AddBaseSize(float addSize) 
 	{
 		m_size.x += addSize; m_size.y += addSize; RefreshStats();
 	}

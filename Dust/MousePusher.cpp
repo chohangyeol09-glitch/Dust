@@ -5,6 +5,15 @@
 #include "Animator.h"
 #include "Dust.h"
 #include "VacuumSkill.h"
+#include "GameManager.h"
+
+//기본값
+constexpr float BASE_PUSH_RADIUS = 16.f;
+constexpr float BASE_DRIBBLE_RADIUS = 40.f;
+constexpr float BASE_PUSH_POWER = 1.f;
+constexpr float BASE_PULL_POWER = 80.f;
+constexpr float BASE_DAMPING = 10.f;
+constexpr float MAX_BROOM_SPEED = 1500.f;
 
 MousePusher::MousePusher()
 {
@@ -24,6 +33,7 @@ MousePusher::MousePusher()
 		->SetEndEvent([this]() { m_animator->Play(L"Idle"); });
 
 	m_animator->Play(L"Idle");
+	RefreshStats();
 }
 
 void MousePusher::Update()
@@ -43,6 +53,15 @@ void MousePusher::Update()
 		Vec2 newDir = move.Normalized();
 		m_dir = (m_dir + (newDir - m_dir) * 0.2f).Normalized();
 	}
+
+	Vec2 v{};
+	if (fDT > 0.f && m_mode == BroomMode::Push && m_holding)
+	{
+		v = (mouse - GetPos()) / fDT * m_pushPower;
+		if (v.LengthSquared() > MAX_BROOM_SPEED * MAX_BROOM_SPEED)
+			v = v.Normalized() * MAX_BROOM_SPEED;
+	}
+	m_rb->SetVelocity(v);
 
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게
 	SetPos(mouse);
@@ -83,14 +102,26 @@ void MousePusher::OnCollisionStay(Collider* other)
 void MousePusher::SetMode(BroomMode mode)
 {
 	m_mode = mode;
-	if (m_mode == BroomMode::Push)
-	{
-		m_collider->SetRadius(0.f);
-		m_collider->SetTrigger(true);
-	}
-	else
-	{
-		m_collider->SetRadius(40.f);
-		m_collider->SetTrigger(true);
-	}
+	m_collider->SetRadius(
+		mode == BroomMode::Push 
+		? m_pushRadius 
+		: m_dribbleRadius);
+	m_collider->SetTrigger(true);
+}
+
+void MousePusher::RefreshStats()
+{
+	GameManager* gm = GET_SINGLE(GameManager);
+
+	float radius = 1.f + gm->GetStat(StatType::BroomRadius);
+	m_pushRadius = BASE_PUSH_RADIUS * radius;
+	m_dribbleRadius = BASE_DRIBBLE_RADIUS * radius;
+
+	m_pushPower = BASE_PUSH_POWER * (1.f + gm->GetStat(StatType::BroomPower));
+
+	float pull = 1.f + gm->GetStat(StatType::BroomPower);
+	m_pullPower = BASE_PULL_POWER * pull;
+	m_damping = BASE_DAMPING * std::sqrt(pull);
+
+	SetMode(m_mode);
 }
