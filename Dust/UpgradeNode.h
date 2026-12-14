@@ -16,4 +16,4 @@ private:
 	int m_id = -1;
 	Vec2 m_worldPos;
 };
-
+	

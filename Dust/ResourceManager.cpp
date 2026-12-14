@@ -96,6 +96,7 @@ void ResourceManager::RegisterTextures()
 	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
 	//LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
 	//LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
+	LoadTexture(L"BG_Floor_Wood", L"Texture\\BG_floor_wood.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

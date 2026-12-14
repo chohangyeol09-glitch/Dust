@@ -32,9 +32,6 @@
     <Filter Include="Engine\06.Component">
       <UniqueIdentifier>{a4d7c34a-f8b1-4f4a-abd5-f2867ce1601e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07.UI">
-      <UniqueIdentifier>{0a517109-5f4b-4b4b-9d55-d02ceee5e879}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\08.Module">
       <UniqueIdentifier>{7db41072-307e-44fe-971e-bf706f169e29}</UniqueIdentifier>
     </Filter>
@@ -55,6 +52,9 @@
     </Filter>
     <Filter Include="Game\CHG">
       <UniqueIdentifier>{ab982f7d-3fa3-4b0e-90dc-56925f958211}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07.UI">
+      <UniqueIdentifier>{0a517109-5f4b-4b4b-9d55-d02ceee5e879}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +187,9 @@
       <Filter>Engine\04.Scene</Filter>
     </ClInclude>
     <ClInclude Include="RobotVacuum.h" />
+    <ClInclude Include="Background.h" />
+    <ClInclude Include="LobbyScene.h" />
+    <ClInclude Include="StageSelectScene.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -297,6 +300,9 @@
       <Filter>Engine\04.Scene</Filter>
     </ClCompile>
     <ClCompile Include="RobotVacuum.cpp" />
+    <ClCompile Include="Background.cpp" />
+    <ClCompile Include="LobbyScene.cpp" />
+    <ClCompile Include="StageSelectScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

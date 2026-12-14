@@ -22,15 +22,6 @@ constexpr float PAGE_RATIO = 0.65f;
 constexpr float SCROLL_LERP = 10.f;
 constexpr float KEY_SCROLL_SPEED = 400.f;
 
-static UIPanel* AddPanel(Scene* scene, Vec2 pos, Vec2 size)
-{
-	UIPanel* panel = scene->AddObject<UIPanel>(Layer::UI);
-	panel->SetPos(pos);
-	panel->SetSize(size);
-	panel->SetZOrder(0);
-	return panel;
-}
-
 void UpgradeScene::Init()
 {
 	m_nodes.clear();
@@ -39,8 +30,7 @@ void UpgradeScene::Init()
 	AddObject<UpgradeLink>(Layer::BackGround)->SetScene(this);
 
 	int maxColumn = 0;
-	int count = UpgradeData::GetCount();
-	for (int i = 0; i < count; ++i)
+	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
 		const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(i);
 		Vec2 world{ FIRST_COL_X + info.column * COL_GAP, ROW0_Y + info.row * ROW_GAP };
@@ -56,10 +46,10 @@ void UpgradeScene::Init()
 
 	float midH = WINDOW_HEIGHT - TOP_BAR_H - BOTTOM_BAR_H;
 	float midY = TOP_BAR_H + midH / 2.f;
-	AddPanel(this, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { (float)WINDOW_WIDTH, TOP_BAR_H });
-	AddPanel(this, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - BOTTOM_BAR_H / 2.f }, { (float)WINDOW_WIDTH, BOTTOM_BAR_H });
-	AddPanel(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
-	AddPanel(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
+	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { (float)WINDOW_WIDTH, TOP_BAR_H });
+	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - BOTTOM_BAR_H / 2.f }, { (float)WINDOW_WIDTH, BOTTOM_BAR_H });
+	UIPanel::Create(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
+	UIPanel::Create(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
 	
 	Button::Create(this, L"뒤로", { 40.f, TOP_BAR_H / 2.f }, { 64.f, 24.f },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Lobby"); });

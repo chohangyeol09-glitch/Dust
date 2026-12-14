@@ -13,6 +13,7 @@
 #include "MousePusher.h"
 #include "DustPan.h"
 #include "RobotVacuum.h"
+#include "Background.h"
 
 constexpr float WALL_THICK = 64.f;    
 constexpr float SPAWN_MARGIN = 4.f;   
@@ -39,6 +40,10 @@ void GameScene::Init()
 	m_timeLeft = 0.f;
 	m_robotCooldown = 0.f;
 	m_robotCheat = false;
+
+	const StageInfo* stage = GET_SINGLE(GameManager)->GetCurrentStage();
+	if (stage != nullptr && stage->bgTextureKey != nullptr)
+		AddObject<Background>(Layer::BackGround)->SetTexture(stage->bgTextureKey);
 
 	auto cm = GET_SINGLE(CollisionManager);
 	cm->SetLayerCollision(Layer::Wall, Layer::Dust, true);
@@ -135,7 +140,7 @@ void GameScene::CreateResultUI()
 	m_resultPanel->SetSize({ RESULT_W, RESULT_H });
 	m_resultPanel->SetActive(false);  
 
-	m_exitButton = Button::Create(this, L"나f가기",
+	m_exitButton = Button::Create(this, L"나가기",
 		{ center.x, center.y + RESULT_H / 2.f - EXIT_FROM_BOTTOM }, { EXIT_W, EXIT_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
 	m_exitButton->SetActive(false);
@@ -295,7 +300,7 @@ void GameScene::UpdateRobotSkill()
 	Vec2 dir = Input::GetMousePos() - center;
 	RobotVacuum::Spawn(center, dir);
 
-	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  // SkillCooldown은 음수
+	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  
 	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
 }
 
