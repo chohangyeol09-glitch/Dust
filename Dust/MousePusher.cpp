@@ -3,6 +3,17 @@
 #include "Rigidbody.h"
 #include "CircleCollider.h"
 #include "Animator.h"
+#include "Dust.h"
+#include "VacuumSkill.h"
+#include "GameManager.h"
+
+//기본값
+constexpr float BASE_PUSH_RADIUS = 16.f;
+constexpr float BASE_DRIBBLE_RADIUS = 40.f;
+constexpr float BASE_PUSH_POWER = 1.f;
+constexpr float BASE_PULL_POWER = 80.f;
+constexpr float BASE_DAMPING = 10.f;
+constexpr float MAX_BROOM_SPEED = 1500.f;
 
 MousePusher::MousePusher()
 {
@@ -12,6 +23,8 @@ MousePusher::MousePusher()
 	m_collider = AddComponent<CircleCollider>();
 	m_collider->SetTrigger(true);
 
+	m_vacuumSkill = AddComponent<VacuumSkill>();
+
 	m_animator = AddComponent<Animator>();
 	m_animator->AddAnimation(L"Idle", L"BroomStick_m",
 		{ 0, 0 }, { 320, 480 }, { 320, 0 }, 1, 0.1f, true);
@@ -20,22 +33,42 @@ MousePusher::MousePusher()
 		->SetEndEvent([this]() { m_animator->Play(L"Idle"); });
 
 	m_animator->Play(L"Idle");
+	RefreshStats();
 }
 
 void MousePusher::Update()
 {
-	Vec2 mouse = Input::GetMousePos();
+	if(GET_KEYDOWN(Key::F2))
+		SetMode(m_mode == BroomMode::Push ? BroomMode::Dribble : BroomMode::Push);
+	if (GET_KEYDOWN(Key::F3))
+	{
+		cout << "야르렁";
+		m_vacuumSkill->SetUnlocked(!m_vacuumSkill->IsUnlocked());
+	}
 
-	float dt = fDT;
-	m_rb->SetVelocity(dt > 0.f 
-		? (mouse - GetPos()).Normalized() * m_pushPower/ dt 
-		: Vec2{});
-	//속도가 있어야 관성이 있어서 밀리더라 근데 이게 어울리는지는 모르겠음
-	SetPos(mouse);
+	Vec2 mouse = Input::GetMousePos();
+	Vec2 move = mouse - GetPos();
+	if (move.LengthSquared() > 1.f)
+	{
+		Vec2 newDir = move.Normalized();
+		m_dir = (m_dir + (newDir - m_dir) * 0.2f).Normalized();
+	}
+
+	Vec2 v{};
+	if (fDT > 0.f && m_mode == BroomMode::Push && m_holding)
+	{
+		v = (mouse - GetPos()) / fDT * m_pushPower;
+		if (v.LengthSquared() > MAX_BROOM_SPEED * MAX_BROOM_SPEED)
+			v = v.Normalized() * MAX_BROOM_SPEED;
+	}
+	m_rb->SetVelocity(v);
 
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게
+	SetPos(mouse);
 	m_holding = GET_KEY(Key::LBUTTON);
-	m_collider->SetTrigger(!m_holding);
+
+	if (m_mode == BroomMode::Push)
+		m_collider->SetTrigger(!m_holding);
 }
 
 void MousePusher::Render(HDC hdc)
@@ -44,4 +77,51 @@ void MousePusher::Render(HDC hdc)
 		m_animator->Play(L"Sweep");
 	else
 		m_animator->Play(L"Idle");
+}
+
+void MousePusher::OnCollisionStay(Collider* other)
+{
+	if (m_mode != BroomMode::Dribble || !m_holding)
+		return;
+
+	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
+	if (dust == nullptr || dust->IsLocked())
+		return;
+
+	Rigidbody* rb = dust->GetComponent<Rigidbody>();
+	if (rb == nullptr)
+		return;
+
+	Vec2 toBroom = GetPos() - dust->GetPos();
+	Vec2 vel = rb->GetVelocity();
+
+	Vec2 accel = toBroom * m_pullPower - vel * m_damping;
+	rb->AddForce(accel);
+}
+
+void MousePusher::SetMode(BroomMode mode)
+{
+	m_mode = mode;
+	m_collider->SetRadius(
+		mode == BroomMode::Push 
+		? m_pushRadius 
+		: m_dribbleRadius);
+	m_collider->SetTrigger(true);
+}
+
+void MousePusher::RefreshStats()
+{
+	GameManager* gm = GET_SINGLE(GameManager);
+
+	float radius = 1.f + gm->GetStat(StatType::BroomRadius);
+	m_pushRadius = BASE_PUSH_RADIUS * radius;
+	m_dribbleRadius = BASE_DRIBBLE_RADIUS * radius;
+
+	m_pushPower = BASE_PUSH_POWER * (1.f + gm->GetStat(StatType::BroomPower));
+
+	float pull = 1.f + gm->GetStat(StatType::BroomPower);
+	m_pullPower = BASE_PULL_POWER * pull;
+	m_damping = BASE_DAMPING * std::sqrt(pull);
+
+	SetMode(m_mode);
 }
