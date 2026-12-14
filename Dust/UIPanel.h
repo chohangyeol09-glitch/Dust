@@ -1,11 +1,14 @@
 #pragma once
 #include "Object.h"
+class Scene;
 
 class UIPanel : public Object
 {
 public:
+	static UIPanel* Create(Scene* scene, Vec2 pos, Vec2 size);
+
 	void Render(HDC hdc) override;
-public:
+
 	void SetBrush(BrushType brush) { m_brush = brush; }
 	void SetPen(PenType pen) { m_pen = pen; }
 private:

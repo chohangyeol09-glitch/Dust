@@ -13,10 +13,7 @@ void UpgradeNode::Init(UpgradeScene* scene, int id, Vec2 worldPos)
 	SetOnClick([id]()
 	{
 		GameManager* gm = GET_SINGLE(GameManager);
-		if (gm->TryBuy(id))
-			std::cout << "[Upgrade] buy id=" << id
-			<< " Lv=" << gm->GetUpgradeLevel(id)
-			<< " money=" << gm->GetMoney() << '\n';
+		gm->TryBuy(id);
 	});
 }
 

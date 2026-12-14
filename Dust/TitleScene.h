@@ -8,5 +8,10 @@ public:
 protected:
 	void OnUpdate() override;
 	void OnRender(HDC hdc) override;
+private:
+	void CreateWalls();
+	void CreateWall(Vec2 pos, Vec2 size);
+	void SpawnDusts();
+
 };
 

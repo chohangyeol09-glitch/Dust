@@ -27,6 +27,7 @@ struct RoundInfo
 
 struct StageInfo
 {
+	const wchar_t* bgTextureKey;
 	vector<RoundInfo> rounds;
 };
 
@@ -42,3 +43,4 @@ struct UpgradeNodeInfo
 	StatType stat;
 	float valuePerLevel;
 };
+

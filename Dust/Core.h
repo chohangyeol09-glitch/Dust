@@ -38,6 +38,7 @@ private:
 	HDC		m_hDC;
 	HWND m_hSubWnd;
 	HDC  m_hSubDC;
+	HFONT m_hOldFont = nullptr;
 	//GameScene m_gameScene;
 	//Object m_obj;
 };

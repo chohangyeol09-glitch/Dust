@@ -45,12 +45,12 @@ bool Core::Init(HWND hWnd)
 	CreateBackBuffer();
 	return true;
 }
+
 void Core::CleanUp()
 {
-	//m_gameScene.Release();
 	GET_SINGLE(SceneManager)->Release();
-	GET_SINGLE(ResourceManager)->Release();
-	ReleaseBackBuffer();
+	ReleaseBackBuffer();                      
+	GET_SINGLE(ResourceManager)->Release();   
 	::ReleaseDC(m_hSubWnd, m_hSubDC);
 	::ReleaseDC(m_hWnd, m_hDC);
 }
@@ -64,14 +64,18 @@ void Core::ReleaseBackBuffer()
 	::DeleteDC(m_hTempDC);
 	::DeleteObject(m_hTempBit);
 
+	::SelectObject(m_hBackDC, m_hOldFont);
 	::DeleteDC(m_hBackDC);
 	::DeleteObject(m_hBackBit);
 }
+
 void Core::CreateBackBuffer()
 {
 	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hBackDC = ::CreateCompatibleDC(m_hDC);
 	::SelectObject(m_hBackDC, m_hBackBit);
+	m_hOldFont = (HFONT)::SelectObject(m_hBackDC,
+		GET_SINGLE(ResourceManager)->GetFont(FontType::UI));
 
 	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hTempDC = ::CreateCompatibleDC(m_hDC);
@@ -80,13 +84,6 @@ void Core::CreateBackBuffer()
 	m_hAlphaBit = ::CreateCompatibleBitmap(m_hDC, 1, 1);
 	m_hAlphaDC = ::CreateCompatibleDC(m_hDC);
 	m_hOldAlphaBit = (HBITMAP)::SelectObject(m_hAlphaDC, m_hAlphaBit);
-
-
-	//// 멀티 윈도우 버전
-	//m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT);
-	//m_hBackDC = ::CreateCompatibleDC(m_hDC);
-	//::SelectObject(m_hBackDC, m_hBackBit);
-	//::SetViewportOrgEx(m_hBackDC, MAIN_OFFSET, 0, nullptr);
 }
 
 void Core::MainRender()
@@ -94,6 +91,7 @@ void Core::MainRender()
 	//::SetWindowPos();
 	//::MoveWindow();
 	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	GDISelector font(m_hBackDC, FontType::UI); // default font for all text
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
 	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
@@ -112,17 +110,10 @@ void Core::MainRender()
 	//::AlphaBlend(); // 알파값 조절할때
 }
 
-
-
-
-
-
 void Core::GameLoop()
 {
 	MainUpdate();
 	//
 	MainRender();	
 }
-
-
 

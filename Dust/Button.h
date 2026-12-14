@@ -1,9 +1,13 @@
 #pragma once
 #include "Object.h"
+class Scene;
 
 class Button : public Object
 {
 public:
+	static Button* Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
+		std::function<void()> onClick = nullptr);
+
 	void Update() override;
 	void Render(HDC hdc) override;
 public:

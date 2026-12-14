@@ -12,6 +12,7 @@ bool ResourceManager::Init()
 	if (!fs::exists(m_resPath))
 		return false;
 	RegisterTextures();
+	RegisterFonts();
 	return true;
 }
 
@@ -37,6 +38,21 @@ void ResourceManager::RegisterPens()
 	m_pens[(int)PenType::LinkOff] = ::CreatePen(PS_SOLID, 1, RGB(190, 190, 190));
 }
 
+void ResourceManager::RegisterFonts()
+{
+	m_fontFile = m_resPath / L"Font" / L"Mona12.ttf";
+	::AddFontResourceEx(m_fontFile.c_str(), FR_PRIVATE, nullptr);
+
+	auto make = [](int height, int weight, const wchar_t* face)
+		{
+			return ::CreateFont(-height, 0, 0, 0, weight, FALSE, FALSE, FALSE,
+				HANGUL_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+				NONANTIALIASED_QUALITY, DEFAULT_PITCH | FF_DONTCARE, face);
+		};
+	m_fonts[(int)FontType::Title] = make(48, FW_NORMAL, L"Mona12");
+	m_fonts[(int)FontType::UI] = make(12, FW_NORMAL, L"Mona12");
+}
+
 void ResourceManager::Release()
 {
 	for (int i = 0; i < (int)PenType::END; ++i)
@@ -47,7 +63,11 @@ void ResourceManager::Release()
 	{
 		::DeleteObject(m_brushes[i]);
 	}
-
+	for (int i = 0; i < (int)FontType::END; ++i)
+	{
+		::DeleteObject(m_fonts[i]);
+	}
+	::RemoveFontResourceEx(m_fontFile.c_str(), FR_PRIVATE, nullptr);
 	m_textures.clear();
 }
 
@@ -72,6 +92,11 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
+
+	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
+	//LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
+	//LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
+	LoadTexture(L"BG_Floor_Wood", L"Texture\\BG_floor_wood.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)
