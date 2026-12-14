@@ -187,6 +187,10 @@
       <Filter>Engine\04.Scene</Filter>
     </ClInclude>
     <ClInclude Include="RobotVacuum.h" />
+    <ClInclude Include="VacuumSkill.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -297,6 +301,12 @@
       <Filter>Engine\04.Scene</Filter>
     </ClCompile>
     <ClCompile Include="RobotVacuum.cpp" />
+    <ClCompile Include="VacuumSkill.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

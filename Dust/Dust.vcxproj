@@ -168,6 +168,7 @@
     <ClInclude Include="DustPan.h" />
     <ClInclude Include="Dust.h" />
     <ClInclude Include="DustData.h" />
+    <ClInclude Include="Effect.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameManager.h" />
@@ -219,6 +220,7 @@
     <ClCompile Include="DustPan.cpp" />
     <ClCompile Include="Dust.cpp" />
     <ClCompile Include="DustData.cpp" />
+    <ClCompile Include="Effect.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="MousePusher.cpp" />
