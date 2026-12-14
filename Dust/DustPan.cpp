@@ -68,6 +68,12 @@ Vec2 DustPan::GetInside(Vec2 pos, float radius) const
 	};
 }
 
+void DustPan::RefreshStats()
+{
+	float scale = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::DustPanSize);
+	SetSize(m_size * scale);
+}
+
 void DustPan::Update()
 {
 	m_timer += fDT;

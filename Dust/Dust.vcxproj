@@ -169,6 +169,7 @@
     <ClInclude Include="DustPan.h" />
     <ClInclude Include="Dust.h" />
     <ClInclude Include="DustData.h" />
+    <ClInclude Include="Effect.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameManager.h" />
@@ -195,6 +196,7 @@
     <ClInclude Include="UpgradeLink.h" />
     <ClInclude Include="UpgradeNode.h" />
     <ClInclude Include="UpgradeScene.h" />
+    <ClInclude Include="VacuumSkill.h" />
     <ClInclude Include="Wall.h" />
     <ClInclude Include="Window.h" />
     <ClInclude Include="Time.h" />
@@ -222,6 +224,7 @@
     <ClCompile Include="DustPan.cpp" />
     <ClCompile Include="Dust.cpp" />
     <ClCompile Include="DustData.cpp" />
+    <ClCompile Include="Effect.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="LobbyScene.cpp" />
@@ -246,6 +249,7 @@
     <ClCompile Include="UpgradeLink.cpp" />
     <ClCompile Include="UpgradeNode.cpp" />
     <ClCompile Include="UpgradeScene.cpp" />
+    <ClCompile Include="VacuumSkill.cpp" />
     <ClCompile Include="Wall.cpp" />
     <ClCompile Include="Window.cpp" />
     <ClCompile Include="Time.cpp" />

@@ -280,7 +280,7 @@ void GameScene::CreateTools()
 
 	DustPan* box = AddObject<DustPan>(Layer::Default);
 	box->SetPos(center);
-	box->SetSize({ 64, 64 });
+	box->AddBaseSize(32);
 
 	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
 	pusher->SetPos(Input::GetMousePos());
