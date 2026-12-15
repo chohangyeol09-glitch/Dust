@@ -10,10 +10,9 @@
 //기본값
 constexpr float BASE_PUSH_RADIUS = 16.f;
 constexpr float BASE_DRIBBLE_RADIUS = 40.f;
-constexpr float BASE_PUSH_POWER = 1.f;
+constexpr float BASE_PUSH_POWER = 200.f;
 constexpr float BASE_PULL_POWER = 80.f;
 constexpr float BASE_DAMPING = 10.f;
-constexpr float MAX_BROOM_SPEED = 1500.f;
 constexpr float BASE_VACUUM_RANGE = 120.f;
 constexpr float BASE_VACUUM_POWER = 6.f;
 
@@ -50,27 +49,10 @@ void MousePusher::Update()
 
 	Vec2 mouse = Input::GetMousePos();
 	Vec2 move = mouse - GetPos();
-	if (move.LengthSquared() > 1.f)
-	{
-		Vec2 newDir = move.Normalized();
-		m_dir = (m_dir + (newDir - m_dir) * 0.2f).Normalized();
-	}
-
-	Vec2 v{};
-	if (fDT > 0.f && m_mode == BroomMode::Push && m_holding)
-	{
-		v = (mouse - GetPos()) / fDT * m_pushPower;
-		if (v.LengthSquared() > MAX_BROOM_SPEED * MAX_BROOM_SPEED)
-			v = v.Normalized() * MAX_BROOM_SPEED;
-	}
-	m_rb->SetVelocity(v);
 
 	//마우스 버튼 누를때만 트리거 꺼서 밀리게
 	SetPos(mouse);
 	m_holding = GET_KEY(Key::LBUTTON);
-
-	if (m_mode == BroomMode::Push)
-		m_collider->SetTrigger(!m_holding);
 }
 
 void MousePusher::Render(HDC hdc)
@@ -83,7 +65,7 @@ void MousePusher::Render(HDC hdc)
 
 void MousePusher::OnCollisionStay(Collider* other)
 {
-	if (m_mode != BroomMode::Dribble || !m_holding)
+	if (!m_holding)
 		return;
 
 	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
@@ -94,11 +76,24 @@ void MousePusher::OnCollisionStay(Collider* other)
 	if (rb == nullptr)
 		return;
 
-	Vec2 toBroom = GetPos() - dust->GetPos();
-	Vec2 vel = rb->GetVelocity();
+	if (m_mode == BroomMode::Push)
+	{
+		Vec2 dir = dust->GetPos() - GetPos();
+		dir = dir.Normalized();
 
-	Vec2 accel = toBroom * m_pullPower - vel * m_damping;
-	rb->AddForce(accel);
+		Vec2 vel = rb->GetVelocity();
+		float along = vel.Dot(dir);
+		if (along < m_pushPower)
+			rb->SetVelocity(vel + dir * (m_pushPower - along));
+	}
+	else
+	{
+		Vec2 toBroom = GetPos() - dust->GetPos();
+		Vec2 vel = rb->GetVelocity();
+
+		Vec2 accel = toBroom * m_pullPower - vel * m_damping;
+		rb->AddForce(accel);
+	}
 }
 
 void MousePusher::SetMode(BroomMode mode)
