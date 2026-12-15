@@ -89,3 +89,10 @@ enum class StatType
 	ChoiceCount,          
 	END
 };
+
+enum class EffectType
+{
+	BroomEffect,
+	Vacuum,
+	END
+};

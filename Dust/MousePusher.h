@@ -25,7 +25,6 @@ private:
 	CircleCollider* m_collider = nullptr;
 	Animator* m_animator = nullptr;
 	bool m_holding = false;
-	Vec2 m_dir = { 1.f, 0.f };
 	BroomMode m_mode = BroomMode::Push;
 
 	float m_pushRadius = 16.f;
@@ -35,4 +34,6 @@ private:
 	float m_damping = 10.f;//클수록 느리게 따라옴
 
 	VacuumSkill* m_vacuumSkill = nullptr;
+
+	float m_dustFxTimer = 0.f;
 };

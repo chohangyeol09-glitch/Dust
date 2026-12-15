@@ -46,7 +46,8 @@ const EffectInfo& Effect::GetInfo(EffectType type)
 {
 	static const EffectInfo table[(int)EffectType::END] =
 	{
-		{ L"VacuumFx",{ 128, 128 }, 8, 0.045f },
+		{ L"dustEffect",{ 160, 160 }, 2, 0.12f },
+		{ L"VacuumFx",{ 800, 800 }, 5, 0.1f },
 	};
 	return table[(int)type];
 }
