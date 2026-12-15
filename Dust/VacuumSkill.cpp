@@ -4,6 +4,7 @@
 #include "Dust.h"
 #include "Rigidbody.h"
 
+
 void VacuumSkill::Update()
 {
 	if (m_timer > 0.f)

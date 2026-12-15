@@ -15,6 +15,8 @@ constexpr float BASE_PULL_POWER = 80.f;
 constexpr float BASE_DAMPING = 10.f;
 constexpr float BASE_VACUUM_RANGE = 120.f;
 constexpr float BASE_VACUUM_POWER = 6.f;
+constexpr float BASE_VACUUM_COOLDOWN = 5.f;
+
 
 MousePusher::MousePusher()
 {
@@ -120,6 +122,8 @@ void MousePusher::RefreshStats()
 	m_pullPower = BASE_PULL_POWER * pull;
 	m_damping = BASE_DAMPING * std::sqrt(pull);
 
+	float rate = std::max(1.f + gm->GetStat(StatType::SkillCooldown), 0.2f);
+	m_vacuumSkill->SetCooldown(BASE_VACUUM_COOLDOWN * rate);
 	m_vacuumSkill->SetUnlocked(gm->HasUpgrade(StatType::UnlockVacuum));
 	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * (1.f + gm->GetStat(StatType::VacuumRadius)));
 	m_vacuumSkill->SetPower(BASE_VACUUM_POWER * (1.f + gm->GetStat(StatType::VacuumPower)));

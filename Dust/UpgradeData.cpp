@@ -22,7 +22,7 @@ const UpgradeNodeInfo UPGRADE_NODES[] =
 
 	{ L"로봇 속도",     L"로봇 이동 속도 +15%",        4, -1, {8},         60, 3, StatType::RobotSpeed,        0.15f },
 	{ L"선택지 +1",     L"능력 선택지 +1",             4,  0, {9},        300, 1, StatType::ChoiceCount,       1.f   },
-	{ L"청소기 힘",     L"쓰레받기로 보내는 힘 +15%",  4,  1, {10},        60, 3, StatType::VacuumPower,       0.15f },
+	{ L"청소기 힘",     L"당기는 힘 +15%",  4,  1, {10},        60, 3, StatType::VacuumPower,       0.15f },
 	{ L"자석 범위",     L"자석 범위 +20%",             4,  2, {11},        80, 3, StatType::MagnetRadius,      0.20f },
 
 	{ L"로봇 크기",     L"로봇 크기 +15%",             5, -1, {12},        80, 2, StatType::RobotSize,         0.15f },
