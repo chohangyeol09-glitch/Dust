@@ -92,6 +92,8 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
+	LoadTexture(L"dustEffect", L"Texture\\dust_effect.bmp");
+	LoadTexture(L"dustEffect_m", L"Texture\\dust_effect_m.bmp");
 
 	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
 	//LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");

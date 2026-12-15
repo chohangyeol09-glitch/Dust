@@ -33,4 +33,6 @@ private:
 	float m_damping = 10.f;//클수록 느리게 따라옴
 
 	VacuumSkill* m_vacuumSkill = nullptr;
+
+	float m_dustFxTimer = 0.f;
 };
