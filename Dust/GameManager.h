@@ -15,7 +15,7 @@ public:
 	bool IsLastRound() const;
 	void NextRound() { ++m_roundIndex; }
 
-	void AddAbility(int abilityId) { m_abilities.push_back(abilityId); }
+	void AddAbility(int abilityId);
 	const vector<int>& GetAbilities() const { return m_abilities; }
 
 	void ResetRoundScore() { m_roundScore = 0; }
@@ -47,4 +47,5 @@ private:
 	float m_moneyCarry = 0.f;
 	std::set<int> m_clearedStages;
 	vector<int> m_upgradeLevels = vector<int>(UpgradeData::GetCount());
+	float m_runStats[(int)StatType::END] = {};
 };

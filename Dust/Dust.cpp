@@ -25,13 +25,11 @@ Dust::Dust()
 	m_rigidbody->SetFriction(0.f);
 	m_rigidbody->SetAirDrag(AIR_DRAG);
 	m_rigidbody->SetMaxVelocity({ MAX_SPEED, MAX_SPEED });
-	AddComponent<CircleCollider>();
+	m_collider = AddComponent<CircleCollider>();
 	m_animator = AddComponent<Animator>();
 
 	s_all.push_back(this);
 	Setup(DustType::Normal);
-
-	m_collider = AddComponent<CircleCollider>();
 }
 
 Dust::~Dust()

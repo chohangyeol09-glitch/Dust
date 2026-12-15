@@ -18,6 +18,8 @@ public:
 	void OnCollisionStay(Collider* other) override;
 	void SetMode(BroomMode mode);
 	void RefreshStats();
+
+
 private:
 	Rigidbody* m_rb = nullptr;
 	CircleCollider* m_collider = nullptr;

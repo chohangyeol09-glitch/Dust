@@ -11,19 +11,14 @@ protected:
 	void OnRender(HDC hdc) override;
 	void OnRelease() override;
 private:
-	void Scroll(float delta);
+	void MoveFocus(int delta);
 	void UpdateButtons();
+	static float FocusToViewX(int index);
 private:
-	struct StageButton
-	{
-		Button* button;
-		float worldX;
-	};
-	vector<StageButton> m_stageBtns;
+	vector<Button*> m_stageBtns;
 	Button* m_leftBtn = nullptr;
 	Button* m_rightBtn = nullptr;
+	int   m_focus = 0;        
 	float m_viewX = 0.f;
 	float m_targetX = 0.f;
-	float m_maxViewX = 0.f;
-	int m_pageCount = 1;
 };

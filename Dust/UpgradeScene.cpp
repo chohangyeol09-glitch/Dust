@@ -21,6 +21,7 @@ constexpr float CONTENT_PAD = 20.f;
 constexpr float PAGE_RATIO = 0.65f; 
 constexpr float SCROLL_LERP = 10.f;
 constexpr float KEY_SCROLL_SPEED = 400.f;
+constexpr float WHEEL_SCROLL_STEP = COL_GAP; 
 
 void UpgradeScene::Init()
 {
@@ -65,8 +66,12 @@ void UpgradeScene::OnUpdate()
 		Scroll(-KEY_SCROLL_SPEED * fDT);
 	if (GET_KEY(Key::D) || GET_KEY(Key::RIGHT))
 		Scroll(KEY_SCROLL_SPEED * fDT);
+	int wheel = (int)Input::GetWheel();
+	if (wheel != 0)
+		Scroll(-wheel * WHEEL_SCROLL_STEP);
+
 	if (GET_KEYDOWN(Key::ESC))
-		GET_SINGLE(SceneManager)->LoadScene(L"Title");
+		GET_SINGLE(SceneManager)->LoadScene(L"Lobby");
 
 	m_viewX += (m_targetX - m_viewX) * std::min(1.f, SCROLL_LERP * fDT);
 	if (std::fabs(m_targetX - m_viewX) < 0.5f)

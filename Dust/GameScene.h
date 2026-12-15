@@ -3,6 +3,8 @@
 struct RoundInfo;
 class Button;
 class ResultPanel;
+class DustPan;
+class MousePusher;
 
 class GameScene : public Scene
 {
@@ -23,6 +25,7 @@ private:
 	void ShowResult(const wstring& title);
 	void OnAbilitySelected(int abilityId);
 	Vec2 GetRandomSpawnPos(float radius) const;
+	void RollAbilities();
 
 	void CreateTools();
 	void UpdateRobotSkill();
@@ -36,4 +39,6 @@ private:
 	Button* m_exitButton = nullptr;       
 	float m_robotCooldown = 0.f;
 	bool  m_robotCheat = false;
+	DustPan* m_pan = nullptr;
+	MousePusher* m_pusher = nullptr;
 };

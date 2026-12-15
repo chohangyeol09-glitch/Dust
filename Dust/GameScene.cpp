@@ -14,6 +14,7 @@
 #include "DustPan.h"
 #include "RobotVacuum.h"
 #include "Background.h"
+#include "AbilityData.h"
 
 constexpr float WALL_THICK = 64.f;    
 constexpr float SPAWN_MARGIN = 4.f;   
@@ -40,6 +41,8 @@ void GameScene::Init()
 	m_timeLeft = 0.f;
 	m_robotCooldown = 0.f;
 	m_robotCheat = false;
+	m_pan = nullptr;
+	m_pusher = nullptr;
 
 	const StageInfo* stage = GET_SINGLE(GameManager)->GetCurrentStage();
 	if (stage != nullptr && stage->bgTextureKey != nullptr)
@@ -158,7 +161,7 @@ void GameScene::StartRound()
 	}
 
 	gm->ResetRoundScore();
-	m_timeLeft = m_round->timeLimit;
+	m_timeLeft = m_round->timeLimit + gm->GetStat(StatType::RoundTime);
 	m_robotCooldown = 0.f;
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
@@ -232,6 +235,8 @@ void GameScene::EndRound()
 	}
 
 	m_state = GameState::SelectAbility;
+	RollAbilities();
+
 	for (Button* button : m_abilityButtons)
 		button->SetActive(true);
 }
@@ -256,6 +261,8 @@ void GameScene::OnAbilitySelected(int abilityId)
 
 	GameManager* gm = GET_SINGLE(GameManager);
 	gm->AddAbility(abilityId);
+	m_pan->RefreshStats();
+	m_pusher->RefreshStats();
 
 	for (Button* button : m_abilityButtons)
 		button->SetActive(false);
@@ -278,13 +285,13 @@ void GameScene::CreateTools()
 {
 	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
 
-	DustPan* box = AddObject<DustPan>(Layer::Default);
-	box->SetPos(center);
-	box->AddBaseSize(32);
+	m_pan = AddObject<DustPan>(Layer::Default);
+	m_pan->SetPos(center);
+	m_pan->AddBaseSize(32);
 
-	MousePusher* pusher = AddObject<MousePusher>(Layer::Player);
-	pusher->SetPos(Input::GetMousePos());
-	pusher->SetSize({ 32, 48 });
+	m_pusher = AddObject<MousePusher>(Layer::Player);
+	m_pusher->SetPos(Input::GetMousePos());
+	m_pusher->SetSize({ 32, 48 });
 }
 
 void GameScene::UpdateRobotSkill()
@@ -307,4 +314,28 @@ void GameScene::UpdateRobotSkill()
 bool GameScene::CanUseRobot() const
 {
 	return m_robotCheat || GET_SINGLE(GameManager)->HasUpgrade(StatType::UnlockRobotVacuum);
+}
+
+void GameScene::RollAbilities()
+{
+	vector<int> pool(AbilityData::GetCount());
+	for (int i = 0; i < (int)pool.size(); ++i)
+		pool[i] = i;
+
+	for (int i = 0; i < (int)m_abilityButtons.size(); ++i)
+	{
+		if (i >= (int)pool.size()) 
+		{
+			m_abilityButtons[i]->SetActive(false);
+			continue;
+		}
+		int pick = Random::RangeInt(i, (int)pool.size());
+		std::swap(pool[i], pool[pick]);
+
+		int abilityId = pool[i];
+		Button* button = m_abilityButtons[i];
+		button->SetText(AbilityData::GetAbilityInfo(abilityId).name);
+		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
+		button->SetActive(true);
+	}
 }

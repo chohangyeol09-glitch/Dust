@@ -4,8 +4,8 @@
 const vector<StageInfo> STAGES =
 {
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 10}}, 5, 7.f},
-		{{{DustType::Normal, 15}}, 8, 10.f},
+		{{{DustType::Normal, 10}}, 5, 12.f},
+		{{{DustType::Normal, 15}}, 8, 15.f},
 	}},
 	{ L"BG_Floor_Wood",{
 		{{{DustType::Normal, 12}, {DustType::Fast, 4}}, 9, 15.f},

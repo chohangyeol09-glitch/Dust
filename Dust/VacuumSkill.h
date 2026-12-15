@@ -10,6 +10,8 @@ public:
 	void SetUnlocked(bool unlocked) { m_unlocked = unlocked; }
 	bool IsUnlocked() const { return m_unlocked; }
 	float GetCooldownRatio() const { return m_timer / m_cooldown; }
+	void SetRange(float range) { m_range = range; }
+	void SetPower(float power) { m_power = power; }
 private:
 	void Activate();
 private:

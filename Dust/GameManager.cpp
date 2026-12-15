@@ -2,6 +2,7 @@
 #include "GameManager.h"
 #include "StageData.h"
 #include "UpgradeData.h"
+#include "AbilityData.h"
 
 void GameManager::StartRun(int stageIndex)
 {
@@ -16,6 +17,7 @@ void GameManager::ResetRun()
 	m_abilities.clear();
 	m_runMoney = 0;
 	m_moneyCarry = 0.f;
+	std::fill(std::begin(m_runStats), std::end(m_runStats), 0.f);
 }
 
 int GameManager::GetRoundCount() const
@@ -97,7 +99,7 @@ bool GameManager::TryBuy(int id)
 
 float GameManager::GetStat(StatType stat) const
 {
-	float sum = 0.f;
+	float sum = m_runStats[(int)stat];
 	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
 		const UpgradeNodeInfo& node = UpgradeData::GetUpgradeInfo(i);
@@ -113,4 +115,11 @@ void GameManager::EarnMoney(int baseAmount)
 	int whole = (int)total;
 	m_moneyCarry = total - whole;
 	AddMoney(whole);
+}
+
+void GameManager::AddAbility(int abilityId)
+{
+	m_abilities.push_back(abilityId);
+	const AbilityInfo& info = AbilityData::GetAbilityInfo(abilityId);
+	m_runStats[(int)info.stat] += info.value;
 }
