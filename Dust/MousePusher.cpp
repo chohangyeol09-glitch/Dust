@@ -14,6 +14,8 @@ constexpr float BASE_PUSH_POWER = 1.f;
 constexpr float BASE_PULL_POWER = 80.f;
 constexpr float BASE_DAMPING = 10.f;
 constexpr float MAX_BROOM_SPEED = 1500.f;
+constexpr float BASE_VACUUM_RANGE = 120.f;
+constexpr float BASE_VACUUM_POWER = 6.f;
 
 MousePusher::MousePusher()
 {
@@ -38,9 +40,9 @@ MousePusher::MousePusher()
 
 void MousePusher::Update()
 {
-	if(GET_KEYDOWN(Key::F2))
+	if(GET_KEYDOWN(Key::F8))
 		SetMode(m_mode == BroomMode::Push ? BroomMode::Dribble : BroomMode::Push);
-	if (GET_KEYDOWN(Key::F3))
+	if (GET_KEYDOWN(Key::F9))
 	{
 		cout << "야르렁";
 		m_vacuumSkill->SetUnlocked(!m_vacuumSkill->IsUnlocked());
@@ -122,6 +124,10 @@ void MousePusher::RefreshStats()
 	float pull = 1.f + gm->GetStat(StatType::BroomPower);
 	m_pullPower = BASE_PULL_POWER * pull;
 	m_damping = BASE_DAMPING * std::sqrt(pull);
+
+	m_vacuumSkill->SetUnlocked(gm->HasUpgrade(StatType::UnlockVacuum));
+	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * (1.f + gm->GetStat(StatType::VacuumRadius)));
+	m_vacuumSkill->SetPower(BASE_VACUUM_POWER * (1.f + gm->GetStat(StatType::VacuumPower)));
 
 	SetMode(m_mode);
 }

@@ -44,3 +44,9 @@ struct UpgradeNodeInfo
 	float valuePerLevel;
 };
 
+struct AbilityInfo
+{
+	const wchar_t* name;
+	StatType stat;
+	float value;
+};

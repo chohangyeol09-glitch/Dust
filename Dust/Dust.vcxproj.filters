@@ -190,6 +190,9 @@
     <ClInclude Include="Background.h" />
     <ClInclude Include="LobbyScene.h" />
     <ClInclude Include="StageSelectScene.h" />
+    <ClInclude Include="Effect.h" />
+    <ClInclude Include="VacuumSkill.h" />
+    <ClInclude Include="AbilityData.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -303,6 +306,9 @@
     <ClCompile Include="Background.cpp" />
     <ClCompile Include="LobbyScene.cpp" />
     <ClCompile Include="StageSelectScene.cpp" />
+    <ClCompile Include="Effect.cpp" />
+    <ClCompile Include="VacuumSkill.cpp" />
+    <ClCompile Include="AbilityData.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

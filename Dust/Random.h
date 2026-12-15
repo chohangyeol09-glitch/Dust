@@ -6,6 +6,13 @@ namespace Random
 	{
 		return min + (max - min) * (rand() / (float)RAND_MAX);
 	}
+
+	inline int RangeInt(int min, int max)
+	{
+		if (max <= min)
+			return min;
+		return min + rand() % (max - min);
+	}
 	
 	inline Vec2 Direction()
 	{
