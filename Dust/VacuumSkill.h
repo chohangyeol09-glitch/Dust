@@ -12,6 +12,7 @@ public:
 	float GetCooldownRatio() const { return m_timer / m_cooldown; }
 	void SetRange(float range) { m_range = range; }
 	void SetPower(float power) { m_power = power; }
+	void SetCooldown(float cooldown) { m_cooldown = cooldown; }
 private:
 	void Activate();
 private:
