@@ -46,9 +46,9 @@ MousePusher::MousePusher()
 
 void MousePusher::Update()
 {
-	if(GET_KEYDOWN(Key::F2))
+	if(GET_KEYDOWN(Key::F8))
 		SetMode(m_mode == BroomMode::Push ? BroomMode::Dribble : BroomMode::Push);
-	if (GET_KEYDOWN(Key::F3))
+	if (GET_KEYDOWN(Key::F9))
 	{
 		cout << "야르렁";
 		m_vacuumSkill->SetUnlocked(!m_vacuumSkill->IsUnlocked());
