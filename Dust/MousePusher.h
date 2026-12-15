@@ -25,7 +25,6 @@ private:
 	CircleCollider* m_collider = nullptr;
 	Animator* m_animator = nullptr;
 	bool m_holding = false;
-	Vec2 m_dir = { 1.f, 0.f };
 	BroomMode m_mode = BroomMode::Push;
 
 	float m_pushRadius = 16.f;

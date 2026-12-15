@@ -6,6 +6,8 @@
 #include "Dust.h"
 #include "VacuumSkill.h"
 #include "GameManager.h"
+#include "Effect.h"
+#include "Random.h"
 
 //기본값
 constexpr float BASE_PUSH_RADIUS = 16.f;
@@ -16,6 +18,13 @@ constexpr float BASE_DAMPING = 10.f;
 constexpr float BASE_VACUUM_RANGE = 120.f;
 constexpr float BASE_VACUUM_POWER = 6.f;
 constexpr float BASE_VACUUM_COOLDOWN = 5.f;
+
+//이펙트 기본값
+constexpr float DUST_FX_INTERVAL_MIN = 0.2f;// 생성 간격 (초)
+constexpr float DUST_FX_INTERVAL_MAX = 0.4f;
+constexpr float DUST_FX_RADIUS = 18.f;// 빗자루 중심에서 얼마나 퍼질지
+constexpr float DUST_FX_SIZE_MIN = 10.f;// 화면에 그릴 크기
+constexpr float DUST_FX_SIZE_MAX = 18.f;
 
 
 MousePusher::MousePusher()
@@ -52,9 +61,25 @@ void MousePusher::Update()
 	Vec2 mouse = Input::GetMousePos();
 	Vec2 move = mouse - GetPos();
 
-	//마우스 버튼 누를때만 트리거 꺼서 밀리게
 	SetPos(mouse);
 	m_holding = GET_KEY(Key::LBUTTON);
+
+	if (m_holding)
+	{
+		m_dustFxTimer -= fDT;
+		if (m_dustFxTimer <= 0.f)
+		{
+			m_dustFxTimer = Random::Range(DUST_FX_INTERVAL_MIN, DUST_FX_INTERVAL_MAX);
+
+			Vec2 offset = Random::Direction() * Random::Range(0.f, DUST_FX_RADIUS);
+			float size = Random::Range(DUST_FX_SIZE_MIN, DUST_FX_SIZE_MAX);
+			Effect::Spawn(EffectType::BroomEffect, GetPos() + offset, { size, size });
+		}
+	}
+	else
+	{
+		m_dustFxTimer = 0;
+	}
 }
 
 void MousePusher::Render(HDC hdc)
