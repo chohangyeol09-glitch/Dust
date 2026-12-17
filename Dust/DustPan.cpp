@@ -14,7 +14,7 @@ constexpr float BODY_W_RATIO = 200.f / 320.f;//몸통 폭 / 이미지 폭
 constexpr float BODY_H_RATIO = 136.f / 320.f;//몸통 높이 / 이미지 높이
 constexpr float BODY_OFFSET_Y_RATIO = (212.f - 160.f) / 320.f;// 몸통 중심(212)이 이미지 중심(160)보다 아래로 얼마나
 
-constexpr float BONUS_PER_DUST = 0.1f;//먼지 한개당 추가 +10%
+constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
 constexpr float BONUS_MAX = 1.0f;//최대 보너스
 constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
 
@@ -147,5 +147,5 @@ void DustPan::CatchAllDust()
 			count * POPUP_STAGGER + 0.1f, true);
 	}
 
-	ScreenShake::Add(std::min(1.f + count * 0.4f, 6.f), 0.25f);
+	ScreenShake::Add(std::min(1.f + count * 0.5f, 6.f), 0.25f);
 }

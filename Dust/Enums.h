@@ -47,7 +47,8 @@ enum class PenType
 enum class FontType
 {
 	Title,
-	UI,
+	UI, 
+	Popup,
 	END
 };
 

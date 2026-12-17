@@ -186,6 +186,7 @@
     <ClInclude Include="ResultPanel.h" />
     <ClInclude Include="Rigidbody.h" />
     <ClInclude Include="RobotVacuum.h" />
+    <ClInclude Include="ScreenShake.h" />
     <ClInclude Include="StageData.h" />
     <ClInclude Include="StageSelectScene.h" />
     <ClInclude Include="Stain.h" />
