@@ -22,9 +22,10 @@
 constexpr float SPAWN_MARGIN = 4.f;   
 constexpr float RESULT_W = 280.f;     
 constexpr float RESULT_H = 180.f;     
-constexpr float EXIT_W = 120.f;       
-constexpr float EXIT_H = 36.f;        
-constexpr float EXIT_FROM_BOTTOM = 30.f;
+constexpr float RESULT_BTN_W = 100.f;
+constexpr float RESULT_BTN_H = 28.f;
+constexpr float RESULT_BTN_FROM_BOTTOM = 34.f;
+constexpr float RESULT_BTN_GAP = 112.f;
 constexpr float HUD_Y = 20.f;      
 constexpr float HUD_H = 24.f;
 constexpr float TIME_MARGIN = 8.f;
@@ -162,9 +163,30 @@ void GameScene::CreateResultUI()
 	m_resultPanel->SetSize({ RESULT_W, RESULT_H });
 	m_resultPanel->SetActive(false);  
 
+	float btnY = center.y + RESULT_H / 2.f - RESULT_BTN_FROM_BOTTOM;
+
+	m_retryButton = Button::Create(this, L"다시 하기",
+		{ center.x - RESULT_BTN_GAP / 2.f, btnY }, { RESULT_BTN_W, RESULT_BTN_H },
+		[this]()
+		{
+			GET_SINGLE(GameManager)->StartRun(m_resultStage);
+			GET_SINGLE(SceneManager)->LoadScene(L"Game");
+		});
+	m_retryButton->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+	m_retryButton->SetNineSlice(4, 2);
+	m_retryButton->SetPressOffset(2.f);
+	m_retryButton->SetTextOffset({ 0.f, -1.f });
+	m_retryButton->SetTextColor(RGB(50, 50, 60));
+	m_retryButton->SetActive(false);
+
 	m_exitButton = Button::Create(this, L"나가기",
-		{ center.x, center.y + RESULT_H / 2.f - EXIT_FROM_BOTTOM }, { EXIT_W, EXIT_H },
+		{ center.x + RESULT_BTN_GAP / 2.f, btnY }, { RESULT_BTN_W, RESULT_BTN_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
+	m_exitButton->SetTexture(L"Btn_Red", L"Btn_Red_Hover", L"Btn_Red_Pressed");
+	m_exitButton->SetNineSlice(4, 2);
+	m_exitButton->SetPressOffset(2.f);
+	m_exitButton->SetTextOffset({ 0.f, -1.f });
+	m_exitButton->SetTextColor(RGB(92, 26, 36));
 	m_exitButton->SetActive(false);
 }
 
@@ -244,7 +266,7 @@ void GameScene::EndRound()
 	if (score < targetValue)
 	{
 		GET_SINGLE(SoundManager)->Play("round_fail");
-		ShowResult(L"실패");
+		ShowResult(L"실패", RGB(176, 50, 62));
 		gm->ResetRun();
 		return;
 	}
@@ -253,7 +275,7 @@ void GameScene::EndRound()
 	if (gm->IsLastRound())
 	{
 		gm->MarkStageCleared(gm->GetStageIndex());
-		ShowResult(L"스테이지 클리어");
+		ShowResult(L"스테이지 클리어", RGB(59, 122, 36));
 		gm->ResetRun();
 		return;
 	}
@@ -262,16 +284,19 @@ void GameScene::EndRound()
 	RollAbilities();
 }
 
-void GameScene::ShowResult(const wstring& title)
+void GameScene::ShowResult(const wstring& title, COLORREF titleColor)
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 	m_state = GameState::Result;
+	m_resultStage = gm->GetStageIndex();
 	m_resultPanel->SetTitle(title);
+	m_resultPanel->SetTitleColor(titleColor);
 	m_resultPanel->SetLines({
 		std::format(L"진행한 라운드: {} / {}", gm->GetRoundIndex() + 1, gm->GetRoundCount()),
 		std::format(L"획득한 골드: {}", gm->GetRunMoney()),
 		});
 	m_resultPanel->SetActive(true);
+	m_retryButton->SetActive(true);
 	m_exitButton->SetActive(true);
 }
 

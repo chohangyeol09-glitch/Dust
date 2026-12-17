@@ -22,7 +22,7 @@ private:
 	void UpdatePlaying();
 	void UpdateCheatKey();
 	void EndRound();
-	void ShowResult(const wstring& title);
+	void ShowResult(const wstring& title, COLORREF titleColor);
 	void OnAbilitySelected(int abilityId);
 	Vec2 GetRandomSpawnPos(float radius) const;
 	void RollAbilities();
@@ -38,7 +38,9 @@ private:
 	float m_timeMax = 0.f;
 	vector<Button*> m_abilityButtons;
 	ResultPanel* m_resultPanel = nullptr; 
-	Button* m_exitButton = nullptr;       
+	Button* m_exitButton = nullptr;
+	Button* m_retryButton = nullptr;
+	int m_resultStage = -1;       
 	float m_robotCooldown = 0.f;
 	bool  m_robotCheat = false;
 	DustPan* m_pan = nullptr;

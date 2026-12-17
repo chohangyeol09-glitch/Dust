@@ -4,6 +4,7 @@
 #include "SceneManager.h"
 #include "GameManager.h"
 #include "GDISelector.h"
+#include "ResourceManager.h"
 #include "Dust.h"
 #include "Wall.h"
 
@@ -83,6 +84,13 @@ void RobotVacuum::OnCollisionEnter(Collider* other)
 
 void RobotVacuum::Render(HDC hdc)
 {
-	GDISelector brush(hdc, BrushType::Gray);
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"RobotVacuum");
+	if (tex == nullptr)
+	{
+		GDISelector brush(hdc, BrushType::Gray);
+		Utils::DrawEllipse(hdc, GetPos(), GetSize());
+		return;
+	}
+	float deg = RadToDeg(std::atan2(m_dir.y, m_dir.x));
+	Utils::DrawTextureRotated(hdc, tex, GetPos(), GetSize(), deg);
 }

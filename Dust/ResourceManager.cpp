@@ -111,6 +111,9 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Btn_White", L"Texture\\btn_white.bmp");
 	LoadTexture(L"Btn_White_Hover", L"Texture\\btn_white_hover.bmp");
 	LoadTexture(L"Btn_White_Pressed", L"Texture\\btn_white_pressed.bmp");
+	LoadTexture(L"Panel_Paper", L"Texture\\btn_paper.bmp");
+
+	LoadTexture(L"RobotVacuum", L"Texture\\robot_vacuum.bmp");
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
