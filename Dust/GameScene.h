@@ -13,6 +13,7 @@ public:
 protected:
 	void OnUpdate() override;
 	void OnRender(HDC hdc) override;
+	void OnRelease() override;
 private:
 	void CreateAbilityButtons();
 	void CreateResultUI();

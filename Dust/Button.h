@@ -15,9 +15,11 @@ public:
 	void SetText(const wstring& text) { m_text = text; }
 	void SetOnClick(std::function<void()> onClick) { m_onClick = std::move(onClick); }
 	void SetEnabled(bool enabled) { m_enabled = enabled; }
+	void SetClickSound(const std::string& key) { m_clickSound = key; }
 	bool IsMouseOver() const;
 private:
 	wstring m_text;
 	std::function<void()> m_onClick;
 	bool m_enabled = true;
+	std::string m_clickSound = "click";
 };

@@ -3,6 +3,7 @@
 #include "UpgradeScene.h"
 #include "UpgradeData.h"
 #include "GameManager.h"
+#include "SoundManager.h"
 
 void UpgradeNode::Init(UpgradeScene* scene, int id, Vec2 worldPos)
 {
@@ -10,10 +11,14 @@ void UpgradeNode::Init(UpgradeScene* scene, int id, Vec2 worldPos)
 	m_id = id;
 	m_worldPos = worldPos;
 	SetPos(m_scene->WorldToScreen(m_worldPos));
+	SetClickSound("");
 	SetOnClick([id]()
 	{
 		GameManager* gm = GET_SINGLE(GameManager);
-		gm->TryBuy(id);
+		if (gm->TryBuy(id))
+			GET_SINGLE(SoundManager)->Play("node_buy");
+		else
+			GET_SINGLE(SoundManager)->Play("click");
 	});
 }
 

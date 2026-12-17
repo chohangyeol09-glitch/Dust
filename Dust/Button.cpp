@@ -2,6 +2,7 @@
 #include "Button.h"
 #include "Scene.h"
 #include "SceneManager.h"
+#include "SoundManager.h"
 
 Button* Button::Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
 	std::function<void()> onClick)
@@ -26,7 +27,11 @@ void Button::Update()
 	if (!m_enabled)
 		return;
 	if (GET_KEYDOWN(Key::LBUTTON) && IsMouseOver() && m_onClick != nullptr)
+	{
+		if (!m_clickSound.empty())
+			GET_SINGLE(SoundManager)->Play(m_clickSound);
 		m_onClick();
+	}
 }
 
 void Button::Render(HDC hdc)

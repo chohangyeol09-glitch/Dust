@@ -15,6 +15,7 @@
 #include "RobotVacuum.h"
 #include "Background.h"
 #include "AbilityData.h"
+#include "SoundManager.h"
 
 constexpr float SPAWN_MARGIN = 4.f;   
 constexpr float RESULT_W = 280.f;     
@@ -31,12 +32,13 @@ constexpr int BASE_ABILITY_COUNT = 3;
 constexpr float ABILITY_GAP = 150.f;
 constexpr float ABILITY_TITLE_Y = 120.f;
 constexpr float ABILITY_TITLE_H = 36.f;
-constexpr float ROBOT_COOLDOWN = 8.f;
+constexpr float ROBOT_COOLDOWN = 2.f;
 constexpr float ROBOT_MIN_COOLDOWN = 1.f;
 constexpr float ROBOT_HUD_W = 150.f;
 
 void GameScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_ingame.wav");
 	m_state = GameState::Playing;
 	m_round = nullptr;
 	m_timeLeft = 0.f;
@@ -110,6 +112,7 @@ void GameScene::CreateAbilityButtons()
 		Button* button = Button::Create(this, L"",
 			{ x, WINDOW_HEIGHT / 2.f + 20.f }, { 140.f, 48.f });
 		button->SetActive(false);
+		button->SetClickSound("");
 		m_abilityButtons.push_back(button);
 	}
 }
@@ -200,11 +203,13 @@ void GameScene::EndRound()
 
 	if (score < targetValue)
 	{
+		GET_SINGLE(SoundManager)->Play("round_fail");
 		ShowResult(L"실패");
 		gm->ResetRun();
 		return;
 	}
 
+	GET_SINGLE(SoundManager)->Play("round_clear");
 	if (gm->IsLastRound())
 	{
 		gm->MarkStageCleared(gm->GetStageIndex());
@@ -232,11 +237,9 @@ void GameScene::ShowResult(const wstring& title)
 
 void GameScene::OnAbilitySelected(int abilityId)
 {
-	if (m_state != GameState::SelectAbility)
-		return;
-
 	GameManager* gm = GET_SINGLE(GameManager);
 	gm->AddAbility(abilityId);
+	GET_SINGLE(SoundManager)->Play("card_pick");
 	m_pan->RefreshStats();
 	m_pusher->RefreshStats();
 
@@ -275,13 +278,14 @@ void GameScene::UpdateRobotSkill()
 	if (!CanUseRobot())
 		return;
 
-	m_robotCooldown = std::max(0.f, m_robotCooldown - fDT);
+	m_robotCooldown -= fDT;
 	if (m_robotCooldown > 0.f || !GET_KEYDOWN(Key::Q))
 		return;
 
 	const Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
 	Vec2 dir = Input::GetMousePos() - center;
 	RobotVacuum::Spawn(center, dir);
+	GET_SINGLE(SoundManager)->Play("robot");
 
 	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  
 	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
@@ -314,4 +318,9 @@ void GameScene::RollAbilities()
 		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
 		button->SetActive(true);
 	}
+}
+
+void GameScene::OnRelease()
+{
+	GET_SINGLE(SoundManager)->StopAllSFX();
 }

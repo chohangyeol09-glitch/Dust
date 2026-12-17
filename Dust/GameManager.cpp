@@ -57,15 +57,11 @@ void GameManager::AddMoney(int amount)
 
 bool GameManager::IsStageUnlocked(int stageIndex) const
 {
-	if (stageIndex < 0 || stageIndex >= StageData::GetStageCount())
-		return false;
 	return stageIndex == 0 || IsStageCleared(stageIndex - 1);
 }
 
 int GameManager::GetUpgradeLevel(int id) const
 {
-	if (id < 0 || id >= (int)m_upgradeLevels.size())
-		return 0;
 	return m_upgradeLevels[id];
 }
 
@@ -89,7 +85,7 @@ bool GameManager::CanBuy(int id) const
 
 bool GameManager::TryBuy(int id)
 {
-	if (id < 0 || id >= UpgradeData::GetCount() || !CanBuy(id))
+	if (!CanBuy(id))
 		return false;
 
 	m_money -= UpgradeData::GetInfo(id).cost;

@@ -5,6 +5,7 @@
 #include "StageData.h"
 #include "Button.h"
 #include "Background.h"
+#include "SoundManager.h"
 
 constexpr float SIDE_MARGIN = 48.f;
 constexpr float STAGE_BUTTON_SIZE = 64.f;
@@ -14,6 +15,7 @@ constexpr float SCROLL_LERP = 10.f;
 
 void StageSelectScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	m_stageBtns.clear();
 
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_StageSelect");

@@ -5,8 +5,9 @@
 #include "GameManager.h"
 #include "GDISelector.h"
 #include "Dust.h"
+#include "Wall.h"
 
-constexpr float BASE_DURATION = 3.f;
+constexpr float BASE_DURATION = 8.f;
 constexpr float BASE_SPEED = 150.f;
 constexpr float BASE_SIZE = 32.f;
 
@@ -54,45 +55,30 @@ void RobotVacuum::Update()
 		return;
 	}
 	Translate(m_dir * (m_speed * fDT));
-	Bounce();
 }
 
-void RobotVacuum::Bounce()
+void RobotVacuum::Bounce(Wall* wall)
 {
 	Vec2 pos = GetPos();
-	float r = GetSize().x / 2.f;
+	Vec2 wallPos = wall->GetPos();
 
-	if (pos.x < r) 
-	{
-		pos.x = r;
+	if (wall->GetSize().x > wall->GetSize().y)   
+		m_dir.y = -m_dir.y;						 
+	else 
 		m_dir.x = -m_dir.x;
-	}
-	else if (pos.x > WINDOW_WIDTH - r)
-	{
-		pos.x = WINDOW_WIDTH - r;   
-		m_dir.x = -m_dir.x;
-
-	}
-	if (pos.y < r) 
-	{ 
-		pos.y = r;
-		m_dir.y = -m_dir.y;
-	}
-	else if (pos.y > WINDOW_HEIGHT - r) 
-	{ 
-		pos.y = WINDOW_HEIGHT - r;  
-		m_dir.y = -m_dir.y;
-
-	}
-
-	SetPos(pos);
 }
+
 
 void RobotVacuum::OnCollisionEnter(Collider* other)
 {
-	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
-	if (dust != nullptr)
-		dust->Catch(); 
+	Object* owner = other->GetOwner();
+	if (Wall* wall = dynamic_cast<Wall*>(owner))
+	{
+		Bounce(wall);
+		return;
+	}
+	if (Dust* dust = dynamic_cast<Dust*>(owner))
+		dust->Catch();
 }
 
 void RobotVacuum::Render(HDC hdc)

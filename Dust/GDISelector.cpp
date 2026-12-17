@@ -29,7 +29,6 @@ GDISelector::GDISelector(HDC hdc, FontType font)
 {
 	HFONT hfont = GET_SINGLE(ResourceManager)->GetFont(font);
 	m_hDefaultFont = (HFONT)::SelectObject(hdc, hfont);
-	//::SetBkMode(hdc, TRANSPARENT);
 }
 
 GDISelector::~GDISelector()

@@ -1,5 +1,6 @@
 #pragma once
 #include "Object.h"
+class Wall;
 
 class RobotVacuum : public Object
 {
@@ -14,7 +15,7 @@ public:
 	static RobotVacuum* Spawn(Vec2 pos, Vec2 dir);
 	static void DestroyAll();
 private:
-	void Bounce();
+	void Bounce(Wall* wall);
 private:
 	Vec2  m_dir;
 	float m_speed = 0.f;

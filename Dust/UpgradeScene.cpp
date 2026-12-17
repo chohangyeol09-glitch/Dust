@@ -7,6 +7,7 @@
 #include "Button.h"
 #include "GameManager.h"
 #include "SceneManager.h"
+#include "SoundManager.h"
 
 constexpr float TOP_BAR_H = 32.f;
 constexpr float BOTTOM_BAR_H = 56.f;
@@ -25,6 +26,7 @@ constexpr float WHEEL_SCROLL_STEP = COL_GAP;
 
 void UpgradeScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	m_nodes.clear();
 	m_viewX = m_targetX = 0.f;
 
@@ -141,10 +143,6 @@ bool UpgradeScene::IsInContent(Vec2 screen) const
 
 UpgradeNode* UpgradeScene::GetNode(int id) const
 {
-	if (id < 0 || id >= (int)m_nodes.size())
-	{
-		return nullptr;
-	}
 	return m_nodes[id];
 }
 
