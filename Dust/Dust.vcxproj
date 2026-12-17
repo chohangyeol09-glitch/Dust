@@ -186,6 +186,7 @@
     <ClInclude Include="RobotVacuum.h" />
     <ClInclude Include="StageData.h" />
     <ClInclude Include="StageSelectScene.h" />
+    <ClInclude Include="Stain.h" />
     <ClInclude Include="Structs.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TestBall.h" />
@@ -242,6 +243,7 @@
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="RobotVacuum.cpp" />
     <ClCompile Include="StageSelectScene.cpp" />
+    <ClCompile Include="Stain.cpp" />
     <ClCompile Include="TestBall.cpp" />
     <ClCompile Include="TestBox.cpp" />
     <ClCompile Include="StageData.cpp" />

@@ -193,6 +193,9 @@
     <ClInclude Include="Effect.h" />
     <ClInclude Include="VacuumSkill.h" />
     <ClInclude Include="AbilityData.h" />
+    <ClInclude Include="Stain.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -309,6 +312,9 @@
     <ClCompile Include="Effect.cpp" />
     <ClCompile Include="VacuumSkill.cpp" />
     <ClCompile Include="AbilityData.cpp" />
+    <ClCompile Include="Stain.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NKTScene.h">

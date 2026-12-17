@@ -2,6 +2,7 @@
 enum class Layer
 {
 	BackGround,
+	Stain,
 	Default,
 	Dust,
 	Player,
