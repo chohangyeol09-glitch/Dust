@@ -33,6 +33,14 @@ void StageSelectScene::Init()
 				GET_SINGLE(SceneManager)->LoadScene(L"Game");
 			});
 
+		button->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+		button->SetDisabledTexture(L"Btn_Gray");
+		button->SetNineSlice(4, 4);
+		button->SetPressOffset(4.f);
+		button->SetTextOffset({ 0.f, -2.f });
+		button->SetTextColor(RGB(50, 50, 60));
+		button->SetDisabledTextColor(RGB(80, 80, 84));
+
 		bool unlocked = gm->IsStageUnlocked(i);
 		button->SetEnabled(unlocked);
 		if (unlocked)

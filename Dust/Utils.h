@@ -54,4 +54,5 @@ namespace Utils
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, float deg);
 	void DrawAlpha(HDC hdc, Vec2 pos, Vec2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, BYTE alpha);
+	void DrawNineSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale = 1);
 }

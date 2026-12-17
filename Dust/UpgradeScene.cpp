@@ -13,7 +13,7 @@ constexpr float TOP_BAR_H = 32.f;
 constexpr float BOTTOM_BAR_H = 56.f;
 constexpr float SIDE_MARGIN = 36.f;
 constexpr float NODE_W = 104.f;
-constexpr float NODE_H = 36.f;
+constexpr float NODE_H = 44.f;
 constexpr float COL_GAP = 130.f;
 constexpr float ROW_GAP = 56.f;
 constexpr float FIRST_COL_X = SIDE_MARGIN + 20.f + NODE_W / 2.f;
@@ -81,7 +81,7 @@ void UpgradeScene::OnUpdate()
 	m_leftBtn->SetEnabled(m_targetX > 0.f);
 	m_rightBtn->SetEnabled(m_targetX < m_maxViewX);
 
-	if (GET_KEYDOWN(Key::F5))
+	if (GET_CHEAT(Key::F5))
 		GET_SINGLE(GameManager)->AddMoney(100);
 }
 

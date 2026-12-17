@@ -18,6 +18,7 @@ public:												\
 #define GET_KEY(key) Input::GetKey(key)
 #define GET_KEYDOWN(key) Input::GetKeyDown(key)
 #define GET_KEYUP(key) Input::GetKeyUp(key)
+#define GET_CHEAT(key) (Input::GetKey(Key::SHIFT) && Input::GetKeyDown(key))
 
 inline const wchar_t* TITLE_NAME = L"2-1 framework";
 constexpr int SUB_WIDTH = 300;

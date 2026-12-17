@@ -36,7 +36,7 @@ void TitleScene::Init()
 
 void TitleScene::OnUpdate()
 {
-	if (GET_KEYDOWN(Key::N))
+	if (GET_CHEAT(Key::N))
 		GET_SINGLE(SceneManager)->LoadScene(L"NKT");
 }
 
