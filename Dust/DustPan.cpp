@@ -6,11 +6,17 @@
 #include "Dust.h"
 #include "CollisionManager.h"
 #include "ResourceManager.h"
+#include "PopupText.h"
+#include "ScreenShake.h"
 
 // DustPan 이미지 기준 몸통 영역 비율
 constexpr float BODY_W_RATIO = 200.f / 320.f;//몸통 폭 / 이미지 폭
 constexpr float BODY_H_RATIO = 136.f / 320.f;//몸통 높이 / 이미지 높이
 constexpr float BODY_OFFSET_Y_RATIO = (212.f - 160.f) / 320.f;// 몸통 중심(212)이 이미지 중심(160)보다 아래로 얼마나
+
+constexpr float BONUS_PER_DUST = 0.1f;//먼지 한개당 추가 +10%
+constexpr float BONUS_MAX = 1.0f;//최대 보너스
+constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
 
 DustPan::DustPan()
 {
@@ -111,9 +117,35 @@ void DustPan::Update()
 
 void DustPan::CatchAllDust()
 {
+	int count = 0;
+	int total = 0;
+
 	for (Dust* dust : Dust::GetAll())
 	{
-		if(dust->IsLocked())
-			dust->Catch();
+		if (!dust->IsLocked() || dust->IsDead())
+			continue;
+
+		Vec2 pos = dust->GetPos();
+		int score = dust->Catch();
+		total += score;
+
+		PopupText::Spawn(pos, L"+" + std::to_wstring(score), RGB(255, 220, 80), count * POPUP_STAGGER);
+		++count;
 	}
+	if (count == 0)
+		return;
+
+	float rate = std::min(BONUS_PER_DUST * (count - 1), BONUS_MAX);
+	int bonus = (int)(total * rate);
+	if (bonus > 0)
+	{
+		GameManager* gm = GET_SINGLE(GameManager);
+		gm->AddScore(bonus);
+		gm->EarnMoney(bonus);
+		PopupText::Spawn(GetBodyCenter() + Vec2{ 0.f, -20.f },
+			L"BONUS +" + std::to_wstring(bonus), RGB(255, 90, 60),
+			count * POPUP_STAGGER + 0.1f, true);
+	}
+
+	ScreenShake::Add(std::min(1.f + count * 0.4f, 6.f), 0.25f);
 }

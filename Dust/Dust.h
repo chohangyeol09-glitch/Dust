@@ -20,7 +20,7 @@ public:
 	static const vector<Dust*>& GetAll() { return s_all; }
 
 	void Setup(DustType type);
-	void Catch();
+	int Catch();
 
 	void Lock(DustPan* pan);
 	bool IsLocked() const { return m_pan != nullptr; }

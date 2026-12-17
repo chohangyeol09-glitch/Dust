@@ -180,6 +180,7 @@
     <ClInclude Include="MousePusher.h" />
     <ClInclude Include="NKTScene.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PopupText.h" />
     <ClInclude Include="Random.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ResultPanel.h" />
@@ -241,6 +242,7 @@
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Core.cpp" />
+    <ClCompile Include="PopupText.cpp" />
     <ClCompile Include="ResultPanel.cpp" />
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="RobotVacuum.cpp" />
