@@ -71,7 +71,7 @@ int GameManager::GetUpgradeLevel(int id) const
 
 bool GameManager::IsUpgradeUnlocked(int id) const
 {
-	for (int i : UpgradeData::GetUpgradeInfo(id).prereqs)
+	for (int i : UpgradeData::GetInfo(id).prereqs)
 		if (GetUpgradeLevel(i) < 1)
 			return false;
 	return true;
@@ -79,12 +79,12 @@ bool GameManager::IsUpgradeUnlocked(int id) const
 
 bool GameManager::IsUpgradeMaxed(int id) const
 {
-	return GetUpgradeLevel(id) >= UpgradeData::GetUpgradeInfo(id).maxLevel;
+	return GetUpgradeLevel(id) >= UpgradeData::GetInfo(id).maxLevel;
 }
 
 bool GameManager::CanBuy(int id) const
 {
-	return IsUpgradeUnlocked(id) && !IsUpgradeMaxed(id) && m_money >= UpgradeData::GetUpgradeInfo(id).cost;
+	return IsUpgradeUnlocked(id) && !IsUpgradeMaxed(id) && m_money >= UpgradeData::GetInfo(id).cost;
 }
 
 bool GameManager::TryBuy(int id)
@@ -92,7 +92,7 @@ bool GameManager::TryBuy(int id)
 	if (id < 0 || id >= UpgradeData::GetCount() || !CanBuy(id))
 		return false;
 
-	m_money -= UpgradeData::GetUpgradeInfo(id).cost;
+	m_money -= UpgradeData::GetInfo(id).cost;
 	++m_upgradeLevels[id];
 	return true;
 }
@@ -102,7 +102,7 @@ float GameManager::GetStat(StatType stat) const
 	float sum = m_runStats[(int)stat];
 	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
-		const UpgradeNodeInfo& node = UpgradeData::GetUpgradeInfo(i);
+		const UpgradeNodeInfo& node = UpgradeData::GetInfo(i);
 		if (node.stat == stat)
 			sum += node.valuePerLevel * m_upgradeLevels[i];
 	}
@@ -120,6 +120,6 @@ void GameManager::EarnMoney(int baseAmount)
 void GameManager::AddAbility(int abilityId)
 {
 	m_abilities.push_back(abilityId);
-	const AbilityInfo& info = AbilityData::GetAbilityInfo(abilityId);
+	const AbilityInfo& info = AbilityData::GetInfo(abilityId);
 	m_runStats[(int)info.stat] += info.value;
 }

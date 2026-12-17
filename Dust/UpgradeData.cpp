@@ -34,7 +34,7 @@ int UpgradeData::GetCount()
 	return (int)std::size(UPGRADE_NODES);
 }
 
-const UpgradeNodeInfo& UpgradeData::GetUpgradeInfo(int id)
+const UpgradeNodeInfo& UpgradeData::GetInfo(int id)
 {
 	if (id < 0 || id >= GetCount())
 		id = 0;

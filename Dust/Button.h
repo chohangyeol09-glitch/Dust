@@ -7,6 +7,7 @@ class Button : public Object
 public:
 	static Button* Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
 		std::function<void()> onClick = nullptr);
+	static Button* CreateBack(Scene* scene, const wstring& sceneName, float y = 20.f);
 
 	void Update() override;
 	void Render(HDC hdc) override;

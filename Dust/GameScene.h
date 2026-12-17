@@ -14,8 +14,6 @@ protected:
 	void OnUpdate() override;
 	void OnRender(HDC hdc) override;
 private:
-	void CreateWalls();
-	void CreateWall(Vec2 pos, Vec2 size);
 	void CreateAbilityButtons();
 	void CreateResultUI();
 	void StartRound();

@@ -8,7 +8,7 @@
 
 constexpr float SIDE_MARGIN = 48.f;
 constexpr float STAGE_BUTTON_SIZE = 64.f;
-constexpr float STAGE_GAP = 110.f;   
+constexpr float STAGE_GAP = 110.f;
 constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 10.f;
 constexpr float SCROLL_LERP = 10.f;
 
@@ -41,8 +41,7 @@ void StageSelectScene::Init()
 	m_focus = lastUnlocked;
 	m_viewX = m_targetX = FocusToViewX(m_focus);
 
-	Button::Create(this, L"뒤로", { 40.f, 20.f }, { 64.f, 24.f },
-		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Lobby"); });
+	Button::CreateBack(this, L"Lobby");
 	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { MoveFocus(-1); });
 	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
@@ -98,8 +97,6 @@ void StageSelectScene::OnRelease()
 	m_leftBtn = nullptr;
 	m_rightBtn = nullptr;
 }
-
-
 
 void StageSelectScene::MoveFocus(int delta)
 {

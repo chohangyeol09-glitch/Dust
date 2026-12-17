@@ -3,6 +3,6 @@ class AbilityData
 {
 public:
 	static int GetCount();
-	static const AbilityInfo& GetAbilityInfo(int id);
+	static const AbilityInfo& GetInfo(int id);
 };
 

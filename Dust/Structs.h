@@ -1,7 +1,7 @@
 #pragma once
 struct DustInfo
 {
-	const char* name;
+	const wchar_t* name;
 	float size;               
 	float speed;
 	float mass;

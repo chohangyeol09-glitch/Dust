@@ -65,22 +65,24 @@ void RobotVacuum::Bounce()
 	if (pos.x < r) 
 	{
 		pos.x = r;
-		m_dir.x = std::abs(m_dir.x); 
+		m_dir.x = -m_dir.x;
 	}
 	else if (pos.x > WINDOW_WIDTH - r)
 	{
 		pos.x = WINDOW_WIDTH - r;   
-		m_dir.x = -std::abs(m_dir.x); 
+		m_dir.x = -m_dir.x;
+
 	}
 	if (pos.y < r) 
 	{ 
 		pos.y = r;
-		m_dir.y = std::abs(m_dir.y); 
+		m_dir.y = -m_dir.y;
 	}
 	else if (pos.y > WINDOW_HEIGHT - r) 
 	{ 
 		pos.y = WINDOW_HEIGHT - r;  
-		m_dir.y = -std::abs(m_dir.y); 
+		m_dir.y = -m_dir.y;
+
 	}
 
 	SetPos(pos);
