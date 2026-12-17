@@ -196,6 +196,9 @@
     <ClInclude Include="Stain.h">
       <Filter>Game\NKT</Filter>
     </ClInclude>
+    <ClInclude Include="Mop.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -313,6 +316,9 @@
     <ClCompile Include="VacuumSkill.cpp" />
     <ClCompile Include="AbilityData.cpp" />
     <ClCompile Include="Stain.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="Mop.cpp">
       <Filter>Game\NKT</Filter>
     </ClCompile>
   </ItemGroup>

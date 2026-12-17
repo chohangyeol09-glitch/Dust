@@ -15,6 +15,8 @@
 #include "RobotVacuum.h"
 #include "Background.h"
 #include "AbilityData.h"
+#include "Stain.h"
+#include "Mop.h"
 
 constexpr float SPAWN_MARGIN = 4.f;   
 constexpr float RESULT_W = 280.f;     
@@ -56,6 +58,7 @@ void GameScene::Init()
 	cm->SetLayerCollision(Layer::Dust, Layer::Default, true);
 	cm->SetLayerCollision(Layer::Skill, Layer::Dust, true);
 	cm->SetLayerCollision(Layer::Skill, Layer::Wall, true);
+	cm->SetLayerCollision(Layer::Stain, Layer::Player, true);
 
 	Wall::CreateScreenWalls(this);
 	CreateAbilityButtons();
@@ -161,6 +164,9 @@ void GameScene::UpdatePlaying()
 	m_timeLeft -= fDT;
 	if (m_timeLeft <= 0.f || Dust::GetAliveCount() == 0)
 		EndRound();
+
+	if (GET_KEYDOWN(Key::NUM1))
+		SwapWeapon();
 }
 
 void GameScene::UpdateCheatKey()
@@ -268,6 +274,14 @@ void GameScene::CreateTools()
 	m_pusher = AddObject<MousePusher>(Layer::Player);
 	m_pusher->SetPos(Input::GetMousePos());
 	m_pusher->SetSize({ 32.f, 48.f });
+
+	for (int i = 0; i < 5; ++i)
+		Stain::Spawn(center + Vec2{ -100.f + i * 50.f, 80.f }, 24.f);
+
+	m_mop = AddObject<Mop>(Layer::Player);
+	m_mop->SetPos(Input::GetMousePos());
+	m_mop->SetSize({ 32,32 });
+	m_mop->SetActive(false);
 }
 
 void GameScene::UpdateRobotSkill()
@@ -290,6 +304,13 @@ void GameScene::UpdateRobotSkill()
 bool GameScene::CanUseRobot() const
 {
 	return m_robotCheat || GET_SINGLE(GameManager)->HasUpgrade(StatType::UnlockRobotVacuum);
+}
+
+void GameScene::SwapWeapon()
+{
+	bool useMop = !m_mop->IsActive();
+	m_mop->SetActive(useMop);
+	m_pusher->SetActive(!useMop);
 }
 
 void GameScene::RollAbilities()

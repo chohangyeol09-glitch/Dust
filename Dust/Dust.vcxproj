@@ -176,6 +176,7 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="LobbyScene.h" />
+    <ClInclude Include="Mop.h" />
     <ClInclude Include="MousePusher.h" />
     <ClInclude Include="NKTScene.h" />
     <ClInclude Include="pch.h" />
@@ -231,6 +232,7 @@
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="LobbyScene.cpp" />
+    <ClCompile Include="Mop.cpp" />
     <ClCompile Include="MousePusher.cpp" />
     <ClCompile Include="NKTScene.cpp" />
     <ClCompile Include="pch.cpp">
