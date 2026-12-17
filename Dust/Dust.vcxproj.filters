@@ -199,6 +199,12 @@
     <ClInclude Include="Mop.h">
       <Filter>Game\NKT</Filter>
     </ClInclude>
+    <ClInclude Include="PopupText.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
+    <ClInclude Include="ScreenShake.h">
+      <Filter>Game\NKT</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -319,6 +325,9 @@
       <Filter>Game\NKT</Filter>
     </ClCompile>
     <ClCompile Include="Mop.cpp">
+      <Filter>Game\NKT</Filter>
+    </ClCompile>
+    <ClCompile Include="PopupText.cpp">
       <Filter>Game\NKT</Filter>
     </ClCompile>
   </ItemGroup>

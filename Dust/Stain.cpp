@@ -34,7 +34,8 @@ Stain* Stain::Spawn(Vec2 pos, float size)
 int Stain::GetAliveCount()
 {
 	return (int)std::count_if(
-		s_all.begin(), s_all.end(), [](const Stain* s) {return !s->IsDead();});
+		s_all.begin(), s_all.end(), 
+		[](const Stain* s) {return !s->IsDead();});
 }
 
 void Stain::Wipe()

@@ -6,12 +6,17 @@
 #include "Dust.h"
 #include "CollisionManager.h"
 #include "ResourceManager.h"
+#include "PopupText.h"
+#include "ScreenShake.h"
 
-// DustPan.bmp(320x320) 기준 몸통 영역 비율
-// 손잡이: y 40~143, 몸통: x 60~259, y 144~279 → 이미지 전체에 대한 비율로 저장
-constexpr float BODY_W_RATIO = 200.f / 320.f;// 몸통 폭 / 이미지 폭
-constexpr float BODY_H_RATIO = 136.f / 320.f;// 몸통 높이 / 이미지 높이
+// DustPan 이미지 기준 몸통 영역 비율
+constexpr float BODY_W_RATIO = 200.f / 320.f;//몸통 폭 / 이미지 폭
+constexpr float BODY_H_RATIO = 136.f / 320.f;//몸통 높이 / 이미지 높이
 constexpr float BODY_OFFSET_Y_RATIO = (212.f - 160.f) / 320.f;// 몸통 중심(212)이 이미지 중심(160)보다 아래로 얼마나
+
+constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
+constexpr float BONUS_MAX = 1.0f;//최대 보너스
+constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
 
 DustPan::DustPan()
 {
@@ -31,7 +36,6 @@ Vec2 DustPan::GetBodyCenter() const
 
 void DustPan::UpdateCollider()
 {
-	// 콜라이더를 몸통에만 맞춤 (크기가 업그레이드나 SetSize로 바뀌어도 따라가게 매번 갱신)
 	m_collider->SetSize(GetBodySize());
 	m_collider->SetOffset({ 0.f, GetSize().y * BODY_OFFSET_Y_RATIO });
 }
@@ -113,9 +117,35 @@ void DustPan::Update()
 
 void DustPan::CatchAllDust()
 {
-	for (Dust* dust : m_dusts)
+	int count = 0;
+	int total = 0;
+
+	for (Dust* dust : Dust::GetAll())
 	{
-		dust->Catch();
+		if (!dust->IsLocked() || dust->IsDead())
+			continue;
+
+		Vec2 pos = dust->GetPos();
+		int score = dust->Catch();
+		total += score;
+
+		PopupText::Spawn(pos, L"+" + std::to_wstring(score), RGB(255, 220, 80), count * POPUP_STAGGER);
+		++count;
 	}
-	m_dusts.clear();
+	if (count == 0)
+		return;
+
+	float rate = std::min(BONUS_PER_DUST * (count - 1), BONUS_MAX);
+	int bonus = (int)(total * rate);
+	if (bonus > 0)
+	{
+		GameManager* gm = GET_SINGLE(GameManager);
+		gm->AddScore(bonus);
+		gm->EarnMoney(bonus);
+		PopupText::Spawn(GetBodyCenter() + Vec2{ 0.f, -20.f },
+			L"BONUS +" + std::to_wstring(bonus), RGB(255, 90, 60),
+			count * POPUP_STAGGER + 0.1f, true);
+	}
+
+	ScreenShake::Add(std::min(1.f + count * 0.5f, 6.f), 0.25f);
 }

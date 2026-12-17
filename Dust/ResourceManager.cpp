@@ -56,6 +56,7 @@ void ResourceManager::RegisterFonts()
 		};
 	m_fonts[(int)FontType::Title] = make(48, FW_NORMAL, L"Mona12");
 	m_fonts[(int)FontType::UI] = make(12, FW_NORMAL, L"Mona12");
+	m_fonts[(int)FontType::Popup] = make(18, FW_NORMAL, L"Mona12");
 }
 
 void ResourceManager::Release()

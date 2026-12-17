@@ -22,7 +22,7 @@ public:
 private:
 	void Update() override;
 	void CatchAllDust();
-	// 손잡이를 뺀 몸통 영역
+	//손잡이를 뺀 몸통 영역
 	Vec2 GetBodyCenter() const;
 	Vec2 GetBodySize() const;
 	void UpdateCollider();

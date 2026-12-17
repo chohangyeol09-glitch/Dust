@@ -4,6 +4,8 @@
 #include "ResourceManager.h"
 #include "CollisionManager.h"
 #include "SoundManager.h"
+#include "ScreenShake.h"
+
 void Core::MainUpdate()
 {
 	Time::Update();
@@ -94,7 +96,12 @@ void Core::MainRender()
 	//::MoveWindow();
 	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
 	GDISelector font(m_hBackDC, FontType::UI); // default font for all text
+
+
+	Vec2 shake = ScreenShake::GetOffset(fDT);
+	::SetViewportOrgEx(m_hBackDC, (int)shake.x, (int)shake.y, nullptr);
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
+	::SetViewportOrgEx(m_hBackDC, 0, 0, nullptr);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
 	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
 				m_hBackDC, 0, 0, WINDOW_WIDTH,WINDOW_HEIGHT, SRCCOPY);

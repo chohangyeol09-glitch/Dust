@@ -143,15 +143,16 @@ void Dust::KeepInsidePan()
 	m_rigidbody->SetVelocity(vel);
 }
 
-void Dust::Catch()
+int Dust::Catch()
 {
 	if (IsDead())
-		return;
+		return 0;
 	Destroy();
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
 	gm->AddScore(score);  
 	gm->EarnMoney(score);  
+	return score;
 }
 
 void Dust::Lock(DustPan* pan)
