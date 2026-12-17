@@ -96,6 +96,9 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"dustEffect_m", L"Texture\\dust_effect_m.bmp");
 	LoadTexture(L"VacuumFx", L"Texture\\VaccumEffect.bmp");
 
+	LoadTexture(L"DustPan", L"Texture\\DustPan.bmp");
+	LoadTexture(L"DustPan_m", L"Texture\\DustPan_m.bmp");
+
 	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
 	//LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
 	//LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");

@@ -20,10 +20,10 @@ constexpr float BASE_VACUUM_POWER = 6.f;
 constexpr float BASE_VACUUM_COOLDOWN = 5.f;
 
 //이펙트 기본값
-constexpr float DUST_FX_INTERVAL_MIN = 0.2f;// 생성 간격 (초)
+constexpr float DUST_FX_INTERVAL_MIN = 0.2f;//생성 간격(초)
 constexpr float DUST_FX_INTERVAL_MAX = 0.4f;
-constexpr float DUST_FX_RADIUS = 18.f;// 빗자루 중심에서 얼마나 퍼질지
-constexpr float DUST_FX_SIZE_MIN = 10.f;// 화면에 그릴 크기
+constexpr float DUST_FX_RADIUS = 18.f;//빗자루 중심에서 얼마나 퍼질지
+constexpr float DUST_FX_SIZE_MIN = 10.f;//화면에 그릴 크기
 constexpr float DUST_FX_SIZE_MAX = 18.f;
 
 

@@ -176,6 +176,7 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="LobbyScene.h" />
+    <ClInclude Include="Mop.h" />
     <ClInclude Include="MousePusher.h" />
     <ClInclude Include="NKTScene.h" />
     <ClInclude Include="pch.h" />
@@ -186,6 +187,7 @@
     <ClInclude Include="RobotVacuum.h" />
     <ClInclude Include="StageData.h" />
     <ClInclude Include="StageSelectScene.h" />
+    <ClInclude Include="Stain.h" />
     <ClInclude Include="Structs.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TestBall.h" />
@@ -230,6 +232,7 @@
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="LobbyScene.cpp" />
+    <ClCompile Include="Mop.cpp" />
     <ClCompile Include="MousePusher.cpp" />
     <ClCompile Include="NKTScene.cpp" />
     <ClCompile Include="pch.cpp">
@@ -242,6 +245,7 @@
     <ClCompile Include="Rigidbody.cpp" />
     <ClCompile Include="RobotVacuum.cpp" />
     <ClCompile Include="StageSelectScene.cpp" />
+    <ClCompile Include="Stain.cpp" />
     <ClCompile Include="TestBall.cpp" />
     <ClCompile Include="TestBox.cpp" />
     <ClCompile Include="StageData.cpp" />

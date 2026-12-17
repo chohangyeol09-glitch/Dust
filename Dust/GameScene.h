@@ -5,6 +5,7 @@ class Button;
 class ResultPanel;
 class DustPan;
 class MousePusher;
+class Mop;
 
 class GameScene : public Scene
 {
@@ -29,6 +30,7 @@ private:
 	void CreateTools();
 	void UpdateRobotSkill();
 	bool CanUseRobot() const;
+	void SwapWeapon();
 private:
 	GameState m_state = GameState::Playing;
 	const RoundInfo* m_round = nullptr;   
@@ -40,4 +42,6 @@ private:
 	bool  m_robotCheat = false;
 	DustPan* m_pan = nullptr;
 	MousePusher* m_pusher = nullptr;
+
+	Mop* m_mop = nullptr;
 };

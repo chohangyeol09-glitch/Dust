@@ -1,0 +1,52 @@
+#include "pch.h"
+#include "Stain.h"
+#include "CircleCollider.h"
+#include "SceneManager.h"
+#include "Scene.h"
+#include "GameManager.h"
+#include "GDISelector.h"
+
+constexpr int STAIN_SCORE = 2;
+
+Stain::Stain()
+{
+	AddComponent<CircleCollider>()->SetTrigger(true);
+	s_all.push_back(this);
+}
+
+Stain::~Stain()
+{
+	std::erase(s_all, this);
+}
+
+Stain* Stain::Spawn(Vec2 pos, float size)
+{
+	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+	if (scene == nullptr)
+		return nullptr;
+
+	Stain* stain = scene->AddObject<Stain>(Layer::Stain);
+	stain->SetPos(pos);
+	stain->SetSize({ size,size });
+	return stain;
+}
+
+int Stain::GetAliveCount()
+{
+	return (int)std::count_if(
+		s_all.begin(), s_all.end(), [](const Stain* s) {return !s->IsDead();});
+}
+
+void Stain::Wipe()
+{
+	if (IsDead())
+		return;
+
+	Destroy();
+	GET_SINGLE(GameManager)->AddScore(STAIN_SCORE);
+}
+void Stain::Render(HDC hdc)
+{
+	GDISelector brush(hdc, BrushType::Gray);
+	Utils::DrawEllipse(hdc, GetPos(), GetSize());
+}
