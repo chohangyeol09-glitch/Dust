@@ -23,7 +23,8 @@ void VacuumSkill::Update()
 void VacuumSkill::Activate()
 {
 	Vec2 center = GetOwner()->GetPos();
-	Effect::Spawn(EffectType::Vacuum, center, { m_range * 2, m_range * 2 });
+	Effect::Spawn(EffectType::Vacuum, center, 
+		{ m_range * 2, m_range * 2 });
 
 	for (Dust* dust : Dust::GetAll())
 	{
