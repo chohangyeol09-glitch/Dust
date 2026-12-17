@@ -3,10 +3,10 @@
 
 const DustInfo DUST_INFOS[] =
 {
-	{ "일반 먼지", 20.f, 24.f, 1.f, 1, L"Dust_Normal", 5},
-	{ "빠른 먼지", 13.f, 60.f, 1.f, 1, L"Dust_Fast", 5},
-	{ "무거운 먼지",30.f, 16.f, 3.f, 3, L"Dust_Heavy", 5},
-	{ "분열 먼지", 20.f, 20.f, 1.f, 2, L"Dust_Split", 5, DustSkill::Split, 8.f },
+	{ L"일반 먼지", 20.f, 24.f, 1.f, 1, L"Dust_Normal", 5},
+	{ L"빠른 먼지", 13.f, 60.f, 1.f, 1, L"Dust_Fast", 5},
+	{ L"무거운 먼지", 30.f, 16.f, 3.f, 3, L"Dust_Heavy", 5},
+	{ L"분열 먼지", 20.f, 20.f, 1.f, 2, L"Dust_Split", 5, DustSkill::Split, 8.f },
 };
 
 static_assert(std::size(DUST_INFOS) == (size_t)DustType::END,

@@ -12,7 +12,7 @@ void UpgradeLink::Render(HDC hdc)
 	GameManager* gm = GET_SINGLE(GameManager);
 	for (UpgradeNode* node : m_scene->GetNodes())
 	{
-		for (int i : UpgradeData::GetUpgradeInfo(node->GetId()).prereqs)
+		for (int i : UpgradeData::GetInfo(node->GetId()).prereqs)
 		{
 			UpgradeNode* from = m_scene->GetNode(i);
 			if (from == nullptr)

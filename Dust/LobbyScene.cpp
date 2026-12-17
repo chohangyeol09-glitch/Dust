@@ -18,8 +18,7 @@ void LobbyScene::Init()
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
 	Button::Create(this, L"강화", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_BUTTON_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Upgrade"); });
-	Button::Create(this, L"뒤로", { 40.f, 20.f }, { 64.f, 24.f },
-		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Title"); });
+	Button::CreateBack(this, L"Title");
 }
 
 void LobbyScene::OnUpdate()

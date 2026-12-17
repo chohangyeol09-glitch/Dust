@@ -31,7 +31,7 @@ bool UpgradeNode::IsHovered() const
 
 void UpgradeNode::Render(HDC hdc)
 {
-	const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(m_id);
+	const UpgradeNodeInfo& info = UpgradeData::GetInfo(m_id);
 	GameManager* gm = GET_SINGLE(GameManager);
 	int level = gm->GetUpgradeLevel(m_id);
 	bool unlocked = gm->IsUpgradeUnlocked(m_id);

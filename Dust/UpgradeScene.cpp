@@ -33,7 +33,7 @@ void UpgradeScene::Init()
 	int maxColumn = 0;
 	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
-		const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(i);
+		const UpgradeNodeInfo& info = UpgradeData::GetInfo(i);
 		Vec2 world{ FIRST_COL_X + info.column * COL_GAP, ROW0_Y + info.row * ROW_GAP };
 		UpgradeNode* node = AddObject<UpgradeNode>(Layer::Default);
 		node->SetSize({ NODE_W, NODE_H });
@@ -52,8 +52,7 @@ void UpgradeScene::Init()
 	UIPanel::Create(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
 	UIPanel::Create(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
 	
-	Button::Create(this, L"뒤로", { 40.f, TOP_BAR_H / 2.f }, { 64.f, 24.f },
-		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Lobby"); });
+	Button::CreateBack(this, L"Lobby", TOP_BAR_H / 2.f);
 	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(-WINDOW_WIDTH * PAGE_RATIO); });
 	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
@@ -99,7 +98,7 @@ void UpgradeScene::OnRender(HDC hdc)
 
 void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 {
-	const UpgradeNodeInfo& info = UpgradeData::GetUpgradeInfo(id);
+	const UpgradeNodeInfo& info = UpgradeData::GetInfo(id);
 	GameManager* gm = GET_SINGLE(GameManager);
 	int level = gm->GetUpgradeLevel(id);
 

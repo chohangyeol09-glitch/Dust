@@ -1,6 +1,7 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Button.h"
 #include "Scene.h"
+#include "SceneManager.h"
 
 Button* Button::Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
 	std::function<void()> onClick)
@@ -10,8 +11,14 @@ Button* Button::Create(Scene* scene, const wstring& text, Vec2 pos, Vec2 size,
 	button->SetSize(size);
 	button->SetText(text);
 	button->SetOnClick(std::move(onClick));
-	button->SetZOrder(1); 
+	button->SetZOrder(1);
 	return button;
+}
+
+Button* Button::CreateBack(Scene* scene, const wstring& sceneName, float y)
+{
+	return Create(scene, L"뒤로", { 40.f, y }, { 64.f, 24.f },
+		[sceneName]() { GET_SINGLE(SceneManager)->LoadScene(sceneName); });
 }
 
 void Button::Update()

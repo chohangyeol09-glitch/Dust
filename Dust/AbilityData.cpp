@@ -15,7 +15,7 @@ const AbilityInfo ABILITIES[] =
 
 int AbilityData::GetCount() { return (int)std::size(ABILITIES); }
 
-const AbilityInfo& AbilityData::GetAbilityInfo(int id)
+const AbilityInfo& AbilityData::GetInfo(int id)
 {
 	if (id < 0 || id >= GetCount())
 		id = 0;

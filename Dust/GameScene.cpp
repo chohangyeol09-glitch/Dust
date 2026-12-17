@@ -16,7 +16,6 @@
 #include "Background.h"
 #include "AbilityData.h"
 
-constexpr float WALL_THICK = 64.f;    
 constexpr float SPAWN_MARGIN = 4.f;   
 constexpr float RESULT_W = 280.f;     
 constexpr float RESULT_H = 180.f;     
@@ -30,6 +29,8 @@ constexpr float TIME_W = 150.f;
 constexpr float TIME_MARGIN = 8.f; 
 constexpr int BASE_ABILITY_COUNT = 3;
 constexpr float ABILITY_GAP = 150.f;
+constexpr float ABILITY_TITLE_Y = 120.f;
+constexpr float ABILITY_TITLE_H = 36.f;
 constexpr float ROBOT_COOLDOWN = 8.f;
 constexpr float ROBOT_MIN_COOLDOWN = 1.f;
 constexpr float ROBOT_HUD_W = 150.f;
@@ -48,14 +49,15 @@ void GameScene::Init()
 	if (stage != nullptr && stage->bgTextureKey != nullptr)
 		AddObject<Background>(Layer::BackGround)->SetTexture(stage->bgTextureKey);
 
-	auto cm = GET_SINGLE(CollisionManager);
+	CollisionManager* cm = GET_SINGLE(CollisionManager);
 	cm->SetLayerCollision(Layer::Wall, Layer::Dust, true);
 	cm->SetLayerCollision(Layer::Dust, Layer::Player, true);
 	cm->SetLayerCollision(Layer::Dust, Layer::Dust, true);
 	cm->SetLayerCollision(Layer::Dust, Layer::Default, true);
 	cm->SetLayerCollision(Layer::Skill, Layer::Dust, true);
+	cm->SetLayerCollision(Layer::Skill, Layer::Wall, true);
 
-	CreateWalls();
+	Wall::CreateScreenWalls(this);
 	CreateAbilityButtons();
 	CreateResultUI();
 	StartRound();
@@ -72,15 +74,16 @@ void GameScene::OnRender(HDC hdc)
 {
 	if (m_state == GameState::SelectAbility)
 	{
-		Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2, 120 }, { WINDOW_WIDTH, 36 }, RGB(0, 0, 0), 150);
-		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, 120 }, { WINDOW_WIDTH, 36 },
+		Utils::DrawAlpha(hdc, { WINDOW_WIDTH / 2.f, ABILITY_TITLE_Y }, { (float)WINDOW_WIDTH, ABILITY_TITLE_H },
+			RGB(0, 0, 0), 150);
+		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, ABILITY_TITLE_Y }, { (float)WINDOW_WIDTH, ABILITY_TITLE_H },
 			L"능력 선택", RGB(255, 255, 255));
 	}
 
 	if (m_round != nullptr && m_state != GameState::Result)
 	{
 		wstring hud = std::format(L"{} / {}", GET_SINGLE(GameManager)->GetRoundScore(), m_round->targetValue);
-		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2, HUD_Y }, { HUD_W, HUD_H }, hud);
+		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, HUD_Y }, { HUD_W, HUD_H }, hud);
 		int seconds = std::max(0, (int)std::ceil(m_timeLeft));
 		wstring timeText = std::format(L"남은 시간 {}초", seconds);
 		Vec2 timePos{ TIME_MARGIN + TIME_W / 2.f, HUD_Y };
@@ -97,46 +100,23 @@ void GameScene::OnRender(HDC hdc)
 	}
 }
 
-
-void GameScene::CreateWalls()
-{
-	const float w = (float)WINDOW_WIDTH;
-	const float h = (float)WINDOW_HEIGHT;
-	const float half = WALL_THICK / 2.f;
-	CreateWall({ w / 2.f, -half }, { w + WALL_THICK * 2.f, WALL_THICK });   
-	CreateWall({ w / 2.f, h + half }, { w + WALL_THICK * 2.f, WALL_THICK }); 
-	CreateWall({ -half, h / 2.f }, { WALL_THICK, h + WALL_THICK * 2.f });   
-	CreateWall({ w + half, h / 2.f }, { WALL_THICK, h + WALL_THICK * 2.f });
-}
-
-void GameScene::CreateWall(Vec2 pos, Vec2 size)
-{
-	Wall* wall = AddObject<Wall>(Layer::Wall);
-	wall->SetPos(pos);
-	wall->SetSize(size);
-}
-
 void GameScene::CreateAbilityButtons()
 {
 	m_abilityButtons.clear();
 	int count = BASE_ABILITY_COUNT + (int)GET_SINGLE(GameManager)->GetStat(StatType::ChoiceCount);
 	for (int i = 0; i < count; ++i)
 	{
-		int abilityId = i + 1;
 		float x = WINDOW_WIDTH / 2.f + (i - (count - 1) / 2.f) * ABILITY_GAP;
-		Button* button = Button::Create(this, std::format(L"능력 {}", abilityId),
-			{ x, WINDOW_HEIGHT / 2.f + 20.f }, { 140, 48 },
-			[this, abilityId]() { OnAbilitySelected(abilityId); });
+		Button* button = Button::Create(this, L"",
+			{ x, WINDOW_HEIGHT / 2.f + 20.f }, { 140.f, 48.f });
 		button->SetActive(false);
 		m_abilityButtons.push_back(button);
 	}
 }
 
-
-
 void GameScene::CreateResultUI()
 {
-	const Vec2 center{ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
+	const Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
 
 	m_resultPanel = AddObject<ResultPanel>(Layer::UI);
 	m_resultPanel->SetPos(center);
@@ -166,7 +146,7 @@ void GameScene::StartRound()
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
 
-	for (const DustSpawnInfo spawn : m_round->spawns)
+	for (const DustSpawnInfo& spawn : m_round->spawns)
 	{
 		float radius = DustData::GetInfo(spawn.type).size / 2.f;
 		for (int i = 0; i < spawn.count; ++i)
@@ -187,7 +167,6 @@ void GameScene::UpdateCheatKey()
 {
 	if (GET_KEYDOWN(Key::F2))
 	{
-		vector<Dust*> targets = Dust::GetAll();   
 		for (Dust* dust : Dust::GetAll())
 			dust->Catch();
 	}
@@ -221,7 +200,7 @@ void GameScene::EndRound()
 
 	if (score < targetValue)
 	{
-		ShowResult(L"실패"); 
+		ShowResult(L"실패");
 		gm->ResetRun();
 		return;
 	}
@@ -236,9 +215,6 @@ void GameScene::EndRound()
 
 	m_state = GameState::SelectAbility;
 	RollAbilities();
-
-	for (Button* button : m_abilityButtons)
-		button->SetActive(true);
 }
 
 void GameScene::ShowResult(const wstring& title)
@@ -283,15 +259,15 @@ Vec2 GameScene::GetRandomSpawnPos(float radius) const
 
 void GameScene::CreateTools()
 {
-	const Vec2 center = { WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 };
+	const Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
 
 	m_pan = AddObject<DustPan>(Layer::Default);
 	m_pan->SetPos(center);
-	m_pan->AddBaseSize(32);
+	m_pan->AddBaseSize(32.f);
 
 	m_pusher = AddObject<MousePusher>(Layer::Player);
 	m_pusher->SetPos(Input::GetMousePos());
-	m_pusher->SetSize({ 32, 48 });
+	m_pusher->SetSize({ 32.f, 48.f });
 }
 
 void GameScene::UpdateRobotSkill()
@@ -303,7 +279,7 @@ void GameScene::UpdateRobotSkill()
 	if (m_robotCooldown > 0.f || !GET_KEYDOWN(Key::Q))
 		return;
 
-	Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
+	const Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
 	Vec2 dir = Input::GetMousePos() - center;
 	RobotVacuum::Spawn(center, dir);
 
@@ -334,7 +310,7 @@ void GameScene::RollAbilities()
 
 		int abilityId = pool[i];
 		Button* button = m_abilityButtons[i];
-		button->SetText(AbilityData::GetAbilityInfo(abilityId).name);
+		button->SetText(AbilityData::GetInfo(abilityId).name);
 		button->SetOnClick([this, abilityId]() { OnAbilitySelected(abilityId); });
 		button->SetActive(true);
 	}
