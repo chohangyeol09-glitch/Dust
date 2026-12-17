@@ -111,9 +111,9 @@ void DustPan::Update()
 
 void DustPan::CatchAllDust()
 {
-	for (Dust* dust : m_dusts)
+	for (Dust* dust : Dust::GetAll())
 	{
-		dust->Catch();
+		if(dust->IsLocked())
+			dust->Catch();
 	}
-	m_dusts.clear();
 }
