@@ -1,13 +1,6 @@
 #pragma once
 #include "Object.h"
 
-enum class EffectType
-{
-    Broom,
-    Vacuum,
-    END
-};
-
 struct EffectInfo
 {
     wstring textKey;
