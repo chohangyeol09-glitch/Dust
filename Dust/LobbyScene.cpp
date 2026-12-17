@@ -4,6 +4,7 @@
 #include "GameManager.h"
 #include "Button.h"
 #include "Background.h"
+#include "SoundManager.h"
 
 constexpr float MENU_BUTTON_W = 160.f;
 constexpr float MENU_BUTTON_H = 36.f;
@@ -12,6 +13,7 @@ constexpr float MENU_TOP_Y = WINDOW_HEIGHT / 2.f - 20.f;
 
 void LobbyScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Lobby");
 
 	Button::Create(this, L"스테이지 선택", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },

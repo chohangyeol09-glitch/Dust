@@ -9,6 +9,7 @@
 #include "Animator.h"
 #include "ResourceManager.h"
 #include "DustPan.h"
+#include "SoundManager.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
@@ -40,8 +41,6 @@ Dust::~Dust()
 Dust* Dust::Spawn(DustType type, Vec2 pos)
 {
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
-	if (scene == nullptr)
-		return nullptr;
 	Dust* dust = scene->AddObject<Dust>(Layer::Dust);
 	dust->SetPos(pos);
 	dust->Setup(type);
@@ -90,10 +89,6 @@ void Dust::FixedUpdate(float dt)
 
 void Dust::SetupAnimation()
 {
-	if (m_animator == nullptr)
-		return;
-	m_animator->Stop();
-
 	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(m_info->textureKey);
 	if (tex == nullptr)
 		return;
@@ -116,8 +111,6 @@ void Dust::Render(HDC hdc)
 
 void Dust::RunSkill()
 {
-	if (IsDead())
-		return;
 	switch (m_info->skill)
 	{
 	case DustSkill::None:
@@ -130,6 +123,7 @@ void Dust::RunSkill()
 
 void Dust::Split()
 {
+	GET_SINGLE(SoundManager)->Play("split_" + std::to_string(Random::RangeInt(1, 4)));
 	Destroy();  
 	Vec2 pos = GetPos();
 	for (int i = 0; i < SPLIT_COUNT; ++i)

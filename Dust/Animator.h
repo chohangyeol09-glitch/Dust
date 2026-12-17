@@ -9,7 +9,6 @@ public:
 	void Render(HDC hdc) override;
 public:
 	void Play(const wstring& name);
-	void Stop() { m_cur = nullptr; }
 	Animation* AddAnimation(const wstring& name, const wstring& texKey, Vec2 lt, Vec2 size, Vec2 step,
 		int count, float frameTime, bool loop = true);
 	Animation* FindAnimation(const wstring& name) const;

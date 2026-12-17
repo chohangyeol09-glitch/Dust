@@ -3,7 +3,6 @@
 
 const UpgradeNodeInfo UPGRADE_NODES[] =
 {
-	//     이름              설명                          열  줄  선행   가격 최대 스탯                         값
 	{ L"빗자루 범위",   L"빗자루 범위 +10%",           0,  0, {},          10, 5, StatType::BroomRadius,       0.10f },
 
 	{ L"빗자루 힘",     L"미는 힘 +10%",               1, -1, {0},         15, 5, StatType::BroomPower,        0.10f },

@@ -8,6 +8,7 @@
 #include "DustData.h"
 #include "Wall.h"
 #include "Random.h"
+#include "SoundManager.h"
 
 constexpr float MENU_BUTTON_W = 140.f;
 constexpr float MENU_BUTTON_H = 32.f;
@@ -17,6 +18,7 @@ constexpr int   TITLE_DUST_COUNT = 6;
 
 void TitleScene::Init()
 {
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Title");
 
 	CollisionManager* cm = GET_SINGLE(CollisionManager);
@@ -34,7 +36,7 @@ void TitleScene::Init()
 
 void TitleScene::OnUpdate()
 {
-	if (GET_KEYDOWN(Key::N))
+	if (GET_CHEAT(Key::N))
 		GET_SINGLE(SceneManager)->LoadScene(L"NKT");
 }
 

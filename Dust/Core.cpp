@@ -41,6 +41,7 @@ bool Core::Init(HWND hWnd)
 	srand((unsigned)time(nullptr));
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
+	GET_SINGLE(SoundManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
 	CreateBackBuffer();
 	return true;
@@ -49,6 +50,7 @@ bool Core::Init(HWND hWnd)
 void Core::CleanUp()
 {
 	GET_SINGLE(SceneManager)->Release();
+	GET_SINGLE(SoundManager)->Release();
 	ReleaseBackBuffer();                      
 	GET_SINGLE(ResourceManager)->Release();   
 	::ReleaseDC(m_hSubWnd, m_hSubDC);

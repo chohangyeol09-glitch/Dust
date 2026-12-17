@@ -14,6 +14,7 @@ public:
 protected:
 	void OnUpdate() override;
 	void OnRender(HDC hdc) override;
+	void OnRelease() override;
 private:
 	void CreateAbilityButtons();
 	void CreateResultUI();
@@ -33,7 +34,8 @@ private:
 private:
 	GameState m_state = GameState::Playing;
 	const RoundInfo* m_round = nullptr;   
-	float m_timeLeft = 0.f;               
+	float m_timeLeft = 0.f;
+	float m_timeMax = 0.f;
 	vector<Button*> m_abilityButtons;
 	ResultPanel* m_resultPanel = nullptr; 
 	Button* m_exitButton = nullptr;       

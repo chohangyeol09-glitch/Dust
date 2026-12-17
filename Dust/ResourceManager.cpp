@@ -26,6 +26,11 @@ void ResourceManager::RegisterBrushes()
 	m_brushes[(int)BrushType::Orange] = ::CreateSolidBrush(RGB(255, 125, 0));
 	m_brushes[(int)BrushType::LightOrange] = ::CreateSolidBrush(RGB(255, 177, 100));
 	m_brushes[(int)BrushType::LightGray] = ::CreateSolidBrush(RGB(180, 180, 180));
+	m_brushes[(int)BrushType::Blue] = ::CreateSolidBrush(RGB(70, 160, 235));
+	m_brushes[(int)BrushType::LightBlue] = ::CreateSolidBrush(RGB(140, 205, 250));
+	m_brushes[(int)BrushType::Green] = ::CreateSolidBrush(RGB(120, 205, 95));
+	m_brushes[(int)BrushType::Red] = ::CreateSolidBrush(RGB(230, 70, 70));
+	m_brushes[(int)BrushType::Yellow] = ::CreateSolidBrush(RGB(250, 215, 60));
 }
 
 void ResourceManager::RegisterPens()
@@ -89,6 +94,23 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Dust_Heavy_m", L"Texture\\dust_heavy_m.bmp");
 	LoadTexture(L"Dust_Split", L"Texture\\dust_split.bmp");
 	LoadTexture(L"Dust_Split_m", L"Texture\\dust_split_m.bmp");
+
+	LoadTexture(L"Btn_Green", L"Texture\\btn_green.bmp");
+	LoadTexture(L"Btn_Green_Hover", L"Texture\\btn_green_hover.bmp");
+	LoadTexture(L"Btn_Green_Pressed", L"Texture\\btn_green_pressed.bmp");
+	LoadTexture(L"Btn_Blue", L"Texture\\btn_blue.bmp");
+	LoadTexture(L"Btn_Blue_Hover", L"Texture\\btn_blue_hover.bmp");
+	LoadTexture(L"Btn_Blue_Pressed", L"Texture\\btn_blue_pressed.bmp");
+	LoadTexture(L"Btn_Orange", L"Texture\\btn_orange.bmp");
+	LoadTexture(L"Btn_Orange_Hover", L"Texture\\btn_orange_hover.bmp");
+	LoadTexture(L"Btn_Orange_Pressed", L"Texture\\btn_orange_pressed.bmp");
+	LoadTexture(L"Btn_Gray", L"Texture\\btn_gray.bmp");
+	LoadTexture(L"Btn_Red", L"Texture\\btn_red.bmp");
+	LoadTexture(L"Btn_Red_Hover", L"Texture\\btn_red_hover.bmp");
+	LoadTexture(L"Btn_Red_Pressed", L"Texture\\btn_red_pressed.bmp");
+	LoadTexture(L"Btn_White", L"Texture\\btn_white.bmp");
+	LoadTexture(L"Btn_White_Hover", L"Texture\\btn_white_hover.bmp");
+	LoadTexture(L"Btn_White_Pressed", L"Texture\\btn_white_pressed.bmp");
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");

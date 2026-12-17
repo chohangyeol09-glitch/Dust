@@ -25,6 +25,11 @@ enum class BrushType
 	Orange, 
 	LightOrange, 
 	LightGray,
+	Blue,
+	LightBlue,
+	Green,
+	Red,
+	Yellow,
 	END
 };
 

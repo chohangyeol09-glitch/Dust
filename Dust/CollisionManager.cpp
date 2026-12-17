@@ -166,7 +166,7 @@ void CollisionManager::Resolve(Collider* a, Collider* b)
 void CollisionManager::Update()
 {
 	// 충돌 모양 보기 켜기/끄기
-	if (GET_KEYDOWN(Key::F1))
+	if (GET_CHEAT(Key::F1))
 		Collider::ToggleShow();
 
 	// 1. 이번 프레임 검사할 것만 레이어별 통에 (꺼진 것 빼고)

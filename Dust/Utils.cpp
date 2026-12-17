@@ -82,4 +82,46 @@ namespace Utils
 		::AlphaBlend(hdc, rt.left, rt.top, w, h,
 					tempDC, 0,0, w, h, bf);
 	}
+
+	void DrawNineSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale)
+	{
+		if (tex == nullptr)
+			return;
+		if (border <= 0)
+		{
+			DrawTexture(hdc, tex, pos, size);
+			return;
+		}
+		RECT rt = MakeRect(pos, size);
+		int texW = tex->GetWidth();
+		int texH = tex->GetHeight();
+		int dstW = rt.right - rt.left;
+		int dstH = rt.bottom - rt.top;
+
+		int db = border * scale;
+		int dbX = std::min(db, dstW / 2);
+		int dbY = std::min(db, dstH / 2);
+
+		int srcX[3] = { 0, border, texW - border };
+		int srcW[3] = { border, texW - border * 2, border };
+		int srcY[3] = { 0, border, texH - border };
+		int srcH[3] = { border, texH - border * 2, border };
+
+		int dstX[3] = { rt.left, rt.left + dbX, rt.right - dbX };
+		int dstWs[3] = { dbX, dstW - dbX * 2, dbX };
+		int dstY[3] = { rt.top, rt.top + dbY, rt.bottom - dbY };
+		int dstHs[3] = { dbY, dstH - dbY * 2, dbY };
+
+		HDC texDC = tex->GetTextureDC();
+		for (int y = 0; y < 3; ++y)
+		{
+			for (int x = 0; x < 3; ++x)
+			{
+				if (srcW[x] <= 0 || srcH[y] <= 0 || dstWs[x] <= 0 || dstHs[y] <= 0)
+					continue;
+				::TransparentBlt(hdc, dstX[x], dstY[y], dstWs[x], dstHs[y],
+					texDC, srcX[x], srcY[y], srcW[x], srcH[y], RGB(255, 0, 255));
+			}
+		}
+	}
 }
