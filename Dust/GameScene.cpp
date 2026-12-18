@@ -37,7 +37,7 @@ constexpr int BASE_ABILITY_COUNT = 3;
 constexpr float ABILITY_GAP = 150.f;
 constexpr float ABILITY_TITLE_Y = 120.f;
 constexpr float ABILITY_TITLE_H = 36.f;
-constexpr float ROBOT_COOLDOWN = 2.f;
+constexpr float ROBOT_COOLDOWN = 8.f;
 constexpr float ROBOT_MIN_COOLDOWN = 1.f;
 constexpr float ROBOT_SPREAD_DEG = 25.f;
 constexpr float SWAP_COOLDOWN = 1.f;
@@ -131,7 +131,7 @@ void GameScene::OnRender(HDC hdc)
 			std::format(L"남은 시간 {}초", seconds));
 
 		int score = GET_SINGLE(GameManager)->GetRoundScore();
-		int target = m_round->targetValue;
+		int target = GetTargetValue();
 		float quotaRatio = (target > 0) ? (float)score / target : 1.f;
 		BrushType quotaFill = (score >= target) ? BrushType::Green : BrushType::Yellow;
 		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, QUOTA_BAR_Y }, { BAR_W, BAR_H }, quotaRatio, quotaFill,
@@ -298,7 +298,7 @@ void GameScene::EndRound()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = gm->GetRoundScore();
-	int targetValue = m_round->targetValue;
+	int targetValue = GetTargetValue();
 
 	Time::SetScale(0.f);
 
@@ -408,6 +408,12 @@ void GameScene::UpdateRobotSkill()
 	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  
 	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
 	m_robotCooldownMax = m_robotCooldown;
+}
+
+int GameScene::GetTargetValue() const
+{
+	float rate = std::max(1.f + GET_SINGLE(GameManager)->GetStat(StatType::QuotaRate), 0.1f);
+	return std::max((int)(m_round->targetValue * rate + 0.5f), 1);
 }
 
 bool GameScene::CanUseRobot() const

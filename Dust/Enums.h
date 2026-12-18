@@ -98,6 +98,10 @@ enum class StatType
 	GoldenChance,
 	DustPanSpeed,
 	RobotCount,
+	BroomGather,
+	QuotaRate,
+	DustSpeed,
+	DustMass,
 	END
 };
 

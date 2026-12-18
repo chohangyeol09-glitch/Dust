@@ -17,6 +17,8 @@ constexpr float MAX_SPEED = 1000.f;
 constexpr float TURN_TIME_MIN = 1.f;
 constexpr float TURN_TIME_MAX = 3.f;
 constexpr int SPLIT_COUNT = 2;
+constexpr float SPLIT_SPEED = 200.f;
+constexpr float SPLIT_OFFSET = 8.f;
 constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::Normal;
 
@@ -60,7 +62,9 @@ void Dust::Setup(DustType type)
 {
 	m_info = &DustData::GetInfo(type);
 	SetSize({ m_info->size, m_info->size });
-	m_rigidbody->SetMass(m_info->mass);
+	GameManager* gm = GET_SINGLE(GameManager);
+	m_speed = m_info->speed * std::max(1.f + gm->GetStat(StatType::DustSpeed), 0.2f);
+	m_rigidbody->SetMass(m_info->mass * std::max(1.f + gm->GetStat(StatType::DustMass), 0.2f));
 	m_skillTimer = m_info->skillDelay;
 	SetupAnimation();
 	ChangeDirection();
@@ -82,7 +86,7 @@ void Dust::Update()
 
 void Dust::FixedUpdate(float dt)
 {
-	float force = m_info->speed * m_info->mass * AIR_DRAG;
+	float force = m_speed * m_rigidbody->GetMass() * AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 
 	if (IsLocked())
@@ -129,8 +133,13 @@ void Dust::Split()
 	GET_SINGLE(SoundManager)->Play("split_" + std::to_string(Random::RangeInt(1, 4)));
 	Destroy();  
 	Vec2 pos = GetPos();
+	float angle = Random::Range(0.f, 2.f * PI);
 	for (int i = 0; i < SPLIT_COUNT; ++i)
-		Spawn(SPLIT_CHILD, pos);
+	{
+		Vec2 dir = Vec2::FromAngle(angle + 2.f * PI * i / SPLIT_COUNT);
+		Dust* child = Spawn(SPLIT_CHILD, pos + dir * SPLIT_OFFSET);
+		child->m_rigidbody->SetVelocity(dir * SPLIT_SPEED);
+	}
 }
 
 void Dust::KeepInsidePan()

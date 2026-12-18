@@ -7,8 +7,9 @@
 #include "ResourceManager.h"
 #include "Dust.h"
 #include "Wall.h"
+#include "PopupText.h"
 
-constexpr float BASE_DURATION = 8.f;
+constexpr float BASE_DURATION = 3.f;
 constexpr float BASE_SPEED = 150.f;
 constexpr float BASE_SIZE = 32.f;
 
@@ -79,7 +80,11 @@ void RobotVacuum::OnCollisionEnter(Collider* other)
 		return;
 	}
 	if (Dust* dust = dynamic_cast<Dust*>(owner))
-		dust->Catch();
+	{
+		int score = dust->Catch();
+		if (score > 0)
+			PopupText::Spawn(dust->GetPos(), L"+" + std::to_wstring(score), RGB(255, 220, 80));
+	}
 }
 
 void RobotVacuum::Render(HDC hdc)

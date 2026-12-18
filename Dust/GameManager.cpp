@@ -5,8 +5,7 @@
 #include "AbilityData.h"
 #include <cmath>
 
-const int MONEY_PER_SCORE = 11;
-const float STAGE_MONEY_GROWTH = 1.2f;
+const int MONEY_PER_SCORE = 7;
 const float UPGRADE_COST_GROWTH = 1.2f;
 
 void GameManager::StartRun(int stageIndex)
@@ -118,7 +117,8 @@ float GameManager::GetStat(StatType stat) const
 
 void GameManager::EarnMoney(int score)
 {
-	float stageRate = std::pow(STAGE_MONEY_GROWTH, (float)std::max(m_stageIndex, 0));
+	const StageInfo* stage = GetCurrentStage();
+	float stageRate = (stage != nullptr) ? stage->moneyRate : 1.f;
 	float total = score * MONEY_PER_SCORE * stageRate * (1.f + GetStat(StatType::GoldRate)) + m_moneyCarry;
 	int whole = (int)total;
 	m_moneyCarry = total - whole;
@@ -130,4 +130,6 @@ void GameManager::AddAbility(int abilityId)
 	m_abilities.push_back(abilityId);
 	const AbilityInfo& info = AbilityData::GetInfo(abilityId);
 	m_runStats[(int)info.stat] += info.value;
+	if (info.stat2 != StatType::END)
+		m_runStats[(int)info.stat2] += info.value2;
 }

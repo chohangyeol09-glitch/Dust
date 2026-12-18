@@ -30,6 +30,7 @@ private:
 	void CreateTools();
 	void UpdateRobotSkill();
 	bool CanUseRobot() const;
+	int GetTargetValue() const;
 	void SwapWeapon();
 	void UpdateWeaponSwap();
 	bool CanSwapWeapon() const;
