@@ -5,7 +5,7 @@
 const AbilityInfo ABILITIES[] =
 {
 	{ L"빗자루 범위 +20%",   StatType::BroomRadius,       0.20f },
-	{ L"빗자루 힘 +20%",     StatType::BroomPower,        0.20f },
+	{ L"빗자루 힘 +10%",     StatType::BroomPower,        0.10f },
 	{ L"쓰레받기 +20%",      StatType::DustPanSize,       0.20f },
 	{ L"골드 +30%",          StatType::GoldRate,          0.30f },
 	{ L"먼지 점수 +1",       StatType::BonusScore,        1.f },

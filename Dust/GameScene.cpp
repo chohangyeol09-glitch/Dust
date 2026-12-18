@@ -247,7 +247,8 @@ void GameScene::StartRound()
 	m_swapCooldown = 0.f;
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
-
+	for (Stain* stain : Stain::GetAll())
+		stain->Destroy();
 	for (const DustSpawnInfo& spawn : m_round->spawns)
 	{
 		float radius = DustData::GetInfo(spawn.type).size / 2.f;
@@ -376,12 +377,9 @@ void GameScene::CreateTools()
 	m_pusher->SetPos(Input::GetMousePos());
 	m_pusher->SetSize({ 32.f, 48.f });
 
-	for (int i = 0; i < 5; ++i)
-		Stain::Spawn(center + Vec2{ -100.f + i * 50.f, 80.f }, 24.f);
-
 	m_mop = AddObject<Mop>(Layer::Player);
 	m_mop->SetPos(Input::GetMousePos());
-	m_mop->SetSize({ 32,32 });
+	m_mop->SetSize({ 32.f, 48.f });
 	m_mop->SetActive(false);
 }
 

@@ -2,23 +2,31 @@
 #include "Mop.h"
 #include "CircleCollider.h"
 #include "Stain.h"
-#include "GDISelector.h"
+#include "Animator.h"
 
 Mop::Mop()
 {
 	AddComponent<CircleCollider>()->SetTrigger(true);
+
+	m_animator = AddComponent<Animator>();
+	m_animator->AddAnimation(L"Idle", L"WetBroom_m",
+		{ 0, 0 }, { 320, 480 }, { 320, 0 }, 1, 0.1f, true);
+	m_animator->AddAnimation(L"Wipe", L"WetBroom_m",
+		{ 0, 0 }, { 320, 480 }, { 320, 0 }, 2, 0.4f, true);
+
+	m_animator->Play(L"Idle");
 }
 
 void Mop::Update()
 {
 	SetPos(Input::GetMousePos());
 	m_holding = GET_KEY(Key::LBUTTON);
+
+	m_animator->Play(m_holding ? L"Wipe" : L"Idle");
 }
 
 void Mop::Render(HDC hdc)
 {
-	GDISelector brush(hdc, m_holding ? BrushType::LightGray : BrushType::Hollow);
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
 }
 
 void Mop::OnCollisionStay(Collider* other)
