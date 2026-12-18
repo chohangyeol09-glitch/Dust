@@ -49,10 +49,10 @@ namespace Utils
 		::SetTextColor(hdc, color);		
 		::DrawText(hdc, text.c_str(), text.length(), &rt, format);
 	}
-	// todo
+	
 	void DrawTexture(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size);
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, float deg);
 	void DrawAlpha(HDC hdc, Vec2 pos, Vec2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, BYTE alpha);
-	void DrawNineSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale = 1);
+	void DrawSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale = 1);
 }

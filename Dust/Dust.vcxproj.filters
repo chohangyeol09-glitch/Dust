@@ -188,6 +188,7 @@
     </ClInclude>
     <ClInclude Include="RobotVacuum.h" />
     <ClInclude Include="Background.h" />
+    <ClInclude Include="Sprite.h" />
     <ClInclude Include="LobbyScene.h" />
     <ClInclude Include="StageSelectScene.h" />
     <ClInclude Include="Effect.h" />
@@ -316,6 +317,7 @@
     </ClCompile>
     <ClCompile Include="RobotVacuum.cpp" />
     <ClCompile Include="Background.cpp" />
+    <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="LobbyScene.cpp" />
     <ClCompile Include="StageSelectScene.cpp" />
     <ClCompile Include="Effect.cpp" />

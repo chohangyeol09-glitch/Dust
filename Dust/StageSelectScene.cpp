@@ -6,9 +6,13 @@
 #include "Button.h"
 #include "Background.h"
 #include "SoundManager.h"
+#include "Sprite.h"
 
 constexpr float SIDE_MARGIN = 48.f;
-constexpr float STAGE_BUTTON_SIZE = 64.f;
+constexpr float STAGE_BUTTON_SIZE = 40.f;
+constexpr float DOOR_W = 64.f;
+constexpr float DOOR_H = 96.f;
+constexpr float DOOR_OFFSET_Y = 19.f;
 constexpr float STAGE_GAP = 110.f;
 constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 10.f;
 constexpr float SCROLL_LERP = 10.f;
@@ -17,6 +21,7 @@ void StageSelectScene::Init()
 {
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	m_stageBtns.clear();
+	m_doors.clear();
 
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_StageSelect");
 
@@ -35,9 +40,9 @@ void StageSelectScene::Init()
 
 		button->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
 		button->SetDisabledTexture(L"Btn_Gray");
-		button->SetNineSlice(4, 4);
-		button->SetPressOffset(4.f);
-		button->SetTextOffset({ 0.f, -2.f });
+		button->SetNineSlice(4, 2);
+		button->SetPressOffset(2.f);
+		button->SetTextOffset({ 0.f, -1.f });
 		button->SetTextColor(RGB(50, 50, 60));
 		button->SetDisabledTextColor(RGB(80, 80, 84));
 
@@ -46,6 +51,11 @@ void StageSelectScene::Init()
 		if (unlocked)
 			lastUnlocked = i;
 		m_stageBtns.push_back(button);
+
+		Sprite* door = AddObject<Sprite>(Layer::Default);
+		door->SetTexture(unlocked ? L"StageDoor" : L"StageDoor_Locked");
+		door->SetSize({ DOOR_W, DOOR_H });
+		m_doors.push_back(door);
 	}
 
 	m_focus = lastUnlocked;
@@ -56,6 +66,17 @@ void StageSelectScene::Init()
 		[this]() { MoveFocus(-1); });
 	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { MoveFocus(1); });
+
+	for (Button* arrow : { m_leftBtn, m_rightBtn })
+	{
+		arrow->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+		arrow->SetDisabledTexture(L"Btn_Gray");
+		arrow->SetNineSlice(4, 2);
+		arrow->SetPressOffset(2.f);
+		arrow->SetTextOffset({ 0.f, -1.f });
+		arrow->SetTextColor(RGB(50, 50, 60));
+		arrow->SetDisabledTextColor(RGB(80, 80, 84));
+	}
 
 	UpdateButtons();
 }
@@ -84,8 +105,11 @@ void StageSelectScene::UpdateButtons()
 	for (int i = 0; i < (int)m_stageBtns.size(); ++i)
 	{
 		float x = i * STAGE_GAP - m_viewX;
+		bool visible = x >= SIDE_MARGIN && x <= WINDOW_WIDTH - SIDE_MARGIN;
 		m_stageBtns[i]->SetPos({ x, STAGE_BUTTON_Y });
-		m_stageBtns[i]->SetActive(x >= SIDE_MARGIN && x <= WINDOW_WIDTH - SIDE_MARGIN);
+		m_stageBtns[i]->SetActive(visible);
+		m_doors[i]->SetPos({ x, STAGE_BUTTON_Y + DOOR_OFFSET_Y });
+		m_doors[i]->SetActive(visible);
 	}
 	m_leftBtn->SetEnabled(m_focus > 0);
 	m_rightBtn->SetEnabled(m_focus < (int)m_stageBtns.size() - 1);
@@ -104,6 +128,7 @@ void StageSelectScene::OnRender(HDC hdc)
 void StageSelectScene::OnRelease()
 {
 	m_stageBtns.clear();
+	m_doors.clear();
 	m_leftBtn = nullptr;
 	m_rightBtn = nullptr;
 }

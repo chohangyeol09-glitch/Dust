@@ -83,7 +83,7 @@ namespace Utils
 					tempDC, 0,0, w, h, bf);
 	}
 
-	void DrawNineSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale)
+	void DrawSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale)
 	{
 		if (tex == nullptr)
 			return;

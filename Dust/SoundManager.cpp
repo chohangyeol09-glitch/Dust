@@ -25,33 +25,26 @@ std::string SoundManager::ToFullPath(const std::wstring& relativePath)
 
 void SoundManager::RegisterSound()
 {
-    //Load("bgm", L"Sound\\Farm_BGM.mp3", false, 3);
     //// 동시에 3개까지
     //Load("shoot", L"Sound\\PlayerShoot.mp3", false, 3);
-    // UI
     Load("click",       L"Sound\\ui_click.wav",           false, 3);
-    // 빗자루: 누르는 동안 반복(sweep) 또는 한 번씩(sweep_1~4)
     Load("sweep",       L"Sound\\broom_sweep_loop.wav",   true,  1);
     Load("sweep_1",     L"Sound\\broom_sweep_1.wav",      false, 2);
     Load("sweep_2",     L"Sound\\broom_sweep_2.wav",      false, 2);
     Load("sweep_3",     L"Sound\\broom_sweep_3.wav",      false, 2);
     Load("sweep_4",     L"Sound\\broom_sweep_4.wav",      false, 2);
-    // 로봇 청소기
     Load("robot",       L"Sound\\robot_vacuum_start.wav", false, 2);
     Load("robot_loop",  L"Sound\\robot_vacuum_loop.wav",  true,  1);
     Load("robot_stop",  L"Sound\\robot_vacuum_stop.wav",  false, 2);
-    // 쓰레받기
     Load("pan_lift",    L"Sound\\dustpan_lift.wav",       false, 1);
     Load("pan_score_1", L"Sound\\dustpan_score_1.wav",    false, 2);
     Load("pan_score_2", L"Sound\\dustpan_score_2.wav",    false, 2);
     Load("pan_score_3", L"Sound\\dustpan_score_3.wav",    false, 2);
     Load("pan_score_4", L"Sound\\dustpan_score_4.wav",    false, 2);
-    // 라운드 / 업그레이드
     Load("round_clear", L"Sound\\round_clear.wav",        false, 1);
     Load("round_fail",  L"Sound\\round_fail.wav",         false, 1);
     Load("node_buy",    L"Sound\\node_upgrade.wav",       false, 2);
     Load("card_pick",   L"Sound\\card_upgrade.wav",       false, 1);
-    // 먼지 분열 (split_1~3 중 랜덤)
     Load("split_1",     L"Sound\\dust_split_1.wav",       false, 2);
     Load("split_2",     L"Sound\\dust_split_2.wav",       false, 2);
     Load("split_3",     L"Sound\\dust_split_3.wav",       false, 2);

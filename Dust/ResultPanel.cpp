@@ -21,7 +21,7 @@ void ResultPanel::Render(HDC hdc)
 	
 	Texture* tex = GET_SINGLE(ResourceManager)->GetTexture(L"Panel_Paper");
 	if (tex != nullptr)
-		Utils::DrawNineSlice(hdc, tex, pos, size, SKIN_BORDER, SKIN_SCALE);
+		Utils::DrawSlice(hdc, tex, pos, size, SKIN_BORDER, SKIN_SCALE);
 	else
 	{
 		GDISelector brush(hdc, BrushType::White);

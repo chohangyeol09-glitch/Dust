@@ -45,21 +45,22 @@ constexpr float ROBOT_HUD_W = 150.f;
 static void DrawBar(HDC hdc, Vec2 center, Vec2 size, float ratio, BrushType fill, const wstring& text)
 {
 	ratio = std::clamp(ratio, 0.f, 1.f);
+
+	GDISelector brush(hdc, BrushType::LightGray);
+	GDISelector pen(hdc, PenType::Black);
+	Utils::DrawRect(hdc, center, size);
+
+	RECT rt = Utils::MakeRect(center, size);
+	int fillW = (int)std::round((rt.right - rt.left) * ratio);
+	if (fillW > 0)
 	{
-		GDISelector brush(hdc, BrushType::LightGray);
-		GDISelector pen(hdc, PenType::Black);
-		Utils::DrawRect(hdc, center, size);
-	}
-	if (ratio > 0.f)
-	{
-		float fillW = size.x * ratio;
-		Vec2 fillPos{ center.x - size.x / 2.f + fillW / 2.f, center.y };
 		GDISelector brush(hdc, fill);
 		GDISelector pen(hdc, PenType::Black);
-		Utils::DrawRect(hdc, fillPos, { fillW, size.y });
+		::Rectangle(hdc, rt.left, rt.top, rt.left + fillW, rt.bottom);
 	}
 	Utils::DrawTextColorBox(hdc, center, size, text, RGB(20, 20, 20));
 }
+
 
 void GameScene::Init()
 {
@@ -404,3 +405,4 @@ void GameScene::OnRelease()
 {
 	GET_SINGLE(SoundManager)->StopAllSFX();
 }
+

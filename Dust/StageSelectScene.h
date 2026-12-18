@@ -1,6 +1,7 @@
 #pragma once
 #include "Scene.h"
 class Button;
+class Sprite;
 
 class StageSelectScene : public Scene
 {
@@ -16,6 +17,7 @@ private:
 	static float FocusToViewX(int index);
 private:
 	vector<Button*> m_stageBtns;
+	vector<Sprite*> m_doors;
 	Button* m_leftBtn = nullptr;
 	Button* m_rightBtn = nullptr;
 	int   m_focus = 0;        

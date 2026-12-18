@@ -101,7 +101,7 @@ void Button::Render(HDC hdc)
 void Button::DrawSkin(HDC hdc, Texture* tex, Vec2 pos)
 {
 	if (m_border > 0)
-		Utils::DrawNineSlice(hdc, tex, pos, GetSize(), m_border, m_scale);
+		Utils::DrawSlice(hdc, tex, pos, GetSize(), m_border, m_scale);
 	else
 		Utils::DrawTexture(hdc, tex, pos, GetSize());
 }
