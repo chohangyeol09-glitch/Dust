@@ -95,6 +95,8 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Dust_Heavy_m", L"Texture\\dust_heavy_m.bmp");
 	LoadTexture(L"Dust_Split", L"Texture\\dust_split.bmp");
 	LoadTexture(L"Dust_Split_m", L"Texture\\dust_split_m.bmp");
+	LoadTexture(L"Dust_Golden", L"Texture\\dust_golden.bmp");
+	LoadTexture(L"Dust_Golden_m", L"Texture\\dust_golden_m.bmp");
 
 	LoadTexture(L"Btn_Green", L"Texture\\btn_green.bmp");
 	LoadTexture(L"Btn_Green_Hover", L"Texture\\btn_green_hover.bmp");

@@ -17,7 +17,7 @@ constexpr float BODY_OFFSET_Y_RATIO = (212.f - 160.f) / 320.f;// 몸통 중심(2
 
 constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
 constexpr float BONUS_MAX = 1.0f;//최대 보너스
-constexpr float BASE_MOVE_INTERVAL = 5.f;//쓰레받기 이동 쿨타임
+constexpr float BASE_MOVE_INTERVAL = 9.f;//쓰레받기 이동 쿨타임
 constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
 
 constexpr float MAGNET_BASE_RADIUS = 80.f;
@@ -148,7 +148,7 @@ void DustPan::Update()
 	m_catchTimer += fDT;
 	m_moveTimer += fDT;
 
-	if (m_moveTimer >= m_moveInterval)
+	if (m_moveTimer >= m_moveInterval && Time::GetScale() > 0.f)
 	{
 		if (GET_KEYDOWN(Key::RBUTTON))
 		{
