@@ -8,7 +8,10 @@
 #include "GameManager.h"
 #include "SceneManager.h"
 #include "SoundManager.h"
+#include "Background.h"
 
+constexpr COLORREF PANEL_TEXT = RGB(246, 232, 200);
+constexpr COLORREF PANEL_TEXT_SUB = RGB(232, 201, 138);
 constexpr float TOP_BAR_H = 32.f;
 constexpr float BOTTOM_BAR_H = 56.f;
 constexpr float SIDE_MARGIN = 36.f;
@@ -30,6 +33,7 @@ void UpgradeScene::Init()
 	m_nodes.clear();
 	m_viewX = m_targetX = 0.f;
 
+	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Upgrade");
 	AddObject<UpgradeLink>(Layer::BackGround)->SetScene(this);
 
 	int maxColumn = 0;
@@ -49,16 +53,27 @@ void UpgradeScene::Init()
 
 	float midH = WINDOW_HEIGHT - TOP_BAR_H - BOTTOM_BAR_H;
 	float midY = TOP_BAR_H + midH / 2.f;
-	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { (float)WINDOW_WIDTH, TOP_BAR_H });
-	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - BOTTOM_BAR_H / 2.f }, { (float)WINDOW_WIDTH, BOTTOM_BAR_H });
-	UIPanel::Create(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
-	UIPanel::Create(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH });
+	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { (float)WINDOW_WIDTH, TOP_BAR_H })->SetTexture(L"UI_Wood");
+	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - BOTTOM_BAR_H / 2.f }, { (float)WINDOW_WIDTH, BOTTOM_BAR_H })->SetTexture(L"UI_Wood");
+	UIPanel::Create(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH })->SetTexture(L"UI_Wood");
+	UIPanel::Create(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH })->SetTexture(L"UI_Wood");
 	
 	Button::CreateBack(this, L"Lobby", TOP_BAR_H / 2.f);
 	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(-WINDOW_WIDTH * PAGE_RATIO); });
 	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(WINDOW_WIDTH * PAGE_RATIO); });
+
+	for (Button* arrow : { m_leftBtn, m_rightBtn })
+	{
+		arrow->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+		arrow->SetDisabledTexture(L"Btn_Gray");
+		arrow->SetNineSlice(4, 2);
+		arrow->SetPressOffset(2.f);
+		arrow->SetTextOffset({ 0.f, -1.f });
+		arrow->SetTextColor(RGB(50, 50, 60));
+		arrow->SetDisabledTextColor(RGB(80, 80, 84));
+	}
 }
 
 void UpgradeScene::OnUpdate()
@@ -87,10 +102,10 @@ void UpgradeScene::OnUpdate()
 
 void UpgradeScene::OnRender(HDC hdc)
 {
-	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { 200.f, TOP_BAR_H }, L"강화");
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { 200.f, TOP_BAR_H }, L"강화", PANEL_TEXT);
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 90.f, TOP_BAR_H / 2.f }, { 160.f, TOP_BAR_H },
 		std::format(L"돈: {}G", GET_SINGLE(GameManager)->GetMoney()),
-		RGB(0, 0, 0), DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+		PANEL_TEXT, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 
 	UpgradeNode* hovered = FindHovered();
 	if (hovered != nullptr)
@@ -105,18 +120,18 @@ void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 	int level = gm->GetUpgradeLevel(id);
 
 	wstring state;
-	COLORREF stateColor = RGB(0, 0, 0);
+	COLORREF stateColor = PANEL_TEXT_SUB;
 	if (gm->IsUpgradeMaxed(id))
 		state = L"최대 레벨";
 	else if (!gm->IsUpgradeUnlocked(id))
 	{
 		state = L"잠김: 선행 노드 미구매";
-		stateColor = RGB(110, 110, 110);
+		stateColor = RGB(170, 160, 150);
 	}
 	else if (gm->GetMoney() < info.cost)
 	{
 		state = std::format(L"가격 {}G", info.cost);
-		stateColor = RGB(220, 30, 30);
+		stateColor = RGB(255, 120, 110);
 	}
 	else state = std::format(L"가격 {}G 클릭해서 구매", info.cost);
 
@@ -124,7 +139,7 @@ void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 	Vec2 lineSize{ WINDOW_WIDTH - 24.f, 20.f };
 	float top = WINDOW_HEIGHT - BOTTOM_BAR_H;
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 16.f }, lineSize,
-		std::format(L"{}  Lv {}/{}   {}", info.name, level, info.maxLevel, info.desc), RGB(0, 0, 0), format);
+		std::format(L"{}  Lv {}/{}   {}", info.name, level, info.maxLevel, info.desc), PANEL_TEXT, format);
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 38.f }, lineSize, state, stateColor, format);
 }
 

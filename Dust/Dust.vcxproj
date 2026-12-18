@@ -161,6 +161,7 @@
   <ItemGroup>
     <ClInclude Include="AbilityData.h" />
     <ClInclude Include="Background.h" />
+    <ClInclude Include="Sprite.h" />
     <ClInclude Include="BoxCollider.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="CircleCollider.h" />
@@ -222,6 +223,7 @@
   <ItemGroup>
     <ClCompile Include="AbilityData.cpp" />
     <ClCompile Include="Background.cpp" />
+    <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="BoxCollider.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="CircleCollider.cpp" />

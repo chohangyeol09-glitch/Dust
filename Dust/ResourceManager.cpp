@@ -115,6 +115,9 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"Panel_Paper", L"Texture\\btn_paper.bmp");
 
 	LoadTexture(L"RobotVacuum", L"Texture\\robot_vacuum.bmp");
+	LoadTexture(L"StageDoor", L"Texture\\stage_door.bmp");
+	LoadTexture(L"StageDoor_Locked", L"Texture\\stage_door_locked.bmp");
+	LoadTexture(L"UI_Wood", L"Texture\\ui_wood.bmp");
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
@@ -126,8 +129,9 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"DustPan_m", L"Texture\\DustPan_m.bmp");
 
 	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
-	//LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
-	//LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
+	LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
+	LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
+	LoadTexture(L"BG_Upgrade", L"Texture\\bg_upgrade.bmp");
 	LoadTexture(L"BG_Floor_Wood", L"Texture\\BG_floor_wood.bmp");
 }
 
