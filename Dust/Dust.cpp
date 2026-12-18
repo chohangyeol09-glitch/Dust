@@ -10,6 +10,7 @@
 #include "ResourceManager.h"
 #include "DustPan.h"
 #include "SoundManager.h"
+#include "Stain.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
@@ -18,6 +19,7 @@ constexpr float TURN_TIME_MAX = 3.f;
 constexpr int SPLIT_COUNT = 2;
 constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::Normal;
+constexpr float STAIN_SIZE = 24.f;
 
 Dust::Dust()
 {
@@ -73,7 +75,10 @@ void Dust::Update()
 	{
 		m_skillTimer -= fDT;
 		if (m_skillTimer <= 0.f)
+		{ 
 			RunSkill();
+			m_skillTimer = m_info->skillDelay;
+		}
 	}
 }
 
@@ -118,6 +123,9 @@ void Dust::RunSkill()
 	case DustSkill::Split:
 		Split();
 		break;
+	case DustSkill::LeaveStain:
+		LeaveStain();
+		break;
 	}
 }
 
@@ -128,6 +136,13 @@ void Dust::Split()
 	Vec2 pos = GetPos();
 	for (int i = 0; i < SPLIT_COUNT; ++i)
 		Spawn(SPLIT_CHILD, pos);
+}
+
+void Dust::LeaveStain()
+{
+	if (IsLocked())
+		return;
+	Stain::Spawn(GetPos(), STAIN_SIZE);
 }
 
 void Dust::KeepInsidePan()

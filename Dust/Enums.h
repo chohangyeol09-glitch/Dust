@@ -58,13 +58,15 @@ enum class DustType
 	Fast,
 	Heavy,
 	Split,
+	Stain,
 	END
 };
 
 enum class DustSkill
 {
 	None,
-	Split
+	Split,
+	LeaveStain
 };
 
 enum class GameState

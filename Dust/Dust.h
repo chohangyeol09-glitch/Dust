@@ -29,6 +29,7 @@ private:
 	void SetupAnimation();
 	void RunSkill();
 	void Split();
+	void LeaveStain();
 	void KeepInsidePan();
 private:
 	const DustInfo* m_info = nullptr;
