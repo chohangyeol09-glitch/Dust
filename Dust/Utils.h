@@ -1,6 +1,7 @@
 #pragma once
 // 인라인 함수로 Utils 집합
 class Texture;
+enum class BrushType;
 namespace Utils
 {
 	inline RECT MakeRect(Vec2 pos, Vec2 size)
@@ -55,4 +56,5 @@ namespace Utils
 	void DrawAlpha(HDC hdc, Vec2 pos, Vec2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, BYTE alpha);
 	void DrawSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale = 1);
+	void DrawBar(HDC hdc, Vec2 pos, Vec2 size, float ratio, BrushType fill, const wstring& text = L"");
 }

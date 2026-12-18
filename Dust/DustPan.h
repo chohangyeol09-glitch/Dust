@@ -20,6 +20,7 @@ public:
 		m_size.x += addSize; m_size.y += addSize; RefreshStats();
 	}
 	void RefreshStats();
+	float GetMoveRatio() const { return m_moveTimer / m_moveInterval; }
 private:
 	void Update() override;
 	void CatchAllDust();

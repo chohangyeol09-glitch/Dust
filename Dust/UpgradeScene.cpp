@@ -128,12 +128,12 @@ void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 		state = L"잠김: 선행 노드 미구매";
 		stateColor = RGB(170, 160, 150);
 	}
-	else if (gm->GetMoney() < info.cost)
+	else if (gm->GetMoney() < gm->GetUpgradeCost(id))
 	{
-		state = std::format(L"가격 {}G", info.cost);
+		state = std::format(L"가격 {}G", gm->GetUpgradeCost(id));
 		stateColor = RGB(255, 120, 110);
 	}
-	else state = std::format(L"가격 {}G 클릭해서 구매", info.cost);
+	else state = std::format(L"가격 {}G 클릭해서 구매", gm->GetUpgradeCost(id));
 
 	UINT format = DT_LEFT | DT_VCENTER | DT_SINGLELINE;
 	Vec2 lineSize{ WINDOW_WIDTH - 24.f, 20.f };

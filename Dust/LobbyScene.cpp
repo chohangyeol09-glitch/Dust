@@ -16,10 +16,20 @@ void LobbyScene::Init()
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Lobby");
 
-	Button::Create(this, L"스테이지 선택", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* stageBtn = Button::Create(this, L"스테이지 선택", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
-	Button::Create(this, L"강화", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_BUTTON_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* upgradeBtn = Button::Create(this, L"강화", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_BUTTON_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Upgrade"); });
+
+	for (Button* button : { stageBtn, upgradeBtn })
+	{
+		button->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+		button->SetNineSlice(4, 2);
+		button->SetPressOffset(2.f);
+		button->SetTextOffset({ 0.f, -1.f });
+		button->SetTextColor(RGB(50, 50, 60));
+	}
+
 	Button::CreateBack(this, L"Title");
 }
 

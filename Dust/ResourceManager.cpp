@@ -118,6 +118,11 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"StageDoor", L"Texture\\stage_door.bmp");
 	LoadTexture(L"StageDoor_Locked", L"Texture\\stage_door_locked.bmp");
 	LoadTexture(L"UI_Wood", L"Texture\\ui_wood.bmp");
+	LoadTexture(L"Icon_Robot", L"Texture\\icon_robot.bmp");
+	LoadTexture(L"Icon_Vacuum", L"Texture\\icon_vacuum.bmp");
+	LoadTexture(L"Icon_Pan", L"Texture\\icon_pan.bmp");
+	LoadTexture(L"Icon_Broom", L"Texture\\icon_broom.bmp");
+	LoadTexture(L"Icon_Mop", L"Texture\\icon_mop.bmp");
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");

@@ -13,7 +13,7 @@ void VacuumSkill::Update()
 	if (!m_unlocked)
 		return;
 
-	if (GET_KEYDOWN(Key::RBUTTON) && m_timer <= 0.f)
+	if (GET_KEYDOWN(Key::E) && m_timer <= 0.f)
 	{
 		Activate();
 		m_timer = m_cooldown;

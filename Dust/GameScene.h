@@ -31,6 +31,9 @@ private:
 	void UpdateRobotSkill();
 	bool CanUseRobot() const;
 	void SwapWeapon();
+	void UpdateWeaponSwap();
+	bool CanSwapWeapon() const;
+	void RenderSkillSlots(HDC hdc);
 private:
 	GameState m_state = GameState::Playing;
 	const RoundInfo* m_round = nullptr;   
@@ -42,6 +45,8 @@ private:
 	Button* m_retryButton = nullptr;
 	int m_resultStage = -1;       
 	float m_robotCooldown = 0.f;
+	float m_robotCooldownMax = 0.f;
+	float m_swapCooldown = 0.f;
 	bool  m_robotCheat = false;
 	DustPan* m_pan = nullptr;
 	MousePusher* m_pusher = nullptr;

@@ -124,4 +124,25 @@ namespace Utils
 			}
 		}
 	}
+	void DrawBar(HDC hdc, Vec2 pos, Vec2 size, float ratio, BrushType fill, const wstring& text)
+	{
+		ratio = std::clamp(ratio, 0.f, 1.f);
+
+		GDISelector pen(hdc, PenType::Black);
+		{
+			GDISelector brush(hdc, BrushType::LightGray);
+			DrawRect(hdc, pos, size);
+		}
+
+		RECT rt = MakeRect(pos, size);
+		int fillW = (int)std::round((rt.right - rt.left) * ratio);
+		if (fillW > 0)
+		{
+			GDISelector brush(hdc, fill);
+			::Rectangle(hdc, rt.left, rt.top, rt.left + fillW, rt.bottom);
+		}
+
+		if (!text.empty())
+			DrawTextColorBox(hdc, pos, size, text, RGB(20, 20, 20));
+	}
 }

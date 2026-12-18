@@ -11,6 +11,8 @@
 #include "DustPan.h"
 #include "SoundManager.h"
 #include "Stain.h"
+#include "PopupText.h"
+#include "GDISelector.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
@@ -20,6 +22,8 @@ constexpr int SPLIT_COUNT = 2;
 constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::Normal;
 constexpr float STAIN_SIZE = 24.f;
+constexpr int GOLDEN_MONEY_RATE = 10;
+constexpr float GOLDEN_GLOW_SIZE = 8.f;
 
 Dust::Dust()
 {
@@ -46,6 +50,7 @@ Dust* Dust::Spawn(DustType type, Vec2 pos)
 	Dust* dust = scene->AddObject<Dust>(Layer::Dust);
 	dust->SetPos(pos);
 	dust->Setup(type);
+	dust->m_golden = Random::Range(0.f, 1.f) < GET_SINGLE(GameManager)->GetStat(StatType::GoldenChance);
 	return dust;
 }
 
@@ -111,7 +116,10 @@ void Dust::SetupAnimation()
 
 void Dust::Render(HDC hdc)
 {
-	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	if (!m_golden)
+		return;
+	GDISelector brush(hdc, BrushType::Yellow);
+	Utils::DrawEllipse(hdc, GetPos(), GetSize() + Vec2{ GOLDEN_GLOW_SIZE, GOLDEN_GLOW_SIZE });
 }
 
 void Dust::RunSkill()
@@ -135,7 +143,10 @@ void Dust::Split()
 	Destroy();  
 	Vec2 pos = GetPos();
 	for (int i = 0; i < SPLIT_COUNT; ++i)
-		Spawn(SPLIT_CHILD, pos);
+	{
+		Dust* child = Spawn(SPLIT_CHILD, pos);
+		child->m_golden = m_golden;
+	}
 }
 
 void Dust::LeaveStain()
@@ -166,7 +177,9 @@ int Dust::Catch()
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
 	gm->AddScore(score);  
-	gm->EarnMoney(score);  
+	gm->EarnMoney(m_golden ? score * GOLDEN_MONEY_RATE : score);
+	if (m_golden)
+		PopupText::Spawn(GetPos() + Vec2{ 0.f, -16.f }, L"GOLD x10", RGB(255, 215, 0), 0.f, true);
 	return score;
 }
 

@@ -3,29 +3,50 @@
 
 const UpgradeNodeInfo UPGRADE_NODES[] =
 {
-	{ L"빗자루 범위",   L"빗자루 범위 +10%",           0,  0, {},          10, 5, StatType::BroomRadius,       0.10f },
+	/* 0*/ { L"빗자루 범위 I", L"빗자루 범위 +5%", 0, 0, {}, 25, 5, StatType::BroomRadius, 0.05f },
 
-	{ L"빗자루 힘",     L"미는 힘 +10%",               1, -1, {0},         15, 5, StatType::BroomPower,        0.10f },
-	{ L"골드 획득",     L"골드 획득량 +10%",           1,  0, {0},         20, 5, StatType::GoldRate,          0.10f },
-	{ L"쓰레받기 크기", L"쓰레받기 크기 +10%",         1,  1, {0},         15, 3, StatType::DustPanSize,       0.10f },
+	/* 1*/ { L"빗자루 힘 I", L"미는 힘 +5%", 1, -1, {0}, 40, 5, StatType::BroomPower, 0.05f },
+	/* 2*/ { L"골드 획득 I", L"골드 획득량 +5%", 1, 0, {0}, 50, 5, StatType::GoldRate, 0.05f },
+	/* 3*/ { L"쓰레받기 크기 I", L"쓰레받기 크기 +5%", 1, 1, {0}, 40, 3, StatType::DustPanSize, 0.05f },
 
-	{ L"로봇 청소기",   L"스킬: 로봇 청소기 소환",     2, -1, {1},        100, 1, StatType::UnlockRobotVacuum, 1.f   },
-	{ L"추가 점수",     L"먼지당 점수 +1",             2,  0, {2},         60, 3, StatType::BonusScore,        1.f   },
-	{ L"청소기",        L"스킬: 청소기 소환",          2,  1, {3},        100, 1, StatType::UnlockVacuum,      1.f   },
-	{ L"라운드 시간",   L"라운드 시간 +5초",           2,  2, {3},         40, 3, StatType::RoundTime,         5.f   },
+	/* 4*/ { L"로봇 청소기", L"스킬: 로봇 청소기 소환", 2, -1, {1}, 500, 1, StatType::UnlockRobotVacuum, 1.f },
+	/* 5*/ { L"황금 먼지 I", L"골드 10배 황금 먼지 확률 +1%", 2, 0, {2}, 100, 5, StatType::GoldenChance, 0.01f },
+	/* 6*/ { L"청소기", L"스킬: 청소기 소환", 2, 1, {3}, 500, 1, StatType::UnlockVacuum, 1.f },
+	/* 7*/ { L"라운드 시간 I", L"라운드 시간 +2초", 2, 2, {3}, 100, 4, StatType::RoundTime, 2.f },
 
-	{ L"로봇 유지시간", L"로봇 유지 시간 +1초",        3, -1, {4},         50, 3, StatType::RobotDuration,     1.f   },
-	{ L"스킬 쿨다운",   L"모든 스킬 쿨다운 -8%",       3,  0, {4, 5, 6},   80, 3, StatType::SkillCooldown,    -0.08f },
-	{ L"청소기 범위",   L"청소기 범위 +15%",           3,  1, {6},         50, 3, StatType::VacuumRadius,      0.15f },
-	{ L"자석 쓰레받기", L"쓰레받기가 먼지를 끌어당김", 3,  2, {7},        150, 1, StatType::MagnetDustPan,     1.f   },
+	/* 8*/ { L"로봇 유지시간 I", L"로봇 유지 시간 +0.5초", 3, -1, {4}, 125, 3, StatType::RobotDuration, 0.5f },
+	/* 9*/ { L"골드 획득 II", L"골드 획득량 +5%", 3, 0, {5}, 250, 5, StatType::GoldRate, 0.05f },
+	/*10*/ { L"청소기 범위 I", L"청소기 범위 +39%", 3, 1, {6}, 125, 3, StatType::VacuumRadius, 0.389f },
+	/*11*/ { L"쓰레받기 속도", L"쓰레받기 이동 쿨다운 -4%", 3, 2, {7}, 150, 5, StatType::DustPanSpeed, -0.04f },
 
-	{ L"로봇 속도",     L"로봇 이동 속도 +15%",        4, -1, {8},         60, 3, StatType::RobotSpeed,        0.15f },
-	{ L"선택지 +1",     L"능력 선택지 +1",             4,  0, {9},        300, 1, StatType::ChoiceCount,       1.f   },
-	{ L"청소기 힘",     L"당기는 힘 +15%",  4,  1, {10},        60, 3, StatType::VacuumPower,       0.15f },
-	{ L"자석 범위",     L"자석 범위 +20%",             4,  2, {11},        80, 3, StatType::MagnetRadius,      0.20f },
+	/*12*/ { L"로봇 속도 I", L"로봇 이동 속도 +8%", 4, -1, {8}, 150, 3, StatType::RobotSpeed, 0.08f },
+	/*13*/ { L"추가 점수", L"먼지당 점수 +1", 4, 0, {9}, 400, 3, StatType::BonusScore, 1.f },
+	/*14*/ { L"청소기 힘 I", L"당기는 힘 +39%", 4, 1, {10}, 150, 3, StatType::VacuumPower, 0.389f },
+	/*15*/ { L"자석 쓰레받기", L"쓰레받기가 먼지를 끌어당김", 4, 2, {11}, 750, 1, StatType::MagnetDustPan, 1.f },
 
-	{ L"로봇 크기",     L"로봇 크기 +15%",             5, -1, {12},        80, 2, StatType::RobotSize,         0.15f },
-	{ L"무기 획득",     L"새 무기 해금",               5,  0, {13},       500, 1, StatType::UnlockWeapon2,     1.f   },
+	/*16*/ { L"로봇 추가", L"로봇 소환 수 +1", 5, -1, {12}, 800, 2, StatType::RobotCount, 1.f },
+	/*17*/ { L"스킬 쿨다운 I", L"모든 스킬 쿨다운 -3%", 5, 0, {12, 13, 14}, 200, 4, StatType::SkillCooldown, -0.03f },
+	/*18*/ { L"빗자루 범위 II", L"빗자루 범위 +5%", 5, 1, {14}, 200, 5, StatType::BroomRadius, 0.05f },
+	/*19*/ { L"자석 범위 I", L"자석 범위 +10%", 5, 2, {15}, 200, 3, StatType::MagnetRadius, 0.10f },
+
+	/*20*/ { L"로봇 속도 II", L"로봇 이동 속도 +8%", 6, -1, {16}, 400, 3, StatType::RobotSpeed, 0.08f },
+	/*21*/ { L"무기 획득", L"새 무기 해금", 6, 0, {17}, 2500, 1, StatType::UnlockWeapon2, 1.f },
+	/*22*/ { L"빗자루 힘 II", L"미는 힘 +5%", 6, 1, {18}, 200, 5, StatType::BroomPower, 0.05f },
+	/*23*/ { L"라운드 시간 II", L"라운드 시간 +2초", 6, 2, {19}, 350, 4, StatType::RoundTime, 2.f },
+
+	/*24*/ { L"로봇 크기", L"로봇 크기 +8%", 7, -1, {20}, 300, 4, StatType::RobotSize, 0.08f },
+	/*25*/ { L"스킬 쿨다운 II", L"모든 스킬 쿨다운 -3%", 7, 0, {21}, 500, 4, StatType::SkillCooldown, -0.03f },
+	/*26*/ { L"청소기 범위 II", L"청소기 범위 +39%", 7, 1, {22}, 350, 3, StatType::VacuumRadius, 0.389f },
+	/*27*/ { L"자석 범위 II", L"자석 범위 +10%", 7, 2, {23}, 500, 3, StatType::MagnetRadius, 0.10f },
+
+	/*28*/ { L"로봇 유지시간 II", L"로봇 유지 시간 +0.5초", 8, -1, {24}, 350, 3, StatType::RobotDuration, 0.5f },
+	/*29*/ { L"황금 먼지 II", L"골드 10배 황금 먼지 확률 +1%", 8, 0, {25}, 500, 5, StatType::GoldenChance, 0.01f },
+	/*30*/ { L"청소기 힘 II", L"당기는 힘 +39%", 8, 1, {26}, 350, 3, StatType::VacuumPower, 0.389f },
+
+	/*31*/ { L"선택지 +1", L"능력 선택지 +1", 9, 0, {29}, 1500, 1, StatType::ChoiceCount, 1.f },
+	/*32*/ { L"쓰레받기 크기 II", L"쓰레받기 크기 +5%", 9, 1, {30}, 250, 3, StatType::DustPanSize, 0.05f },
+
+	/*33*/ { L"골드 획득 III", L"골드 획득량 +5%", 10, 0, {31}, 600, 5, StatType::GoldRate, 0.05f },
 };
 
 int UpgradeData::GetCount()
