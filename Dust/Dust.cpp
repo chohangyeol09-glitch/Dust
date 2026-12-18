@@ -22,6 +22,11 @@ constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::Normal;
 constexpr float STAIN_SIZE = 24.f;
 
+// shadow: same shape as the current animation frame, drawn dark and see-through
+constexpr BYTE  SHADOW_ALPHA = 70;		// 0~255, lower = lighter
+constexpr float SHADOW_OFFSET_Y = 0.4f;	// how far down, relative to size
+constexpr float SHADOW_SCALE_Y = 0.5f;	// how flat, relative to size
+
 Dust::Dust()
 {
 	m_rigidbody = AddComponent<Rigidbody>();
@@ -114,7 +119,17 @@ void Dust::SetupAnimation()
 
 void Dust::Render(HDC hdc)
 {
-	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	// Object::Render runs before the Animator draws, so the shadow ends up under the sprite
+	Animation* cur = m_animator->GetCurrent();
+	if (cur == nullptr)
+		return;
+
+	Vec2 size = GetSize();
+	Vec2 shadowPos = GetPos() + Vec2{ 0.f, size.y * SHADOW_OFFSET_Y };
+	Vec2 shadowSize = { size.x, size.y * SHADOW_SCALE_Y };
+
+	Utils::DrawShadow(hdc, cur->GetTexture(), shadowPos, shadowSize,
+		cur->GetFramePos(), cur->GetFrameSize(), SHADOW_ALPHA);
 }
 
 void Dust::RunSkill()

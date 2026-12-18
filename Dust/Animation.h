@@ -13,6 +13,11 @@ public:
 public:
 	// 프레임 사이즈 
 	Vec2 GetFrameSize() const { return m_size; }
+	Texture* GetTexture() const { return m_tex; }
+	Vec2 GetFramePos() const
+	{
+		return { m_lt.x + m_step.x * m_frameIndex, m_lt.y + m_step.y * m_frameIndex };
+	}
 	bool IsFinished() const { return m_finished; }
 	void SetStartEvent(std::function<void()> fn) { m_startEvent = std::move(fn); }
 	void SetEndEvent(std::function<void()> fn) { m_endEvent = std::move(fn); }

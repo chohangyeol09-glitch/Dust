@@ -55,6 +55,7 @@ namespace Utils
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, float deg);
 	void DrawAlpha(HDC hdc, Vec2 pos, Vec2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, BYTE alpha);
+	void DrawShadow(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, Vec2 srcPos, Vec2 srcSize, BYTE alpha);
 	void DrawSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale = 1);
 	void DrawBar(HDC hdc, Vec2 pos, Vec2 size, float ratio, BrushType fill, const wstring& text = L"");
 }

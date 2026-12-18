@@ -83,6 +83,27 @@ namespace Utils
 					tempDC, 0,0, w, h, bf);
 	}
 
+	void DrawShadow(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, Vec2 srcPos, Vec2 srcSize, BYTE alpha)
+	{
+		if (tex == nullptr)
+			return;
+		RECT rt = MakeRect(pos, size);
+		int w = rt.right - rt.left;
+		int h = rt.bottom - rt.top;
+		if (w <= 0 || h <= 0)
+			return;
+
+		HDC tempDC = GET_SINGLE(Core)->GetTempDC();
+		// 1. copy what is on screen under the shadow
+		::BitBlt(tempDC, 0, 0, w, h, hdc, rt.left, rt.top, SRCCOPY);
+		// 2. darken only the sprite shape (white part of the mask leaves it as is)
+		::StretchBlt(tempDC, 0, 0, w, h, tex->GetShadowDC(),
+			(int)srcPos.x, (int)srcPos.y, (int)srcSize.x, (int)srcSize.y, SRCAND);
+		// 3. blend it back half transparent
+		BLENDFUNCTION bf = { AC_SRC_OVER, 0, alpha, 0 };
+		::AlphaBlend(hdc, rt.left, rt.top, w, h, tempDC, 0, 0, w, h, bf);
+	}
+
 	void DrawSlice(HDC hdc, const Texture* tex, Vec2 pos, Vec2 size, int border, int scale)
 	{
 		if (tex == nullptr)
