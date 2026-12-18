@@ -7,7 +7,6 @@ class VacuumSkill;
 
 enum class BroomMode { Push, Dribble };
 
-//마우스 따라다니는 테스트용 충돌 원
 class MousePusher : 
 	public Object
 {

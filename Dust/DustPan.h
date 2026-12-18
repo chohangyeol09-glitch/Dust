@@ -31,7 +31,6 @@ private:
 
 	void PullDust();
 private:
-	vector<Dust*> m_dusts;
 	BoxCollider* m_collider = nullptr;
 
 	Vec2 m_size = { 64.f,64.f };

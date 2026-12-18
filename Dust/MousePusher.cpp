@@ -88,6 +88,13 @@ void MousePusher::Render(HDC hdc)
 		m_animator->Play(L"Sweep");
 	else
 		m_animator->Play(L"Idle");
+	if (m_mode == BroomMode::Dribble)
+	{
+		GDISelector brush(hdc, BrushType::Hollow);
+		GDISelector pen(hdc, PenType::LinkOff);
+		float d = m_dribbleRadius * 2.f;
+		Utils::DrawEllipse(hdc, GetPos(), { d, d });
+	}
 }
 
 void MousePusher::OnCollisionStay(Collider* other)
