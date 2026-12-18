@@ -18,6 +18,8 @@
 #include "SoundManager.h"
 #include "Stain.h"
 #include "Mop.h"
+#include "VacuumSkill.h"
+#include "ResourceManager.h"
 
 constexpr float SPAWN_MARGIN = 4.f;   
 constexpr float RESULT_W = 280.f;     
@@ -26,9 +28,6 @@ constexpr float RESULT_BTN_W = 100.f;
 constexpr float RESULT_BTN_H = 28.f;
 constexpr float RESULT_BTN_FROM_BOTTOM = 34.f;
 constexpr float RESULT_BTN_GAP = 112.f;
-constexpr float HUD_Y = 20.f;      
-constexpr float HUD_H = 24.f;
-constexpr float TIME_MARGIN = 8.f;
 constexpr float BAR_W = 240.f;
 constexpr float BAR_H = 14.f;
 constexpr float TIME_BAR_Y = 14.f;
@@ -40,27 +39,40 @@ constexpr float ABILITY_TITLE_Y = 120.f;
 constexpr float ABILITY_TITLE_H = 36.f;
 constexpr float ROBOT_COOLDOWN = 2.f;
 constexpr float ROBOT_MIN_COOLDOWN = 1.f;
-constexpr float ROBOT_HUD_W = 150.f;
+constexpr float ROBOT_SPREAD_DEG = 25.f;
+constexpr float SWAP_COOLDOWN = 1.f;
+constexpr float SLOT_SIZE = 36.f;
+constexpr float SLOT_GAP = 44.f;
+constexpr float SLOT_MARGIN = 8.f;
+constexpr float SLOT_KEY_H = 14.f;
+constexpr BYTE SLOT_ALPHA = 90;
 
-static void DrawBar(HDC hdc, Vec2 center, Vec2 size, float ratio, BrushType fill, const wstring& text)
+static void DrawSkillSlot(HDC hdc, Vec2 pos, const wstring& iconKey, const wstring& keyText, float ratio)
 {
+	const Texture* icon = GET_SINGLE(ResourceManager)->GetTexture(iconKey);
+	const Vec2 size{ SLOT_SIZE, SLOT_SIZE };
 	ratio = std::clamp(ratio, 0.f, 1.f);
 
-	GDISelector brush(hdc, BrushType::LightGray);
-	GDISelector pen(hdc, PenType::Black);
-	Utils::DrawRect(hdc, center, size);
-
-	RECT rt = Utils::MakeRect(center, size);
-	int fillW = (int)std::round((rt.right - rt.left) * ratio);
-	if (fillW > 0)
+	if (ratio >= 1.f)
+		Utils::DrawTexture(hdc, icon, pos, size);
+	else
 	{
-		GDISelector brush(hdc, fill);
-		GDISelector pen(hdc, PenType::Black);
-		::Rectangle(hdc, rt.left, rt.top, rt.left + fillW, rt.bottom);
-	}
-	Utils::DrawTextColorBox(hdc, center, size, text, RGB(20, 20, 20));
-}
+		Utils::DrawTextureAlpha(hdc, icon, pos, size, SLOT_ALPHA);
 
+		RECT rt = Utils::MakeRect(pos, size);
+		int fillH = (int)((rt.bottom - rt.top) * ratio);
+		int saved = ::SaveDC(hdc);
+		::IntersectClipRect(hdc, rt.left, rt.bottom - fillH, rt.right, rt.bottom);
+		Utils::DrawTexture(hdc, icon, pos, size);
+		::RestoreDC(hdc, saved);
+	}
+
+	Vec2 keyPos{ pos.x, pos.y + (SLOT_SIZE + SLOT_KEY_H) / 2.f + 1.f };
+	Vec2 keySize{ SLOT_SIZE + 4.f, SLOT_KEY_H };
+	Utils::DrawAlpha(hdc, keyPos, keySize, RGB(0, 0, 0), 150);
+	Utils::DrawTextColorBox(hdc, keyPos, keySize, keyText, RGB(255, 255, 255),
+		DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP);
+}
 
 void GameScene::Init()
 {
@@ -72,6 +84,7 @@ void GameScene::Init()
 	m_robotCheat = false;
 	m_pan = nullptr;
 	m_pusher = nullptr;
+	m_mop = nullptr;
 
 	const StageInfo* stage = GET_SINGLE(GameManager)->GetCurrentStage();
 	if (stage != nullptr && stage->bgTextureKey != nullptr)
@@ -114,25 +127,50 @@ void GameScene::OnRender(HDC hdc)
 		int seconds = std::max(0, (int)std::ceil(m_timeLeft));
 		float timeRatio = (m_timeMax > 0.f) ? m_timeLeft / m_timeMax : 0.f;
 		BrushType timeFill = (timeRatio <= TIME_WARN_RATIO) ? BrushType::Red : BrushType::Orange;
-		DrawBar(hdc, { WINDOW_WIDTH / 2.f, TIME_BAR_Y }, { BAR_W, BAR_H }, timeRatio, timeFill,
+		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, TIME_BAR_Y }, { BAR_W, BAR_H }, timeRatio, timeFill,
 			std::format(L"남은 시간 {}초", seconds));
 
 		int score = GET_SINGLE(GameManager)->GetRoundScore();
 		int target = m_round->targetValue;
 		float quotaRatio = (target > 0) ? (float)score / target : 1.f;
 		BrushType quotaFill = (score >= target) ? BrushType::Green : BrushType::Yellow;
-		DrawBar(hdc, { WINDOW_WIDTH / 2.f, QUOTA_BAR_Y }, { BAR_W, BAR_H }, quotaRatio, quotaFill,
+		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, QUOTA_BAR_Y }, { BAR_W, BAR_H }, quotaRatio, quotaFill,
 			std::format(L"{} / {}", score, target));
+
+		RenderSkillSlots(hdc);
+	}
+}
+
+void GameScene::RenderSkillSlots(HDC hdc)
+{
+	if (m_pan == nullptr || m_pusher == nullptr || m_mop == nullptr)
+		return;
+
+	Vec2 pos{ WINDOW_WIDTH - SLOT_MARGIN - SLOT_SIZE / 2.f,
+		WINDOW_HEIGHT - SLOT_MARGIN - SLOT_KEY_H - SLOT_SIZE / 2.f };
+
+	if (CanSwapWeapon())
+	{
+		DrawSkillSlot(hdc, pos, m_mop->IsActive() ? L"Icon_Broom" : L"Icon_Mop", L"1",
+			1.f - m_swapCooldown / SWAP_COOLDOWN);
+		pos.x -= SLOT_GAP;
 	}
 
 	if (CanUseRobot())
 	{
-		wstring robotText = (m_robotCooldown > 0.f)
-			? std::format(L"로봇(Q) {:.1f}초", m_robotCooldown)
-			: L"로봇(Q) 준비";
-		Vec2 robotPos { WINDOW_WIDTH - TIME_MARGIN - ROBOT_HUD_W / 2.f, HUD_Y };
-		Utils::DrawTextColorBox(hdc, robotPos, { ROBOT_HUD_W, HUD_H }, robotText);
+		float ratio = (m_robotCooldown > 0.f) ? 1.f - m_robotCooldown / m_robotCooldownMax : 1.f;
+		DrawSkillSlot(hdc, pos, L"Icon_Robot", L"Q", ratio);
+		pos.x -= SLOT_GAP;
 	}
+
+	VacuumSkill* vacuum = m_pusher->GetComponent<VacuumSkill>();
+	if (m_pusher->IsActive() && vacuum != nullptr && vacuum->IsUnlocked())
+	{
+		DrawSkillSlot(hdc, pos, L"Icon_Vacuum", L"E", 1.f - vacuum->GetCooldownRatio());
+		pos.x -= SLOT_GAP;
+	}
+
+	DrawSkillSlot(hdc, pos, L"Icon_Pan", L"우클릭", m_pan->GetMoveRatio());
 }
 
 void GameScene::CreateAbilityButtons()
@@ -206,6 +244,7 @@ void GameScene::StartRound()
 	m_timeLeft = m_round->timeLimit + gm->GetStat(StatType::RoundTime);
 	m_timeMax = m_timeLeft;
 	m_robotCooldown = 0.f;
+	m_swapCooldown = 0.f;
 	m_state = GameState::Playing;
 	Time::SetScale(1.f);
 
@@ -225,8 +264,7 @@ void GameScene::UpdatePlaying()
 	if (m_timeLeft <= 0.f || Dust::GetAliveCount() == 0)
 		EndRound();
 
-	if (GET_KEYDOWN(Key::NUM1))
-		SwapWeapon();
+	UpdateWeaponSwap();
 }
 
 void GameScene::UpdateCheatKey()
@@ -358,16 +396,41 @@ void GameScene::UpdateRobotSkill()
 
 	const Vec2 center{ WINDOW_WIDTH / 2.f, WINDOW_HEIGHT / 2.f };
 	Vec2 dir = Input::GetMousePos() - center;
-	RobotVacuum::Spawn(center, dir);
+	float angle = std::atan2(dir.y, dir.x);
+	int count = 1 + (int)GET_SINGLE(GameManager)->GetStat(StatType::RobotCount);
+	for (int i = 0; i < count; ++i)
+	{
+		float offset = DegToRad((i - (count - 1) / 2.f) * ROBOT_SPREAD_DEG);
+		RobotVacuum::Spawn(center, Vec2::FromAngle(angle + offset));
+	}
 	GET_SINGLE(SoundManager)->Play("robot");
 
 	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  
 	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
+	m_robotCooldownMax = m_robotCooldown;
 }
 
 bool GameScene::CanUseRobot() const
 {
 	return m_robotCheat || GET_SINGLE(GameManager)->HasUpgrade(StatType::UnlockRobotVacuum);
+}
+
+bool GameScene::CanSwapWeapon() const
+{
+	return GET_SINGLE(GameManager)->HasUpgrade(StatType::UnlockWeapon2);
+}
+
+void GameScene::UpdateWeaponSwap()
+{
+	if (!CanSwapWeapon())
+		return;
+
+	m_swapCooldown -= fDT;
+	if (m_swapCooldown > 0.f || !GET_KEYDOWN(Key::NUM1))
+		return;
+
+	SwapWeapon();
+	m_swapCooldown = SWAP_COOLDOWN;
 }
 
 void GameScene::SwapWeapon()

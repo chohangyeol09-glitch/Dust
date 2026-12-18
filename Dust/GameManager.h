@@ -23,7 +23,7 @@ public:
 	int  GetRoundScore() const { return m_roundScore; }
 	void AddMoney(int amount);
 	int  GetMoney() const { return m_money; }
-	void EarnMoney(int baseAmount);
+	void EarnMoney(int score);
 	int GetRunMoney() const { return m_runMoney; }
 
 	void MarkStageCleared(int stageIndex) { m_clearedStages.insert(stageIndex); }
@@ -33,6 +33,7 @@ public:
 	int GetUpgradeLevel(int id) const;
 	bool IsUpgradeUnlocked(int id) const;
 	bool IsUpgradeMaxed(int id) const;
+	int GetUpgradeCost(int id) const;
 	bool CanBuy(int id) const;
 	bool TryBuy(int id);
 	float GetStat(StatType stat) const;

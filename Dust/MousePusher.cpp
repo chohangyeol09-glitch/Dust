@@ -15,8 +15,8 @@ constexpr float BASE_DRIBBLE_RADIUS = 40.f;
 constexpr float BASE_PUSH_POWER = 200.f;
 constexpr float BASE_PULL_POWER = 80.f;
 constexpr float BASE_DAMPING = 10.f;
-constexpr float BASE_VACUUM_RANGE = 120.f;
-constexpr float BASE_VACUUM_POWER = 6.f;
+constexpr float BASE_VACUUM_RANGE = 36.f;
+constexpr float BASE_VACUUM_POWER = 1.8f;
 constexpr float BASE_VACUUM_COOLDOWN = 5.f;
 
 //이펙트 기본값

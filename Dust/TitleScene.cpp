@@ -28,10 +28,19 @@ void TitleScene::Init()
 	Wall::CreateScreenWalls(this);
 	SpawnDusts();
 
-	Button::Create(this, L"시작하기", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* startBtn = Button::Create(this, L"시작하기", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Lobby"); });
-	Button::Create(this, L"종료", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* quitBtn = Button::Create(this, L"종료", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { ::PostQuitMessage(0); });
+
+	for (Button* button : { startBtn, quitBtn })
+	{
+		button->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
+		button->SetNineSlice(4, 2);
+		button->SetPressOffset(2.f);
+		button->SetTextOffset({ 0.f, -1.f });
+		button->SetTextColor(RGB(50, 50, 60));
+	}
 }
 
 void TitleScene::OnUpdate()

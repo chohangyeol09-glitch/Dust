@@ -94,6 +94,9 @@ enum class StatType
 	BonusScore,           
 	RoundTime,            
 	ChoiceCount,          
+	GoldenChance,
+	DustPanSpeed,
+	RobotCount,
 	END
 };
 

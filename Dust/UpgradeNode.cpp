@@ -91,7 +91,7 @@ void UpgradeNode::Render(HDC hdc)
 		infoText = std::format(L"Lv {}/{} MAX", level, info.maxLevel);
 	else
 	{
-		infoText = std::format(L"Lv {}/{}  {}G", level, info.maxLevel, info.cost);
+		infoText = std::format(L"Lv {}/{}  {}G", level, info.maxLevel, GET_SINGLE(GameManager)->GetUpgradeCost(m_id));
 		if (unlocked && !canBuy)
 			infoColor = RGB(170, 0, 0);  
 	}

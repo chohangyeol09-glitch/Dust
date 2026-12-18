@@ -3,6 +3,11 @@
 #include "StageData.h"
 #include "UpgradeData.h"
 #include "AbilityData.h"
+#include <cmath>
+
+const int MONEY_PER_SCORE = 11;
+const float STAGE_MONEY_GROWTH = 1.2f;
+const float UPGRADE_COST_GROWTH = 1.2f;
 
 void GameManager::StartRun(int stageIndex)
 {
@@ -78,9 +83,15 @@ bool GameManager::IsUpgradeMaxed(int id) const
 	return GetUpgradeLevel(id) >= UpgradeData::GetInfo(id).maxLevel;
 }
 
+int GameManager::GetUpgradeCost(int id) const
+{
+	float cost = UpgradeData::GetInfo(id).cost * std::pow(UPGRADE_COST_GROWTH, (float)GetUpgradeLevel(id));
+	return (int)(cost / 5.f + 0.5f) * 5;
+}
+
 bool GameManager::CanBuy(int id) const
 {
-	return IsUpgradeUnlocked(id) && !IsUpgradeMaxed(id) && m_money >= UpgradeData::GetInfo(id).cost;
+	return IsUpgradeUnlocked(id) && !IsUpgradeMaxed(id) && m_money >= GetUpgradeCost(id);
 }
 
 bool GameManager::TryBuy(int id)
@@ -88,7 +99,7 @@ bool GameManager::TryBuy(int id)
 	if (!CanBuy(id))
 		return false;
 
-	m_money -= UpgradeData::GetInfo(id).cost;
+	m_money -= GetUpgradeCost(id);
 	++m_upgradeLevels[id];
 	return true;
 }
@@ -105,9 +116,10 @@ float GameManager::GetStat(StatType stat) const
 	return sum;
 }
 
-void GameManager::EarnMoney(int baseAmount)
+void GameManager::EarnMoney(int score)
 {
-	float total = baseAmount * (1.f + GetStat(StatType::GoldRate)) + m_moneyCarry;
+	float stageRate = std::pow(STAGE_MONEY_GROWTH, (float)std::max(m_stageIndex, 0));
+	float total = score * MONEY_PER_SCORE * stageRate * (1.f + GetStat(StatType::GoldRate)) + m_moneyCarry;
 	int whole = (int)total;
 	m_moneyCarry = total - whole;
 	AddMoney(whole);
