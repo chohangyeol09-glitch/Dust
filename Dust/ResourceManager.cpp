@@ -128,6 +128,8 @@ void ResourceManager::RegisterTextures()
 
 	LoadTexture(L"BroomStick", L"Texture\\broom_stick.bmp");
 	LoadTexture(L"BroomStick_m", L"Texture\\broom_stick_m.bmp");
+	LoadTexture(L"WetBroom", L"Texture\\WetBroom.bmp");
+	LoadTexture(L"WetBroom_m", L"Texture\\WetBroom_m.bmp");
 	LoadTexture(L"dustEffect", L"Texture\\dust_effect.bmp");
 	LoadTexture(L"dustEffect_m", L"Texture\\dust_effect_m.bmp");
 	LoadTexture(L"VacuumFx", L"Texture\\VaccumEffect.bmp");

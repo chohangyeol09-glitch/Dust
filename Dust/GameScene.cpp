@@ -379,7 +379,7 @@ void GameScene::CreateTools()
 
 	m_mop = AddObject<Mop>(Layer::Player);
 	m_mop->SetPos(Input::GetMousePos());
-	m_mop->SetSize({ 32,32 });
+	m_mop->SetSize({ 32.f, 48.f });
 	m_mop->SetActive(false);
 }
 
