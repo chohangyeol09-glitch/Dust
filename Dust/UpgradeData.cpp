@@ -20,17 +20,17 @@ const UpgradeNodeInfo UPGRADE_NODES[] =
 	/*11*/ { L"쓰레받기 속도", L"쓰레받기 이동 쿨다운 -8%", 3, 2, {7}, 150, 5, StatType::DustPanSpeed, -0.08f },
 
 	/*12*/ { L"로봇 속도 I", L"로봇 이동 속도 +4%", 4, -1, {8}, 150, 3, StatType::RobotSpeed, 0.04f },
-	/*13*/ { L"추가 점수", L"먼지당 점수 +1", 4, 0, {9}, 400, 3, StatType::BonusScore, 1.f },
+	/*13*/ { L"무기 획득", L"새 무기 해금", 4, 0, {9}, 700, 1, StatType::UnlockWeapon2, 1.f },
 	/*14*/ { L"청소기 힘 I", L"당기는 힘 +11%", 4, 1, {10}, 150, 3, StatType::VacuumPower, 0.111f },
 	/*15*/ { L"자석 쓰레받기", L"쓰레받기가 먼지를 끌어당김", 4, 2, {11}, 750, 1, StatType::MagnetDustPan, 1.f },
 
 	/*16*/ { L"로봇 속도 II", L"로봇 이동 속도 +4%", 5, -1, {12}, 400, 3, StatType::RobotSpeed, 0.04f },
-	/*17*/ { L"스킬 쿨다운 I", L"모든 스킬 쿨다운 -3%", 5, 0, {12, 13, 14}, 200, 4, StatType::SkillCooldown, -0.03f },
+	/*17*/ { L"추가 점수", L"먼지당 점수 +1", 5, 0, {13}, 400, 3, StatType::BonusScore, 1.f },
 	/*18*/ { L"빗자루 범위 II", L"빗자루 범위 +5%", 5, 1, {14}, 200, 5, StatType::BroomRadius, 0.05f },
 	/*19*/ { L"자석 범위 I", L"자석 범위 +10%", 5, 2, {15}, 200, 3, StatType::MagnetRadius, 0.10f },
 
 	/*20*/ { L"로봇 크기", L"로봇 크기 +4%", 6, -1, {16}, 300, 4, StatType::RobotSize, 0.04f },
-	/*21*/ { L"무기 획득", L"새 무기 해금", 6, 0, {17}, 2500, 1, StatType::UnlockWeapon2, 1.f },
+	/*21*/ { L"스킬 쿨다운 I", L"모든 스킬 쿨다운 -3%", 6, 0, {12, 14, 17}, 200, 4, StatType::SkillCooldown, -0.03f },
 	/*22*/ { L"빗자루 힘 II", L"미는 힘 +5%", 6, 1, {18}, 200, 5, StatType::BroomPower, 0.05f },
 	/*23*/ { L"라운드 시간 II", L"라운드 시간 +2초", 6, 2, {19}, 350, 4, StatType::RoundTime, 2.f },
 
