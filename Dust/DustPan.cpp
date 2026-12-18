@@ -80,7 +80,6 @@ void DustPan::OnCollisionStay(Collider* other)
 		if (!dust->IsLocked())
 		{
 			dust->Lock(this);
-			m_dusts.push_back(dust);
 		}
 	}
 	else
@@ -95,7 +94,6 @@ void DustPan::FixedUpdate(float dt)
 
 void DustPan::Render(HDC hdc)
 {
-	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, ::GetStockObject(LTGRAY_BRUSH));
 	Utils::DrawTexture(hdc, GET_SINGLE(ResourceManager)->GetTexture(L"DustPan_m"), GetPos(), GetSize());
 
 	float ratio = std::clamp(m_catchTimer / m_catchInterval, 0.f, 1.f);

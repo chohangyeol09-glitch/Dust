@@ -17,4 +17,3 @@ private:
     float m_life = 0.7f;
     Vec2 m_vel;
 };
-

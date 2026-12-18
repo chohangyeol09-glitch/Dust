@@ -98,7 +98,7 @@ void Core::MainRender()
 	GDISelector font(m_hBackDC, FontType::UI); // default font for all text
 
 
-	Vec2 shake = ScreenShake::GetOffset(fDT);
+	Vec2 shake = ScreenShake::GetOffset(Time::GetUnscaledDT());
 	::SetViewportOrgEx(m_hBackDC, (int)shake.x, (int)shake.y, nullptr);
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
 	::SetViewportOrgEx(m_hBackDC, 0, 0, nullptr);
