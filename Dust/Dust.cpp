@@ -11,7 +11,6 @@
 #include "DustPan.h"
 #include "SoundManager.h"
 #include "PopupText.h"
-#include "GDISelector.h"
 
 constexpr float AIR_DRAG = 3.f;
 constexpr float MAX_SPEED = 1000.f;
@@ -20,8 +19,6 @@ constexpr float TURN_TIME_MAX = 3.f;
 constexpr int SPLIT_COUNT = 2;
 constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::Normal;
-constexpr int GOLDEN_MONEY_RATE = 10;
-constexpr float GOLDEN_GLOW_SIZE = 8.f;
 
 Dust::Dust()
 {
@@ -47,8 +44,9 @@ Dust* Dust::Spawn(DustType type, Vec2 pos)
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 	Dust* dust = scene->AddObject<Dust>(Layer::Dust);
 	dust->SetPos(pos);
+	if (Random::Range(0.f, 1.f) < GET_SINGLE(GameManager)->GetStat(StatType::GoldenChance))
+		type = DustType::Golden;
 	dust->Setup(type);
-	dust->m_golden = Random::Range(0.f, 1.f) < GET_SINGLE(GameManager)->GetStat(StatType::GoldenChance);
 	return dust;
 }
 
@@ -111,10 +109,7 @@ void Dust::SetupAnimation()
 
 void Dust::Render(HDC hdc)
 {
-	if (!m_golden)
-		return;
-	GDISelector brush(hdc, BrushType::Yellow);
-	Utils::DrawEllipse(hdc, GetPos(), GetSize() + Vec2{ GOLDEN_GLOW_SIZE, GOLDEN_GLOW_SIZE });
+	//Utils::DrawEllipse(hdc, GetPos(), GetSize());
 }
 
 void Dust::RunSkill()
@@ -135,10 +130,7 @@ void Dust::Split()
 	Destroy();  
 	Vec2 pos = GetPos();
 	for (int i = 0; i < SPLIT_COUNT; ++i)
-	{
-		Dust* child = Spawn(SPLIT_CHILD, pos);
-		child->m_golden = m_golden;
-	}
+		Spawn(SPLIT_CHILD, pos);
 }
 
 void Dust::KeepInsidePan()
@@ -162,9 +154,9 @@ int Dust::Catch()
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
 	gm->AddScore(score);  
-	gm->EarnMoney(m_golden ? score * GOLDEN_MONEY_RATE : score);
-	if (m_golden)
-		PopupText::Spawn(GetPos() + Vec2{ 0.f, -16.f }, L"GOLD x10", RGB(255, 215, 0), 0.f, true);
+	gm->EarnMoney(score * m_info->moneyRate);
+	if (m_info->moneyRate > 1)
+		PopupText::Spawn(GetPos() + Vec2{ 0.f, -16.f }, L"GOLD x" + std::to_wstring(m_info->moneyRate), RGB(255, 215, 0), 0.f, true);
 	return score;
 }
 

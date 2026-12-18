@@ -10,7 +10,7 @@ void VacuumSkill::Update()
 	if (m_timer > 0.f)
 		m_timer -= fDT;
 
-	if (!m_unlocked)
+	if (!m_unlocked || Time::GetScale() <= 0.f)
 		return;
 
 	if (GET_KEYDOWN(Key::E) && m_timer <= 0.f)

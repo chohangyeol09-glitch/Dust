@@ -10,6 +10,7 @@ struct DustInfo
 	int frameCount;           
 	DustSkill skill = DustSkill::None;
 	float skillDelay = 0.f;
+	int moneyRate = 1;
 };
 
 struct DustSpawnInfo

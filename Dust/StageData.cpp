@@ -4,37 +4,37 @@
 const vector<StageInfo> STAGES =
 {
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 10}}, 5, 18.f},
-		{{{DustType::Normal, 15}}, 8, 20.f},
+		{{{DustType::Normal, 10}}, 5, 13.f},
+		{{{DustType::Normal, 15}}, 8, 16.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 12}, {DustType::Fast, 4}}, 9, 20.f},
-		{{{DustType::Normal, 12}, {DustType::Fast, 5}, {DustType::Heavy, 2}}, 14, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 4}}, 9, 18.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 5}, {DustType::Heavy, 2}}, 14, 23.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 28.f},
-		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 30.f},
-		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 30.f},
+		{{{DustType::Normal, 14}, {DustType::Fast, 4}, {DustType::Heavy, 2}}, 15, 25.f},
+		{{{DustType::Normal, 12}, {DustType::Heavy, 3}, {DustType::Split, 3}}, 20, 27.f},
+		{{{DustType::Normal, 12}, {DustType::Fast, 6}, {DustType::Heavy, 3}, {DustType::Split, 4}}, 26, 27.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 14}, {DustType::Fast, 6}, {DustType::Heavy, 3}}, 20, 29.f},
-		{{{DustType::Normal, 14}, {DustType::Heavy, 4}, {DustType::Split, 4}}, 25, 31.f},
-		{{{DustType::Normal, 14}, {DustType::Fast, 7}, {DustType::Heavy, 4}, {DustType::Split, 4}}, 31, 32.f},
+		{{{DustType::Normal, 14}, {DustType::Fast, 6}, {DustType::Heavy, 3}}, 20, 26.f},
+		{{{DustType::Normal, 14}, {DustType::Heavy, 4}, {DustType::Split, 4}}, 25, 28.f},
+		{{{DustType::Normal, 14}, {DustType::Fast, 7}, {DustType::Heavy, 4}, {DustType::Split, 4}}, 31, 29.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 16}, {DustType::Fast, 7}, {DustType::Heavy, 4}}, 26, 30.f},
-		{{{DustType::Normal, 15}, {DustType::Fast, 4}, {DustType::Heavy, 5}, {DustType::Split, 5}}, 33, 32.f},
-		{{{DustType::Normal, 15}, {DustType::Fast, 8}, {DustType::Heavy, 5}, {DustType::Split, 6}}, 38, 33.f},
+		{{{DustType::Normal, 16}, {DustType::Fast, 7}, {DustType::Heavy, 4}}, 26, 27.f},
+		{{{DustType::Normal, 15}, {DustType::Fast, 4}, {DustType::Heavy, 5}, {DustType::Split, 5}}, 33, 29.f},
+		{{{DustType::Normal, 15}, {DustType::Fast, 8}, {DustType::Heavy, 5}, {DustType::Split, 6}}, 38, 30.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 17}, {DustType::Fast, 9}, {DustType::Heavy, 5}}, 31, 31.f},
-		{{{DustType::Normal, 16}, {DustType::Fast, 5}, {DustType::Heavy, 6}, {DustType::Split, 6}}, 39, 33.f},
-		{{{DustType::Normal, 16}, {DustType::Fast, 10}, {DustType::Heavy, 6}, {DustType::Split, 7}}, 45, 34.f},
+		{{{DustType::Normal, 17}, {DustType::Fast, 9}, {DustType::Heavy, 5}}, 31, 28.f},
+		{{{DustType::Normal, 16}, {DustType::Fast, 5}, {DustType::Heavy, 6}, {DustType::Split, 6}}, 39, 30.f},
+		{{{DustType::Normal, 16}, {DustType::Fast, 10}, {DustType::Heavy, 6}, {DustType::Split, 7}}, 45, 31.f},
 	}},
 	{ L"BG_Floor_Wood",{
-		{{{DustType::Normal, 18}, {DustType::Fast, 10}, {DustType::Heavy, 6}}, 36, 32.f},
-		{{{DustType::Normal, 17}, {DustType::Fast, 6}, {DustType::Heavy, 7}, {DustType::Split, 7}}, 45, 34.f},
-		{{{DustType::Normal, 17}, {DustType::Fast, 12}, {DustType::Heavy, 8}, {DustType::Split, 8}}, 55, 35.f},
+		{{{DustType::Normal, 18}, {DustType::Fast, 10}, {DustType::Heavy, 6}}, 36, 29.f},
+		{{{DustType::Normal, 17}, {DustType::Fast, 6}, {DustType::Heavy, 7}, {DustType::Split, 7}}, 45, 31.f},
+		{{{DustType::Normal, 17}, {DustType::Fast, 12}, {DustType::Heavy, 8}, {DustType::Split, 8}}, 55, 32.f},
 	}}
 };
 

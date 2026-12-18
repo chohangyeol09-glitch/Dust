@@ -58,6 +58,7 @@ enum class DustType
 	Fast,
 	Heavy,
 	Split,
+	Golden,
 	END
 };
 

@@ -39,7 +39,6 @@ private:
 	float m_skillTimer = 0.f;
 	inline static vector<Dust*> s_all;
 
-	bool m_golden = false;
 	DustPan* m_pan = nullptr;
 	CircleCollider* m_collider = nullptr;
 };
