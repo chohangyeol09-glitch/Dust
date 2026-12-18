@@ -8,6 +8,7 @@
 #include "ResourceManager.h"
 #include "PopupText.h"
 #include "ScreenShake.h"
+#include "Rigidbody.h"
 
 // DustPan 이미지 기준 몸통 영역 비율
 constexpr float BODY_W_RATIO = 200.f / 320.f;//몸통 폭 / 이미지 폭
@@ -17,6 +18,9 @@ constexpr float BODY_OFFSET_Y_RATIO = (212.f - 160.f) / 320.f;// 몸통 중심(2
 constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
 constexpr float BONUS_MAX = 1.0f;//최대 보너스
 constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
+
+constexpr float MAGNET_BASE_RADIUS = 80.f;
+constexpr float MAGNET_POWER = 150.f;
 
 DustPan::DustPan()
 {
@@ -40,6 +44,29 @@ void DustPan::UpdateCollider()
 	m_collider->SetOffset({ 0.f, GetSize().y * BODY_OFFSET_Y_RATIO });
 }
 
+void DustPan::PullDust()
+{
+	Vec2 center = GetBodyCenter();
+	for (Dust* dust : Dust::GetAll())
+	{
+		if (dust->IsDead() || dust->IsLocked())
+			continue;
+
+		Vec2 toPan = center - dust->GetPos();
+		float dist = toPan.Length();
+		if (dist > m_magnetRadius || dist < 0.001f)
+			continue;
+
+		Rigidbody* rb = dust->GetComponent<Rigidbody>();
+		if (rb == nullptr)
+			continue;
+
+		float t = 1.f - dist / m_magnetRadius;
+		float power = MAGNET_POWER * (0.5f + 0.5f * t);
+		rb->AddForce(toPan / dist * power * rb->GetMass());
+	}
+}
+
 void DustPan::OnCollisionStay(Collider* other)
 {
 	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
@@ -59,12 +86,19 @@ void DustPan::OnCollisionStay(Collider* other)
 	else
 		return;
 }
+
+void DustPan::FixedUpdate(float dt)
+{
+	if (m_magnet)
+		PullDust();
+}
+
 void DustPan::Render(HDC hdc)
 {
 	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, ::GetStockObject(LTGRAY_BRUSH));
 	Utils::DrawTexture(hdc, GET_SINGLE(ResourceManager)->GetTexture(L"DustPan_m"), GetPos(), GetSize());
 
-	float ratio = std::clamp(m_timer / m_interval, 0.f, 1.f);
+	float ratio = std::clamp(m_catchTimer / m_catchInterval, 0.f, 1.f);
 
 	Vec2 barSize = { GetSize().x - 8.f, 6.f };
 	Vec2 barPos = GetPos() + Vec2{ 0.f, GetSize().y / 2.f + 8.f };
@@ -98,19 +132,32 @@ Vec2 DustPan::GetInside(Vec2 pos, float radius) const
 
 void DustPan::RefreshStats()
 {
-	float scale = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::DustPanSize);
+	GameManager* gm = GET_SINGLE(GameManager);
+	float scale = 1.f + gm->GetStat(StatType::DustPanSize);
 	SetSize(m_size * scale);
 	UpdateCollider();
+
+	m_magnet = gm->HasUpgrade(StatType::MagnetDustPan);
+	m_magnetRadius = MAGNET_BASE_RADIUS * (1.f + gm->GetStat(StatType::MagnetRadius));
 }
 
 void DustPan::Update()
 {
 	UpdateCollider();
+	m_catchTimer += fDT;
+	m_moveTimer += fDT;
 
-	m_timer += fDT;
-	if (m_timer >= m_interval)
+	if (m_moveTimer >= m_moveInterval)
 	{
-		m_timer = 0.f;
+		if (GET_KEYDOWN(Key::RBUTTON))
+		{
+			m_moveTimer = 0.f;
+			SetPos(Input::GetMousePos());
+		}
+	}
+	if (m_catchTimer >= m_catchInterval)
+	{
+		m_catchTimer = 0.f;
 		CatchAllDust();
 	}
 }

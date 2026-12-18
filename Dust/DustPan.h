@@ -11,6 +11,7 @@ class DustPan :
 public:
 	DustPan();
 	void OnCollisionStay(Collider* other) override;
+	void FixedUpdate(float dt) override;
 	void Render(HDC hdc) override;
 	Vec2 GetInside(Vec2 pos, float radius) const;
 
@@ -26,11 +27,19 @@ private:
 	Vec2 GetBodyCenter() const;
 	Vec2 GetBodySize() const;
 	void UpdateCollider();
+
+	void PullDust();
 private:
 	vector<Dust*> m_dusts;
 	BoxCollider* m_collider = nullptr;
 
 	Vec2 m_size = { 64.f,64.f };
-	float m_timer = 0.f;
-	float m_interval = 3.f;
+	float m_catchTimer = 0.f;
+	float m_catchInterval = 3.f;
+
+	float m_moveTimer = 0.f;
+	float m_moveInterval = 5.f;
+
+	bool m_magnet = false;
+	float m_magnetRadius = 0.f;
 };
