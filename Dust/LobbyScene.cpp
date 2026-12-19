@@ -8,9 +8,9 @@
 
 constexpr float MENU_BUTTON_W = 160.f;
 constexpr float MENU_BUTTON_H = 36.f;
-constexpr float MENU_BUTTON_GAP = 48.f;	// 공책 줄 간격(24) x 2
-constexpr float MENU_X = 386.f + MENU_BUTTON_W / 2.f;	// 오른쪽 종이의 빨간 줄(x 374) 바로 옆
-constexpr float MENU_TOP_Y = 88.f;	// 왼쪽 글씨 첫 줄과 같은 높이에서 시작
+constexpr float MENU_BUTTON_GAP = 48.f;
+constexpr float MENU_X = 386.f + MENU_BUTTON_W / 2.f;
+constexpr float MENU_TOP_Y = 88.f;
 
 void LobbyScene::Init()
 {
