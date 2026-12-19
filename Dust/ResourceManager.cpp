@@ -144,6 +144,7 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"HUD_Timer", L"Texture\\hud_timer.bmp");				// 26x28, 시계판 중심 (13,16) 반지름 9
 	LoadTexture(L"HUD_Timer_Over", L"Texture\\hud_timer_over.bmp");	// 같은 그림에서 시계판 종이만 투명 (눈금이 부채꼴 위에 오게)
 	LoadTexture(L"HUD_Quota", L"Texture\\hud_quota.bmp");				// 136x18, 바 안쪽 x 17~123, y 2~15
+	LoadTexture(L"Stain", L"Texture\\stain.bmp");						// 16x16, 흔적 크기 32로 2배
 	LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
 	LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
 	LoadTexture(L"BG_Upgrade", L"Texture\\bg_upgrade.bmp");

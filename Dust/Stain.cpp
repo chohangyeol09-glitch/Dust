@@ -4,7 +4,7 @@
 #include "SceneManager.h"
 #include "Scene.h"
 #include "GameManager.h"
-#include "GDISelector.h"
+#include "ResourceManager.h"
 #include "Dust.h"
 
 constexpr int STAIN_SCORE = 2;
@@ -67,6 +67,5 @@ void Stain::OnCollisionStay(Collider* other)
 }
 void Stain::Render(HDC hdc)
 {
-	GDISelector brush(hdc, BrushType::Gray);
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	Utils::DrawTexture(hdc, GET_SINGLE(ResourceManager)->GetTexture(L"Stain"), GetPos(), GetSize());
 }

@@ -22,7 +22,7 @@ constexpr float SPLIT_SPEED = 200.f;
 constexpr float SPLIT_OFFSET = 8.f;
 constexpr float FRAME_TIME = 0.1f;
 constexpr DustType SPLIT_CHILD = DustType::SplitSmall;
-constexpr float STAIN_SIZE = 24.f;
+constexpr float STAIN_SIZE = 32.f;	// stain.bmp 16x16 drawn at 2x
 constexpr float LOCKED_RADIUS = 10.f;
 
 // shadow: same shape as the current animation frame, drawn dark and see-through
