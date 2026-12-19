@@ -33,6 +33,10 @@ constexpr float BAR_H = 14.f;
 constexpr float TIME_BAR_Y = 14.f;
 constexpr float QUOTA_BAR_Y = 32.f;
 constexpr float TIME_WARN_RATIO = 0.3f;
+constexpr COLORREF TIMER_COLOR = RGB(241, 175, 90);
+constexpr COLORREF TIMER_WARN_COLOR = RGB(224, 86, 107);
+constexpr COLORREF QUOTA_FILL_COLOR = RGB(160, 220, 80);
+constexpr COLORREF QUOTA_SHADE_COLOR = RGB(111, 168, 58);
 constexpr int BASE_ABILITY_COUNT = 3;
 constexpr float ABILITY_GAP = 150.f;
 constexpr float ABILITY_TITLE_Y = 120.f;
@@ -48,6 +52,84 @@ constexpr float SLOT_KEY_H = 14.f;
 constexpr BYTE SLOT_ALPHA = 90;
 constexpr float TOOL_W = 32.f;
 constexpr float TOOL_H = 48.f;
+
+// 스톱워치: 그림 -> 남은 시간 부채꼴 -> 눈금/테두리 덮개 순서로 그려서 눈금이 부채꼴 위에 보이게 함
+static void DrawTimerHud(HDC hdc, float ratio, bool warn)
+{
+	ResourceManager* rm = GET_SINGLE(ResourceManager);
+	const Vec2 pos{ TIMER_X, HUD_MID_Y };
+	const Vec2 size{ TIMER_W, TIMER_H };
+	Utils::DrawTexture(hdc, rm->GetTexture(L"HUD_Timer"), pos, size);
+
+	ratio = std::clamp(ratio, 0.f, 1.f);
+	if (ratio > 0.f)
+	{
+		// 부채꼴을 그림 픽셀 한 칸씩 판정해서 칠함 (GDI Pie는 화면 픽셀 단위라 그림 칸과 안 맞음)
+		// 12시 = 0, 시계 방향으로 각도가 커짐. 남은 비율 각도보다 작은 칸만 칠함
+		const float limit = ratio * 2.f * PI;
+		const int s = (int)HUD_SCALE;
+		const int ox = (int)(pos.x - TIMER_W / 2.f);
+		const int oy = (int)(pos.y - TIMER_H / 2.f);
+
+		HGDIOBJ oldBrush = ::SelectObject(hdc, ::GetStockObject(DC_BRUSH));	// 스톡 브러시라 만들고 지울 필요 없음
+		COLORREF oldColor = ::SetDCBrushColor(hdc, warn ? TIMER_WARN_COLOR : TIMER_COLOR);
+		for (int y = 0; y < TIMER_ART_H; ++y)
+		{
+			int runStart = -1;	// 한 줄에서 이어지는 칸은 PatBlt 한 번으로
+			for (int x = 0; x <= TIMER_ART_W; ++x)
+			{
+				bool fill = false;
+				if (x < TIMER_ART_W)
+				{
+					float dx = x + 0.5f - TIMER_FACE_CX;
+					float dy = y + 0.5f - TIMER_FACE_CY;
+					if (dx * dx + dy * dy <= TIMER_FACE_R * TIMER_FACE_R)
+					{
+						float a = std::atan2(dx, -dy);	// 12시 0, 3시 PI/2
+						if (a < 0.f)
+							a += 2.f * PI;
+						fill = a < limit;
+					}
+				}
+				if (fill && runStart < 0)
+					runStart = x;
+				else if (!fill && runStart >= 0)
+				{
+					::PatBlt(hdc, ox + runStart * s, oy + y * s, (x - runStart) * s, s, PATCOPY);
+					runStart = -1;
+				}
+			}
+		}
+		::SetDCBrushColor(hdc, oldColor);
+		::SelectObject(hdc, oldBrush);
+	}
+
+	Utils::DrawTexture(hdc, rm->GetTexture(L"HUD_Timer_Over"), pos, size);
+}
+
+// 할당량 바: 그림 위에 바 안쪽만 연두색으로 채움 (그림 픽셀 단위로 늘어남)
+static void DrawQuotaHud(HDC hdc, float ratio)
+{
+	const Vec2 pos{ QUOTA_X, HUD_MID_Y };
+	Utils::DrawTexture(hdc, GET_SINGLE(ResourceManager)->GetTexture(L"HUD_Quota"), pos, { QUOTA_W, QUOTA_H });
+
+	ratio = std::clamp(ratio, 0.f, 1.f);
+	const int fillW = (int)std::round(QUOTA_FILL_COLS * ratio) * (int)HUD_SCALE;
+	if (fillW <= 0)
+		return;
+
+	const int left = (int)(pos.x - QUOTA_W / 2.f + QUOTA_FILL_X);
+	const int top = (int)(pos.y - QUOTA_H / 2.f + QUOTA_FILL_Y);
+	const int lightH = (int)(QUOTA_FILL_H - QUOTA_SHADE_H);
+
+	HGDIOBJ oldBrush = ::SelectObject(hdc, ::GetStockObject(DC_BRUSH));
+	COLORREF oldColor = ::SetDCBrushColor(hdc, QUOTA_FILL_COLOR);
+	::PatBlt(hdc, left, top, fillW, lightH, PATCOPY);
+	::SetDCBrushColor(hdc, QUOTA_SHADE_COLOR);
+	::PatBlt(hdc, left, top + lightH, fillW, (int)QUOTA_SHADE_H, PATCOPY);
+	::SetDCBrushColor(hdc, oldColor);
+	::SelectObject(hdc, oldBrush);
+}
 
 static void DrawSkillSlot(HDC hdc, Vec2 pos, const wstring& iconKey, const wstring& keyText, float ratio)
 {
@@ -128,18 +210,18 @@ void GameScene::OnRender(HDC hdc)
 	{
 		int seconds = std::max(0, (int)std::ceil(m_timeLeft));
 		float timeRatio = (m_timeMax > 0.f) ? m_timeLeft / m_timeMax : 0.f;
-		BrushType timeFill = (timeRatio <= TIME_WARN_RATIO) ? BrushType::Red : BrushType::Orange;
-		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, TIME_BAR_Y }, { BAR_W, BAR_H }, timeRatio, timeFill,
-			std::format(L"남은 시간 {}초", seconds));
+		DrawTimerHud(hdc, timeRatio, timeRatio <= TIME_WARN_RATIO);
+		Utils::DrawTextColorBox(hdc, { TIMER_X, HUD_TEXT_Y }, { 120.f, HUD_TEXT_H },
+			std::format(L"남은 시간 {}초", seconds), HUD_TEXT_COLOR);
 
 		int score = GET_SINGLE(GameManager)->GetRoundScore();
 		int target = GetTargetValue();
 		float quotaRatio = (target > 0) ? (float)score / target : 1.f;
-		BrushType quotaFill = (score >= target) ? BrushType::Green : BrushType::Yellow;
-		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, QUOTA_BAR_Y }, { BAR_W, BAR_H }, quotaRatio, quotaFill,
+		DrawQuotaHud(hdc, quotaRatio);
+		Utils::DrawTextColorBox(hdc, { QUOTA_TEXT_X, HUD_TEXT_Y }, { QUOTA_W, HUD_TEXT_H },
 			GET_SINGLE(GameManager)->IsEndless()
 			? std::format(L"{}라운드  {} / {}", GET_SINGLE(GameManager)->GetRoundIndex() + 1, score, target)
-			: std::format(L"{} / {}", score, target));
+			: std::format(L"{} / {}", score, target), HUD_TEXT_COLOR);
 
 		RenderSkillSlots(hdc);
 	}
