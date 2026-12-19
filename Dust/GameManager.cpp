@@ -6,7 +6,7 @@
 #include <cmath>
 
 const int MONEY_PER_SCORE = 7;
-const float UPGRADE_COST_GROWTH = 1.2f;
+const float UPGRADE_COST_GROWTH = 1.3f;
 constexpr float LIMIT_EPSILON = 0.001f;
 
 struct RunStatLimit

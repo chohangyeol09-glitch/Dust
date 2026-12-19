@@ -21,6 +21,7 @@ public:
 
 	void Setup(DustType type);
 	int Catch();
+	int GetBaseScore() const { return m_info->score; }
 
 	void Lock(DustPan* pan);
 	bool IsLocked() const { return m_pan != nullptr; }

@@ -168,6 +168,7 @@ void DustPan::CatchAllDust()
 {
 	int count = 0;
 	int total = 0;
+	int baseTotal = 0;
 
 	for (Dust* dust : Dust::GetAll())
 	{
@@ -177,6 +178,7 @@ void DustPan::CatchAllDust()
 		Vec2 pos = dust->GetPos();
 		int score = dust->Catch();
 		total += score;
+		baseTotal += dust->GetBaseScore();
 
 		PopupText::Spawn(pos, L"+" + std::to_wstring(score), RGB(255, 220, 80), count * POPUP_STAGGER);
 		++count;
@@ -190,7 +192,7 @@ void DustPan::CatchAllDust()
 	{
 		GameManager* gm = GET_SINGLE(GameManager);
 		gm->AddScore(bonus);
-		gm->EarnMoney(bonus);
+		gm->EarnMoney((int)(baseTotal * rate));
 		PopupText::Spawn(GetBodyCenter() + Vec2{ 0.f, -20.f },
 			L"BONUS +" + std::to_wstring(bonus), RGB(255, 90, 60),
 			count * POPUP_STAGGER + 0.1f, true);

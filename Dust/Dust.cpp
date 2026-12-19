@@ -180,7 +180,7 @@ int Dust::Catch()
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
 	gm->AddScore(score);  
-	gm->EarnMoney(score * m_info->moneyRate);
+	gm->EarnMoney(m_info->score * m_info->moneyRate);
 	if (m_info->moneyRate > 1)
 		PopupText::Spawn(GetPos() + Vec2{ 0.f, -16.f }, L"GOLD x" + std::to_wstring(m_info->moneyRate), RGB(255, 215, 0), 0.f, true);
 	return score;
