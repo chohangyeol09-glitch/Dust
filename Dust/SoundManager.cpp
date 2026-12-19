@@ -41,7 +41,9 @@ void SoundManager::RegisterSound()
     Load("pan_score_2", L"Sound\\dustpan_score_2.wav",    false, 2);
     Load("pan_score_3", L"Sound\\dustpan_score_3.wav",    false, 2);
     Load("pan_score_4", L"Sound\\dustpan_score_4.wav",    false, 2);
-    Load("round_clear", L"Sound\\round_clear.wav",        false, 1);
+    Load("pan_catch",   L"Sound\\dustpan_catch.wav",      false, 1);
+    Load("pan_catch_many", L"Sound\\dustpan_catch_many.wav", false, 1);
+    Load("round_clear", L"Sound\\round_clear_short.wav",  false, 1);
     Load("round_fail",  L"Sound\\round_fail.wav",         false, 1);
     Load("node_buy",    L"Sound\\node_upgrade.wav",       false, 2);
     Load("card_pick",   L"Sound\\card_upgrade.wav",       false, 1);
