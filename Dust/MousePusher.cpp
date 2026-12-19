@@ -74,8 +74,9 @@ void MousePusher::Update()
 		{
 			m_dustFxTimer = Random::Range(DUST_FX_INTERVAL_MIN, DUST_FX_INTERVAL_MAX);
 
-			Vec2 offset = Random::Direction() * Random::Range(0.f, DUST_FX_RADIUS);
-			float size = Random::Range(DUST_FX_SIZE_MIN, DUST_FX_SIZE_MAX);
+			float world = GET_SINGLE(GameManager)->GetWorldScale();
+			Vec2 offset = Random::Direction() * (Random::Range(0.f, DUST_FX_RADIUS) * world);
+			float size = world * Random::Range(DUST_FX_SIZE_MIN, DUST_FX_SIZE_MAX);
 			Effect::Spawn(EffectType::BroomEffect, GetPos() + offset, { size, size });
 		}
 	}
@@ -148,11 +149,12 @@ void MousePusher::RefreshStats()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 
-	float radius = 1.f + gm->GetStat(StatType::BroomRadius);
+	float world = gm->GetWorldScale();
+	float radius = world * (1.f + gm->GetStat(StatType::BroomRadius));
 	m_pushRadius = BASE_PUSH_RADIUS * radius;
 	m_dribbleRadius = BASE_DRIBBLE_RADIUS * radius;
 
-	m_pushPower = BASE_PUSH_POWER * (1.f + gm->GetStat(StatType::BroomPower));
+	m_pushPower = BASE_PUSH_POWER * world * (1.f + gm->GetStat(StatType::BroomPower));
 
 	float pull = 1.f + gm->GetStat(StatType::BroomPower) * PULL_UPGRADE_RATE;
 	m_pullPower = BASE_PULL_POWER * pull;
@@ -161,7 +163,7 @@ void MousePusher::RefreshStats()
 	float rate = std::max(1.f + gm->GetStat(StatType::SkillCooldown), 0.2f);
 	m_vacuumSkill->SetCooldown(BASE_VACUUM_COOLDOWN * rate);
 	m_vacuumSkill->SetUnlocked(gm->HasUpgrade(StatType::UnlockVacuum));
-	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * (1.f + gm->GetStat(StatType::VacuumRadius)));
+	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * world * (1.f + gm->GetStat(StatType::VacuumRadius)));
 	m_vacuumSkill->SetPower(BASE_VACUUM_POWER * (1.f + gm->GetStat(StatType::VacuumPower)));
 
 	SetMode(m_mode);

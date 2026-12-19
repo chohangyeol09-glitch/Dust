@@ -16,6 +16,9 @@ constexpr float DOOR_OFFSET_Y = 19.f;
 constexpr float STAGE_GAP = 110.f;
 constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 10.f;
 constexpr float SCROLL_LERP = 10.f;
+constexpr float ENDLESS_BUTTON_W = 240.f;
+constexpr float ENDLESS_BUTTON_H = 36.f;
+constexpr float ENDLESS_BUTTON_Y = WINDOW_HEIGHT - 40.f;
 
 void StageSelectScene::Init()
 {
@@ -67,7 +70,20 @@ void StageSelectScene::Init()
 	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { MoveFocus(1); });
 
-	for (Button* arrow : { m_leftBtn, m_rightBtn })
+	wstring endlessText = std::format(L"무한 모드 (스테이지 {} 클리어)", StageData::GetStageCount());
+	if (gm->IsEndlessUnlocked())
+		endlessText = (gm->GetEndlessBest() > 0)
+			? std::format(L"무한 모드 (최고 {}라운드)", gm->GetEndlessBest()) : L"무한 모드";
+	Button* endlessBtn = Button::Create(this, endlessText, { WINDOW_WIDTH / 2.f, ENDLESS_BUTTON_Y },
+		{ ENDLESS_BUTTON_W, ENDLESS_BUTTON_H },
+		[]()
+		{
+			GET_SINGLE(GameManager)->StartRun(GameManager::ENDLESS_STAGE_INDEX);
+			GET_SINGLE(SceneManager)->LoadScene(L"Game");
+		});
+	endlessBtn->SetEnabled(gm->IsEndlessUnlocked());
+
+	for (Button* arrow : { m_leftBtn, m_rightBtn, endlessBtn })
 	{
 		arrow->SetTexture(L"Btn_White", L"Btn_White_Hover", L"Btn_White_Pressed");
 		arrow->SetDisabledTexture(L"Btn_Gray");

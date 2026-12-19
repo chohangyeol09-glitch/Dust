@@ -28,6 +28,7 @@ private:
 	void RollAbilities();
 
 	void CreateTools();
+	void RefreshTools();
 	void UpdateRobotSkill();
 	bool CanUseRobot() const;
 	int GetTargetValue() const;

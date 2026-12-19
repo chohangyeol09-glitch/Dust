@@ -7,11 +7,58 @@
 
 const int MONEY_PER_SCORE = 7;
 const float UPGRADE_COST_GROWTH = 1.2f;
+constexpr float LIMIT_EPSILON = 0.001f;
+
+struct RunStatLimit
+{
+	StatType stat;
+	float min;
+	float max;
+};
+
+constexpr RunStatLimit RUN_STAT_LIMITS[] =
+{
+	{ StatType::QuotaRate,     -0.45f, 0.f },
+	{ StatType::GoldenChance,   0.f,   0.30f },
+	{ StatType::RoundTime,    -20.f,  20.f },
+	{ StatType::BonusScore,     0.f,   3.f },
+	{ StatType::SkillCooldown, -0.6f,  0.f },
+	{ StatType::DustPanSpeed,  -0.6f,  0.f },
+	{ StatType::DustSpeed,     -0.6f,  0.f },
+	{ StatType::DustMass,      -0.6f,  0.f },
+};
+
+static const RunStatLimit* FindLimit(StatType stat)
+{
+	for (const RunStatLimit& limit : RUN_STAT_LIMITS)
+		if (limit.stat == stat)
+			return &limit;
+	return nullptr;
+}
 
 void GameManager::StartRun(int stageIndex)
 {
 	ResetRun();
 	m_stageIndex = stageIndex;
+	if (IsEndless())
+		m_endlessRound = StageData::MakeEndlessRound(m_roundIndex);
+}
+
+void GameManager::NextRound()
+{
+	++m_roundIndex;
+	if (IsEndless())
+		m_endlessRound = StageData::MakeEndlessRound(m_roundIndex);
+}
+
+bool GameManager::IsEndlessUnlocked() const
+{
+	return IsStageCleared(StageData::GetStageCount() - 1);
+}
+
+float GameManager::GetWorldScale() const
+{
+	return IsEndless() ? StageData::GetEndlessScale(m_roundIndex) : 1.f;
 }
 
 void GameManager::ResetRun()
@@ -32,11 +79,15 @@ int GameManager::GetRoundCount() const
 
 const StageInfo* GameManager::GetCurrentStage() const
 {
+	if (IsEndless())
+		return StageData::GetEndlessStage();
 	return StageData::GetStage(m_stageIndex);
 }
 
 const RoundInfo* GameManager::GetCurrentRoundInfo() const
 {
+	if (IsEndless())
+		return &m_endlessRound;
 	const StageInfo* stage = GetCurrentStage();
 	if (stage == nullptr || m_roundIndex < 0 || m_roundIndex >= (int)stage->rounds.size())
 		return nullptr;
@@ -45,6 +96,8 @@ const RoundInfo* GameManager::GetCurrentRoundInfo() const
 
 bool GameManager::IsLastRound() const
 {
+	if (IsEndless())
+		return false;
 	return m_roundIndex >= GetRoundCount() - 1;
 }
 
@@ -129,7 +182,30 @@ void GameManager::AddAbility(int abilityId)
 {
 	m_abilities.push_back(abilityId);
 	const AbilityInfo& info = AbilityData::GetInfo(abilityId);
-	m_runStats[(int)info.stat] += info.value;
+	AddRunStat(info.stat, info.value);
 	if (info.stat2 != StatType::END)
-		m_runStats[(int)info.stat2] += info.value2;
+		AddRunStat(info.stat2, info.value2);
+}
+
+void GameManager::AddRunStat(StatType stat, float value)
+{
+	float& current = m_runStats[(int)stat];
+	current += value;
+	if (const RunStatLimit* limit = FindLimit(stat))
+		current = std::clamp(current, limit->min, limit->max);
+}
+
+bool GameManager::IsAbilityMaxed(int abilityId) const
+{
+	auto isMaxed = [this](StatType stat, float value)
+		{
+			const RunStatLimit* limit = FindLimit(stat);
+			if (limit == nullptr)
+				return false;
+			float current = m_runStats[(int)stat];
+			return value > 0.f ? current >= limit->max - LIMIT_EPSILON : current <= limit->min + LIMIT_EPSILON;
+		};
+	const AbilityInfo& info = AbilityData::GetInfo(abilityId);
+	return isMaxed(info.stat, info.value)
+		|| (info.stat2 != StatType::END && isMaxed(info.stat2, info.value2));
 }

@@ -60,6 +60,7 @@ enum class DustType
 	Split,
 	Stain,
 	Golden,
+	SplitSmall,
 	END
 };
 

@@ -63,7 +63,7 @@ void DustPan::PullDust()
 			continue;
 
 		float t = 1.f - dist / m_magnetRadius;
-		float power = MAGNET_POWER * (0.5f + 0.5f * t);
+		float power = MAGNET_POWER * GET_SINGLE(GameManager)->GetWorldScale() * (0.5f + 0.5f * t);
 		rb->AddForce(toPan / dist * power * rb->GetMass());
 	}
 }
@@ -133,13 +133,14 @@ void DustPan::RefreshStats()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 	float scale = 1.f + gm->GetStat(StatType::DustPanSize);
-	SetSize(m_size * scale);
+	float world = gm->GetWorldScale();
+	SetSize(m_size * (scale * world));
 	UpdateCollider();
 
 	m_moveInterval = BASE_MOVE_INTERVAL * std::max(1.f + gm->GetStat(StatType::DustPanSpeed), 0.2f);
 
 	m_magnet = gm->HasUpgrade(StatType::MagnetDustPan);
-	m_magnetRadius = MAGNET_BASE_RADIUS * (1.f + gm->GetStat(StatType::MagnetRadius));
+	m_magnetRadius = MAGNET_BASE_RADIUS * world * (1.f + gm->GetStat(StatType::MagnetRadius));
 }
 
 void DustPan::Update()

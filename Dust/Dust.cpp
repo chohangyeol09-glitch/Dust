@@ -21,8 +21,9 @@ constexpr int SPLIT_COUNT = 2;
 constexpr float SPLIT_SPEED = 200.f;
 constexpr float SPLIT_OFFSET = 8.f;
 constexpr float FRAME_TIME = 0.1f;
-constexpr DustType SPLIT_CHILD = DustType::Normal;
+constexpr DustType SPLIT_CHILD = DustType::SplitSmall;
 constexpr float STAIN_SIZE = 24.f;
+constexpr float LOCKED_RADIUS = 10.f;
 
 Dust::Dust()
 {
@@ -63,9 +64,10 @@ int Dust::GetAliveCount()
 void Dust::Setup(DustType type)
 {
 	m_info = &DustData::GetInfo(type);
-	SetSize({ m_info->size, m_info->size });
 	GameManager* gm = GET_SINGLE(GameManager);
-	m_speed = m_info->speed * std::max(1.f + gm->GetStat(StatType::DustSpeed), 0.2f);
+	m_scale = gm->GetWorldScale();
+	SetSize(Vec2{ m_info->size, m_info->size } * m_scale);
+	m_speed = m_info->speed * m_scale * std::max(1.f + gm->GetStat(StatType::DustSpeed), 0.2f);
 	m_rigidbody->SetMass(m_info->mass * std::max(1.f + gm->GetStat(StatType::DustMass), 0.2f));
 	m_skillTimer = m_info->skillDelay;
 	SetupAnimation();
@@ -145,8 +147,8 @@ void Dust::Split()
 	for (int i = 0; i < SPLIT_COUNT; ++i)
 	{
 		Vec2 dir = Vec2::FromAngle(angle + 2.f * PI * i / SPLIT_COUNT);
-		Dust* child = Spawn(SPLIT_CHILD, pos + dir * SPLIT_OFFSET);
-		child->m_rigidbody->SetVelocity(dir * SPLIT_SPEED);
+		Dust* child = Spawn(SPLIT_CHILD, pos + dir * (SPLIT_OFFSET * m_scale));
+		child->m_rigidbody->SetVelocity(dir * (SPLIT_SPEED * m_scale));
 	}
 }
 
@@ -154,7 +156,7 @@ void Dust::LeaveStain()
 {
 	if (IsLocked())
 		return;
-	Stain::Spawn(GetPos(), STAIN_SIZE);
+	Stain::Spawn(GetPos(), STAIN_SIZE * m_scale);
 }
 
 void Dust::KeepInsidePan()
@@ -188,7 +190,7 @@ void Dust::Lock(DustPan* pan)
 {
 	m_pan = pan;
 	m_rigidbody->SetVelocity({ 0,0 });
-	m_collider->SetRadius(10.f);
+	m_collider->SetRadius(LOCKED_RADIUS * m_scale);
 	SetLayer(Layer::Default);
 	KeepInsidePan();
 }

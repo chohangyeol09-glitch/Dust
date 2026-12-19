@@ -1,5 +1,20 @@
 #include "pch.h"
 #include "StageData.h"
+#include "DustData.h"
+
+constexpr int ENDLESS_BASE_COUNT = 30;
+constexpr int ENDLESS_COUNT_STEP = 8;
+constexpr int ENDLESS_MAX_COUNT = 250;
+constexpr float ENDLESS_SCALE_STEP = 0.03f;
+constexpr float ENDLESS_MIN_SCALE = 0.6f;
+constexpr float ENDLESS_TIME = 40.f;
+constexpr float ENDLESS_QUOTA_BASE = 0.8f;
+constexpr float ENDLESS_QUOTA_STEP = 0.04f;
+constexpr float ENDLESS_QUOTA_ACCEL = 0.002f;
+constexpr int ENDLESS_SPLIT_ROUND = 2;
+constexpr int ENDLESS_STAIN_ROUND = 4;
+
+const StageInfo ENDLESS_STAGE = { L"BG_Floor_Wood", {}, 1.f };
 
 const vector<StageInfo> STAGES =
 {
@@ -63,4 +78,38 @@ const StageInfo* StageData::GetStage(int stageIndex)
 	if (stageIndex < 0 || stageIndex >= GetStageCount())
 		return nullptr;
 	return &STAGES[stageIndex];
+}
+
+const StageInfo* StageData::GetEndlessStage()
+{
+	return &ENDLESS_STAGE;
+}
+
+float StageData::GetEndlessScale(int roundIndex)
+{
+	return std::max(1.f - ENDLESS_SCALE_STEP * roundIndex, ENDLESS_MIN_SCALE);
+}
+
+RoundInfo StageData::MakeEndlessRound(int roundIndex)
+{
+	const float r = (float)roundIndex;
+	const int total = std::min(ENDLESS_BASE_COUNT + ENDLESS_COUNT_STEP * roundIndex, ENDLESS_MAX_COUNT);
+
+	int fast = (int)(total * std::min(0.15f + 0.005f * r, 0.25f));
+	int heavy = (int)(total * std::min(0.05f + 0.005f * r, 0.15f));
+	int split = (roundIndex >= ENDLESS_SPLIT_ROUND) ? (int)(total * std::min(0.05f + 0.007f * r, 0.20f)) : 0;
+	int stain = (roundIndex >= ENDLESS_STAIN_ROUND) ? (int)(total * std::min(0.02f + 0.002f * r, 0.06f)) : 0;
+	int normal = total - fast - heavy - split - stain;
+
+	RoundInfo round;
+	round.spawns = { {DustType::Normal, normal}, {DustType::Fast, fast}, {DustType::Heavy, heavy},
+		{DustType::Split, split}, {DustType::Stain, stain} };
+	round.timeLimit = ENDLESS_TIME;
+
+	int scoreSum = 0;
+	for (const DustSpawnInfo& spawn : round.spawns)
+		scoreSum += DustData::GetInfo(spawn.type).score * spawn.count;
+	float quotaRate = ENDLESS_QUOTA_BASE + ENDLESS_QUOTA_STEP * r + ENDLESS_QUOTA_ACCEL * r * r;
+	round.targetValue = (int)(scoreSum * quotaRate);
+	return round;
 }
