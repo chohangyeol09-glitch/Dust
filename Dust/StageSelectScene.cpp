@@ -9,6 +9,8 @@
 #include "Sprite.h"
 
 constexpr float SIDE_MARGIN = 48.f;
+constexpr float ARROW_X = 52.f;		// 화살표 버튼: 종이(x 28~) 안쪽
+constexpr float ARROW_W = 28.f;		// 강화 씬 화살표(36 - 8)와 같은 넓이
 constexpr float STAGE_BUTTON_SIZE = 40.f;
 constexpr float DOOR_W = 64.f;
 constexpr float DOOR_H = 96.f;
@@ -64,10 +66,10 @@ void StageSelectScene::Init()
 	m_focus = lastUnlocked;
 	m_viewX = m_targetX = FocusToViewX(m_focus);
 
-	Button::CreateBack(this, L"Lobby");
-	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
+	Button::CreateBack(this, L"Lobby")->SetPos({ 66.f, 46.f });	// 종이 안 왼쪽 위
+	m_leftBtn = Button::Create(this, L"<", { ARROW_X, STAGE_BUTTON_Y }, { ARROW_W, 48.f },
 		[this]() { MoveFocus(-1); });
-	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, STAGE_BUTTON_Y }, { SIDE_MARGIN - 8.f, 48.f },
+	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - ARROW_X, STAGE_BUTTON_Y }, { ARROW_W, 48.f },
 		[this]() { MoveFocus(1); });
 
 	wstring endlessText = std::format(L"무한 모드 (스테이지 {} 클리어)", StageData::GetStageCount());
@@ -136,7 +138,7 @@ void StageSelectScene::OnRender(HDC hdc)
 	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, 60.f }, { (float)WINDOW_WIDTH, 30.f },
 		L"스테이지 선택");
 
-	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 90.f, 20.f }, { 160.f, 24.f },
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 120.f, 46.f }, { 160.f, 24.f },	// 종이 안 오른쪽 위 (뒤로 버튼과 같은 높이)
 		std::format(L"돈: {}G", GET_SINGLE(GameManager)->GetMoney()),
 		RGB(0, 0, 0), DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 }

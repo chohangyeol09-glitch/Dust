@@ -137,7 +137,7 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"DustPan", L"Texture\\DustPan.bmp");
 	LoadTexture(L"DustPan_m", L"Texture\\DustPan_m.bmp");
 
-	//LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
+	LoadTexture(L"BG_Title", L"Texture\\bg_title.bmp");
 	LoadTexture(L"BG_Lobby", L"Texture\\bg_lobby.bmp");
 	LoadTexture(L"BG_StageSelect", L"Texture\\bg_stage_select.bmp");
 	LoadTexture(L"BG_Upgrade", L"Texture\\bg_upgrade.bmp");

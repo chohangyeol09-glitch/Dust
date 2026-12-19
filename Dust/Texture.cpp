@@ -6,6 +6,8 @@ Texture::~Texture()
 {
 	::DeleteDC(m_hFlipDC);       // 거울 판도 붓 → 종이 순서로
 	::DeleteObject(m_hFlipBit);
+	::DeleteDC(m_hShadowDC);
+	::DeleteObject(m_hShadowBit);
 	::DeleteObject(m_hMaskBit);
 	::DeleteDC(m_hDC);
 	::DeleteObject(m_hBit);
@@ -24,6 +26,7 @@ void Texture::Load(const wstring& filePath)
 	::GetObject(m_hBit, sizeof(BITMAP), &m_bitInfo);
 	CreateMask();
 	CreateFlipped();
+	CreateShadowMask();
 }
 
 void Texture::CreateMask()
@@ -40,6 +43,21 @@ void Texture::CreateMask()
 		
 	::SelectObject(maskDC, oldMask);
 	::DeleteDC(maskDC);
+}
+
+void Texture::CreateShadowMask()
+{
+	int w = GetWidth();
+	int h = GetHeight();
+	m_hShadowBit = ::CreateBitmap(w, h, 1, 1, nullptr);
+	m_hShadowDC = ::CreateCompatibleDC(m_hDC);
+	::SelectObject(m_hShadowDC, m_hShadowBit);
+
+	// color -> mono copy: pixels equal to the source bk color (magenta) become white(1),
+	// everything else (the sprite) becomes black(0).
+	COLORREF oldBk = ::SetBkColor(m_hDC, RGB(255, 0, 255));
+	::BitBlt(m_hShadowDC, 0, 0, w, h, m_hDC, 0, 0, SRCCOPY);
+	::SetBkColor(m_hDC, oldBk);
 }
 
 void Texture::CreateFlipped()

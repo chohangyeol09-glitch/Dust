@@ -30,7 +30,7 @@ void LobbyScene::Init()
 		button->SetTextColor(RGB(50, 50, 60));
 	}
 
-	Button::CreateBack(this, L"Title");
+	Button::CreateBack(this, L"Title")->SetPos({ 66.f, 46.f });	// 종이 안 왼쪽 위
 }
 
 void LobbyScene::OnUpdate()
@@ -41,7 +41,7 @@ void LobbyScene::OnUpdate()
 
 void LobbyScene::OnRender(HDC hdc)
 {
-	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 90.f, 20.f }, { 160.f, 24.f },
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH - 120.f, 46.f }, { 160.f, 24.f },	// 종이 안 오른쪽 위 (뒤로 버튼과 같은 높이)
 		std::format(L"돈: {}G", GET_SINGLE(GameManager)->GetMoney()),
 		RGB(0, 0, 0), DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 }
