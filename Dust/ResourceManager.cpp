@@ -8,7 +8,9 @@ bool ResourceManager::Init()
 	wchar_t pathBuf[MAX_PATH] = {};
 	GetModuleFileName(nullptr, pathBuf, MAX_PATH);
 	fs::path parentPath = fs::path(pathBuf).parent_path();
-	m_resPath = parentPath.parent_path() / L"build" / L"Resource";
+	m_resPath = parentPath / L"Resource";
+	if (!fs::exists(m_resPath))
+		m_resPath = parentPath.parent_path() / L"build" / L"Resource";
 	if (!fs::exists(m_resPath))
 		return false;
 	RegisterTextures();
