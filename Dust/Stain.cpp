@@ -5,6 +5,7 @@
 #include "Scene.h"
 #include "GameManager.h"
 #include "GDISelector.h"
+#include "Dust.h"
 
 constexpr int STAIN_SCORE = 2;
 
@@ -16,6 +17,8 @@ Stain::Stain()
 
 Stain::~Stain()
 {
+	if (m_trapped != nullptr)
+		m_trapped->Release();
 	std::erase(s_all, this);
 }
 
@@ -43,8 +46,24 @@ void Stain::Wipe()
 	if (IsDead())
 		return;
 
+	if (m_trapped != nullptr)
+	{
+		m_trapped->Release();
+		m_trapped = nullptr;
+	}
+
 	Destroy();
 	GET_SINGLE(GameManager)->AddScore(STAIN_SCORE);
+}
+void Stain::OnCollisionStay(Collider* other)
+{
+	if (IsDead() || m_trapped != nullptr)
+		return;
+	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
+	if (dust == nullptr || !dust->CanBeTrapped())
+		return;
+	m_trapped = dust;
+	dust->Trap(this);
 }
 void Stain::Render(HDC hdc)
 {

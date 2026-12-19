@@ -205,6 +205,7 @@ void GameScene::Init()
 	cm->SetLayerCollision(Layer::Skill, Layer::Dust, true);
 	cm->SetLayerCollision(Layer::Skill, Layer::Wall, true);
 	cm->SetLayerCollision(Layer::Stain, Layer::Player, true);
+	cm->SetLayerCollision(Layer::Stain, Layer::Dust, true);	// 흔적에 먼지가 갇힘
 
 	Wall::CreateScreenWalls(this);
 	CreateAbilityButtons();

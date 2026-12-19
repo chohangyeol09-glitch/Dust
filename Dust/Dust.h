@@ -4,6 +4,7 @@ class Rigidbody;
 class Animator;
 class DustPan;
 class CircleCollider;
+class Stain;
 
 class Dust : public Object
 {
@@ -25,6 +26,11 @@ public:
 
 	void Lock(DustPan* pan);
 	bool IsLocked() const { return m_pan != nullptr; }
+
+	void Trap(Stain* stain);
+	void Release();
+	bool IsTrapped() const { return m_stain != nullptr; }
+	bool CanBeTrapped() const;
 private:
 	void ChangeDirection();
 	void SetupAnimation();
@@ -45,4 +51,5 @@ private:
 
 	DustPan* m_pan = nullptr;
 	CircleCollider* m_collider = nullptr;
+	Stain* m_stain = nullptr;
 };

@@ -52,7 +52,7 @@ void DustPan::PullDust()
 	Vec2 center = GetBodyCenter();
 	for (Dust* dust : Dust::GetAll())
 	{
-		if (dust->IsDead() || dust->IsLocked())
+		if (dust->IsDead() || dust->IsLocked() || dust->IsTrapped())
 			continue;
 
 		Vec2 toPan = center - dust->GetPos();
@@ -80,7 +80,7 @@ void DustPan::OnCollisionStay(Collider* other)
 	Vec2 half = GetBodySize() / 2;
 	if (std::abs(diff.x) < half.x && std::abs(diff.y) < half.y)
 	{
-		if (!dust->IsLocked())
+		if (!dust->IsLocked() && !dust->IsTrapped())
 		{
 			dust->Lock(this);
 		}

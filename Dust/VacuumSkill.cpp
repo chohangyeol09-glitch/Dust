@@ -28,7 +28,7 @@ void VacuumSkill::Activate()
 
 	for (Dust* dust : Dust::GetAll())
 	{
-		if (dust->IsDead() || dust->IsLocked())
+		if (dust->IsDead() || dust->IsLocked() || dust->IsTrapped())
 			continue;
 
 		Vec2 toCenter = center - dust->GetPos();

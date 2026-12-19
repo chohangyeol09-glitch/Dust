@@ -82,6 +82,8 @@ void RobotVacuum::OnCollisionEnter(Collider* other)
 	}
 	if (Dust* dust = dynamic_cast<Dust*>(owner))
 	{
+		if (dust->IsTrapped())	// 흔적에 갇힌 먼지는 물걸레로 닦아야 잡을 수 있음
+			return;
 		int score = dust->Catch();
 		if (score > 0)
 			PopupText::Spawn(dust->GetPos(), L"+" + std::to_wstring(score), RGB(255, 220, 80));

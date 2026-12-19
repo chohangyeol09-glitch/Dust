@@ -1,5 +1,7 @@
 #pragma once
 #include "Object.h"
+class Dust;
+
 class Stain :
     public Object
 {
@@ -12,7 +14,11 @@ public:
     static int GetAliveCount();
     static const vector<Stain*>& GetAll() { return s_all; }
     void Wipe();
+
+    void OnCollisionStay(Collider* other) override;
+    void OnTrappedDustGone() { m_trapped = nullptr; }
 private:
     inline static vector<Stain*> s_all;
+    Dust* m_trapped = nullptr;
 };
 

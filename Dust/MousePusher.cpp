@@ -107,7 +107,7 @@ void MousePusher::OnCollisionStay(Collider* other)
 		return;
 
 	Dust* dust = dynamic_cast<Dust*>(other->GetOwner());
-	if (dust == nullptr || dust->IsLocked())
+	if (dust == nullptr || dust->IsLocked() || dust->IsTrapped())
 		return;
 
 	Rigidbody* rb = dust->GetComponent<Rigidbody>();

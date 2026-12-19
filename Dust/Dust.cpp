@@ -46,6 +46,8 @@ Dust::Dust()
 
 Dust::~Dust()
 {
+	if (m_stain != nullptr)
+		m_stain->OnTrappedDustGone();
 	std::erase(s_all, this);
 }
 
@@ -81,6 +83,8 @@ void Dust::Setup(DustType type)
 
 void Dust::Update()
 {
+	if (IsTrapped())
+		return;
 	m_turnTimer -= fDT;
 	if (m_turnTimer <= 0.f)
 		ChangeDirection();
@@ -98,6 +102,13 @@ void Dust::Update()
 
 void Dust::FixedUpdate(float dt)
 {
+	if (IsTrapped())
+	{
+		SetPos(m_stain->GetPos());
+		m_rigidbody->SetVelocity({ 0.f,0.f });
+		return;
+	}
+
 	float force = m_speed * m_rigidbody->GetMass() * AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 
@@ -208,6 +219,25 @@ void Dust::Lock(DustPan* pan)
 	m_collider->SetRadius(LOCKED_RADIUS * m_scale);
 	SetLayer(Layer::Default);
 	KeepInsidePan();
+}
+
+void Dust::Trap(Stain* stain)
+{
+	m_stain = stain;
+	SetPos(stain->GetPos());
+	m_rigidbody->SetVelocity({ 0.f, 0.f });
+}
+
+void Dust::Release()
+{
+	m_stain = nullptr;
+	ChangeDirection();
+}
+
+bool Dust::CanBeTrapped() const
+{
+	return !IsDead() && !IsLocked() && !IsTrapped()
+		&& m_info->skill != DustSkill::LeaveStain;
 }
 
 void Dust::ChangeDirection()
