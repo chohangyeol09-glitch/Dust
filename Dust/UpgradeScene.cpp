@@ -12,15 +12,15 @@
 
 constexpr COLORREF PANEL_TEXT = RGB(246, 232, 200);
 constexpr COLORREF PANEL_TEXT_SUB = RGB(232, 201, 138);
-constexpr float TOP_BAR_H = 32.f;
-constexpr float BOTTOM_BAR_H = 56.f;
+constexpr float TOP_BAR_H = 36.f;		// 배경 남색 띠 높이에 맞춤
+constexpr float BOTTOM_BAR_H = 36.f;
+constexpr float ARROW_X = 30.f;			// 화살표 버튼: 종이 안쪽
 constexpr float SIDE_MARGIN = 36.f;
 constexpr float NODE_W = 104.f;
 constexpr float NODE_H = 44.f;
 constexpr float COL_GAP = 130.f;
 constexpr float ROW_GAP = 56.f;
 constexpr float FIRST_COL_X = SIDE_MARGIN + 20.f + NODE_W / 2.f;
-constexpr float ROW0_Y = 140.f;
 constexpr float CONTENT_PAD = 20.f;
 constexpr float PAGE_RATIO = 0.65f; 
 constexpr float SCROLL_LERP = 10.f;
@@ -36,11 +36,22 @@ void UpgradeScene::Init()
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Upgrade");
 	AddObject<UpgradeLink>(Layer::BackGround)->SetScene(this);
 
+	// 맨 위 행과 맨 아래 행의 가운데가 종이 세로 중심에 오도록 0행 높이를 계산
+	int minRow = UpgradeData::GetInfo(0).row;
+	int maxRow = minRow;
+	for (int i = 1; i < UpgradeData::GetCount(); ++i)
+	{
+		minRow = std::min(minRow, UpgradeData::GetInfo(i).row);
+		maxRow = std::max(maxRow, UpgradeData::GetInfo(i).row);
+	}
+	float contentMidY = TOP_BAR_H + (WINDOW_HEIGHT - TOP_BAR_H - BOTTOM_BAR_H) / 2.f;
+	float row0Y = contentMidY - (minRow + maxRow) * ROW_GAP / 2.f;
+
 	int maxColumn = 0;
 	for (int i = 0; i < UpgradeData::GetCount(); ++i)
 	{
 		const UpgradeNodeInfo& info = UpgradeData::GetInfo(i);
-		Vec2 world{ FIRST_COL_X + info.column * COL_GAP, ROW0_Y + info.row * ROW_GAP };
+		Vec2 world{ FIRST_COL_X + info.column * COL_GAP, row0Y + info.row * ROW_GAP };
 		UpgradeNode* node = AddObject<UpgradeNode>(Layer::Default);
 		node->SetSize({ NODE_W, NODE_H });
 		node->Init(this, i, world);
@@ -53,15 +64,10 @@ void UpgradeScene::Init()
 
 	float midH = WINDOW_HEIGHT - TOP_BAR_H - BOTTOM_BAR_H;
 	float midY = TOP_BAR_H + midH / 2.f;
-	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, TOP_BAR_H / 2.f }, { (float)WINDOW_WIDTH, TOP_BAR_H })->SetTexture(L"UI_Wood");
-	UIPanel::Create(this, { WINDOW_WIDTH / 2.f, WINDOW_HEIGHT - BOTTOM_BAR_H / 2.f }, { (float)WINDOW_WIDTH, BOTTOM_BAR_H })->SetTexture(L"UI_Wood");
-	UIPanel::Create(this, { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH })->SetTexture(L"UI_Wood");
-	UIPanel::Create(this, { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN, midH })->SetTexture(L"UI_Wood");
-	
-	Button::CreateBack(this, L"Lobby", TOP_BAR_H / 2.f);
-	m_leftBtn = Button::Create(this, L"<", { SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
+	Button::CreateBack(this, L"Lobby", 13.f);	// 띠의 노란 바느질 선(y 28~31) 위
+	m_leftBtn = Button::Create(this, L"<", { ARROW_X, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(-WINDOW_WIDTH * PAGE_RATIO); });
-	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - SIDE_MARGIN / 2.f, midY }, { SIDE_MARGIN - 8.f, 48.f },
+	m_rightBtn = Button::Create(this, L">", { WINDOW_WIDTH - ARROW_X, midY }, { SIDE_MARGIN - 8.f, 48.f },
 		[this]() { Scroll(WINDOW_WIDTH * PAGE_RATIO); });
 
 	for (Button* arrow : { m_leftBtn, m_rightBtn })
@@ -136,11 +142,11 @@ void UpgradeScene::RenderNodeInfo(HDC hdc, int id)
 	else state = std::format(L"가격 {}G 클릭해서 구매", gm->GetUpgradeCost(id));
 
 	UINT format = DT_LEFT | DT_VCENTER | DT_SINGLELINE;
-	Vec2 lineSize{ WINDOW_WIDTH - 24.f, 20.f };
-	float top = WINDOW_HEIGHT - BOTTOM_BAR_H;
-	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 16.f }, lineSize,
+	Vec2 lineSize{ WINDOW_WIDTH - 24.f, 14.f };
+	float top = WINDOW_HEIGHT - BOTTOM_BAR_H;	// 띠 위쪽 바느질 선(y+4~6) 아래로 두 줄
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 15.f }, lineSize,
 		std::format(L"{}  Lv {}/{}   {}", info.name, level, info.maxLevel, info.desc), PANEL_TEXT, format);
-	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 38.f }, lineSize, state, stateColor, format);
+	Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, top + 28.f }, lineSize, state, stateColor, format);
 }
 
 void UpgradeScene::OnRelease()
