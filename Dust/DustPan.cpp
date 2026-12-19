@@ -9,6 +9,7 @@
 #include "PopupText.h"
 #include "ScreenShake.h"
 #include "Rigidbody.h"
+#include "SoundManager.h"
 
 // DustPan 이미지 기준 몸통 영역 비율
 constexpr float BODY_W_RATIO = 200.f / 320.f;//몸통 폭 / 이미지 폭
@@ -19,6 +20,7 @@ constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
 constexpr float BONUS_MAX = 1.0f;//최대 보너스
 constexpr float BASE_MOVE_INTERVAL = 9.f;//쓰레받기 이동 쿨타임
 constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
+constexpr int CATCH_MANY_COUNT = 5;//한 번에 이만큼 이상 잡으면 후두둑 소리
 
 constexpr float MAGNET_BASE_RADIUS = 80.f;
 constexpr float MAGNET_POWER = 150.f;
@@ -185,6 +187,8 @@ void DustPan::CatchAllDust()
 	}
 	if (count == 0)
 		return;
+
+	GET_SINGLE(SoundManager)->Play(count >= CATCH_MANY_COUNT ? "pan_catch_many" : "pan_catch");
 
 	float rate = std::min(BONUS_PER_DUST * (count - 1), BONUS_MAX);
 	int bonus = (int)(total * rate);
