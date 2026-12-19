@@ -20,7 +20,7 @@ constexpr float STAGE_BUTTON_Y = WINDOW_HEIGHT / 2.f + 10.f;
 constexpr float SCROLL_LERP = 10.f;
 constexpr float ENDLESS_BUTTON_W = 240.f;
 constexpr float ENDLESS_BUTTON_H = 36.f;
-constexpr float ENDLESS_BUTTON_Y = WINDOW_HEIGHT - 40.f;
+constexpr float ENDLESS_BUTTON_Y = WINDOW_HEIGHT - 58.f;
 
 void StageSelectScene::Init()
 {

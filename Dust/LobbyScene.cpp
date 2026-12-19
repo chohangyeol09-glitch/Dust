@@ -8,17 +8,18 @@
 
 constexpr float MENU_BUTTON_W = 160.f;
 constexpr float MENU_BUTTON_H = 36.f;
-constexpr float MENU_BUTTON_GAP = 50.f;
-constexpr float MENU_TOP_Y = WINDOW_HEIGHT / 2.f - 20.f;
+constexpr float MENU_BUTTON_GAP = 48.f;	// 공책 줄 간격(24) x 2
+constexpr float MENU_X = 386.f + MENU_BUTTON_W / 2.f;	// 오른쪽 종이의 빨간 줄(x 374) 바로 옆
+constexpr float MENU_TOP_Y = 88.f;	// 왼쪽 글씨 첫 줄과 같은 높이에서 시작
 
 void LobbyScene::Init()
 {
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_main.wav");
 	AddObject<Background>(Layer::BackGround)->SetTexture(L"BG_Lobby");
 
-	Button* stageBtn = Button::Create(this, L"스테이지 선택", { WINDOW_WIDTH / 2.f, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* stageBtn = Button::Create(this, L"스테이지 선택", { MENU_X, MENU_TOP_Y }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"StageSelect"); });
-	Button* upgradeBtn = Button::Create(this, L"강화", { WINDOW_WIDTH / 2.f, MENU_TOP_Y + MENU_BUTTON_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
+	Button* upgradeBtn = Button::Create(this, L"강화", { MENU_X, MENU_TOP_Y + MENU_BUTTON_GAP }, { MENU_BUTTON_W, MENU_BUTTON_H },
 		[]() { GET_SINGLE(SceneManager)->LoadScene(L"Upgrade"); });
 
 	for (Button* button : { stageBtn, upgradeBtn })
