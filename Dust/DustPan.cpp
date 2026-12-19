@@ -20,7 +20,7 @@ constexpr float BONUS_PER_DUST = 0.2f;//먼지 한개당 추가 +20%
 constexpr float BONUS_MAX = 1.0f;//최대 보너스
 constexpr float BASE_MOVE_INTERVAL = 9.f;//쓰레받기 이동 쿨타임
 constexpr float POPUP_STAGGER = 0.05f;//점수 텍스트 사이 간격
-constexpr int CATCH_MANY_COUNT = 5;//한 번에 이만큼 이상 잡으면 후두둑 소리
+constexpr int CATCH_MANY_COUNT = 5;
 
 constexpr float MAGNET_BASE_RADIUS = 80.f;
 constexpr float MAGNET_POWER = 150.f;
