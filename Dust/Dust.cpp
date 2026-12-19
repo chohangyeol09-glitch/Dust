@@ -18,9 +18,12 @@ constexpr float MAX_SPEED = 1000.f;
 constexpr float TURN_TIME_MIN = 1.f;
 constexpr float TURN_TIME_MAX = 3.f;
 constexpr int SPLIT_COUNT = 2;
+constexpr float SPLIT_SPEED = 200.f;
+constexpr float SPLIT_OFFSET = 8.f;
 constexpr float FRAME_TIME = 0.1f;
-constexpr DustType SPLIT_CHILD = DustType::Normal;
+constexpr DustType SPLIT_CHILD = DustType::SplitSmall;
 constexpr float STAIN_SIZE = 24.f;
+constexpr float LOCKED_RADIUS = 10.f;
 
 // shadow: same shape as the current animation frame, drawn dark and see-through
 constexpr BYTE  SHADOW_ALPHA = 70;		// 0~255, lower = lighter
@@ -66,8 +69,11 @@ int Dust::GetAliveCount()
 void Dust::Setup(DustType type)
 {
 	m_info = &DustData::GetInfo(type);
-	SetSize({ m_info->size, m_info->size });
-	m_rigidbody->SetMass(m_info->mass);
+	GameManager* gm = GET_SINGLE(GameManager);
+	m_scale = gm->GetWorldScale();
+	SetSize(Vec2{ m_info->size, m_info->size } * m_scale);
+	m_speed = m_info->speed * m_scale * std::max(1.f + gm->GetStat(StatType::DustSpeed), 0.2f);
+	m_rigidbody->SetMass(m_info->mass * std::max(1.f + gm->GetStat(StatType::DustMass), 0.2f));
 	m_skillTimer = m_info->skillDelay;
 	SetupAnimation();
 	ChangeDirection();
@@ -92,7 +98,7 @@ void Dust::Update()
 
 void Dust::FixedUpdate(float dt)
 {
-	float force = m_info->speed * m_info->mass * AIR_DRAG;
+	float force = m_speed * m_rigidbody->GetMass() * AIR_DRAG;
 	m_rigidbody->AddForce(m_moveDir * force);
 
 	if (IsLocked())
@@ -152,15 +158,20 @@ void Dust::Split()
 	GET_SINGLE(SoundManager)->Play("split_" + std::to_string(Random::RangeInt(1, 4)));
 	Destroy();  
 	Vec2 pos = GetPos();
+	float angle = Random::Range(0.f, 2.f * PI);
 	for (int i = 0; i < SPLIT_COUNT; ++i)
-		Spawn(SPLIT_CHILD, pos);
+	{
+		Vec2 dir = Vec2::FromAngle(angle + 2.f * PI * i / SPLIT_COUNT);
+		Dust* child = Spawn(SPLIT_CHILD, pos + dir * (SPLIT_OFFSET * m_scale));
+		child->m_rigidbody->SetVelocity(dir * (SPLIT_SPEED * m_scale));
+	}
 }
 
 void Dust::LeaveStain()
 {
 	if (IsLocked())
 		return;
-	Stain::Spawn(GetPos(), STAIN_SIZE);
+	Stain::Spawn(GetPos(), STAIN_SIZE * m_scale);
 }
 
 void Dust::KeepInsidePan()
@@ -184,7 +195,7 @@ int Dust::Catch()
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = m_info->score + (int)gm->GetStat(StatType::BonusScore);
 	gm->AddScore(score);  
-	gm->EarnMoney(score * m_info->moneyRate);
+	gm->EarnMoney(m_info->score * m_info->moneyRate);
 	if (m_info->moneyRate > 1)
 		PopupText::Spawn(GetPos() + Vec2{ 0.f, -16.f }, L"GOLD x" + std::to_wstring(m_info->moneyRate), RGB(255, 215, 0), 0.f, true);
 	return score;
@@ -194,7 +205,7 @@ void Dust::Lock(DustPan* pan)
 {
 	m_pan = pan;
 	m_rigidbody->SetVelocity({ 0,0 });
-	m_collider->SetRadius(10.f);
+	m_collider->SetRadius(LOCKED_RADIUS * m_scale);
 	SetLayer(Layer::Default);
 	KeepInsidePan();
 }

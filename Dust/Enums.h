@@ -60,6 +60,7 @@ enum class DustType
 	Split,
 	Stain,
 	Golden,
+	SplitSmall,
 	END
 };
 
@@ -100,6 +101,10 @@ enum class StatType
 	GoldenChance,
 	DustPanSpeed,
 	RobotCount,
+	BroomGather,
+	QuotaRate,
+	DustSpeed,
+	DustMass,
 	END
 };
 

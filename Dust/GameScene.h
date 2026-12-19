@@ -28,8 +28,10 @@ private:
 	void RollAbilities();
 
 	void CreateTools();
+	void RefreshTools();
 	void UpdateRobotSkill();
 	bool CanUseRobot() const;
+	int GetTargetValue() const;
 	void SwapWeapon();
 	void UpdateWeaponSwap();
 	bool CanSwapWeapon() const;

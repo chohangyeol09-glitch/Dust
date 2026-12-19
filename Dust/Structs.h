@@ -30,6 +30,7 @@ struct StageInfo
 {
 	const wchar_t* bgTextureKey;
 	vector<RoundInfo> rounds;
+	float moneyRate = 1.f;
 };
 
 struct UpgradeNodeInfo
@@ -50,4 +51,6 @@ struct AbilityInfo
 	const wchar_t* name;
 	StatType stat;
 	float value;
+	StatType stat2 = StatType::END;
+	float value2 = 0.f;
 };

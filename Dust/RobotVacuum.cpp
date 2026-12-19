@@ -7,8 +7,9 @@
 #include "ResourceManager.h"
 #include "Dust.h"
 #include "Wall.h"
+#include "PopupText.h"
 
-constexpr float BASE_DURATION = 8.f;
+constexpr float BASE_DURATION = 3.f;
 constexpr float BASE_SPEED = 150.f;
 constexpr float BASE_SIZE = 32.f;
 
@@ -30,13 +31,14 @@ RobotVacuum* RobotVacuum::Spawn(Vec2 pos, Vec2 dir)
 		return nullptr;
 
 	GameManager* gm = GET_SINGLE(GameManager);
-	float size = BASE_SIZE * (1.f + gm->GetStat(StatType::RobotSize));
+	float scale = gm->GetWorldScale();
+	float size = BASE_SIZE * scale * (1.f + gm->GetStat(StatType::RobotSize));
 
 	RobotVacuum* robot = scene->AddObject<RobotVacuum>(Layer::Skill);
 	robot->SetPos(pos);
 	robot->SetSize({ size, size });
 	robot->m_dir = dir.Normalized();
-	robot->m_speed = BASE_SPEED * (1.f + gm->GetStat(StatType::RobotSpeed));
+	robot->m_speed = BASE_SPEED * scale * (1.f + gm->GetStat(StatType::RobotSpeed));
 	robot->m_timeLeft = BASE_DURATION + gm->GetStat(StatType::RobotDuration);
 	return robot;
 }
@@ -79,7 +81,11 @@ void RobotVacuum::OnCollisionEnter(Collider* other)
 		return;
 	}
 	if (Dust* dust = dynamic_cast<Dust*>(owner))
-		dust->Catch();
+	{
+		int score = dust->Catch();
+		if (score > 0)
+			PopupText::Spawn(dust->GetPos(), L"+" + std::to_wstring(score), RGB(255, 220, 80));
+	}
 }
 
 void RobotVacuum::Render(HDC hdc)

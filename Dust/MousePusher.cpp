@@ -13,10 +13,11 @@
 constexpr float BASE_PUSH_RADIUS = 16.f;
 constexpr float BASE_DRIBBLE_RADIUS = 40.f;
 constexpr float BASE_PUSH_POWER = 200.f;
-constexpr float BASE_PULL_POWER = 80.f;
+constexpr float BASE_PULL_POWER = 26.5f;
+constexpr float PULL_UPGRADE_RATE = 2.8f;//빗자루 힘 업그레이드가 당기는 힘에 적용되는 배율
 constexpr float BASE_DAMPING = 10.f;
-constexpr float BASE_VACUUM_RANGE = 36.f;
-constexpr float BASE_VACUUM_POWER = 1.8f;
+constexpr float BASE_VACUUM_RANGE = 72.f;
+constexpr float BASE_VACUUM_POWER = 3.6f;
 constexpr float BASE_VACUUM_COOLDOWN = 5.f;
 
 //이펙트 기본값
@@ -45,6 +46,8 @@ MousePusher::MousePusher()
 		->SetEndEvent([this]() { m_animator->Play(L"Idle"); });
 
 	m_animator->Play(L"Idle");
+	if (GET_SINGLE(GameManager)->HasUpgrade(StatType::BroomGather))
+		m_mode = BroomMode::Dribble;
 	RefreshStats();
 }
 
@@ -71,8 +74,9 @@ void MousePusher::Update()
 		{
 			m_dustFxTimer = Random::Range(DUST_FX_INTERVAL_MIN, DUST_FX_INTERVAL_MAX);
 
-			Vec2 offset = Random::Direction() * Random::Range(0.f, DUST_FX_RADIUS);
-			float size = Random::Range(DUST_FX_SIZE_MIN, DUST_FX_SIZE_MAX);
+			float world = GET_SINGLE(GameManager)->GetWorldScale();
+			Vec2 offset = Random::Direction() * (Random::Range(0.f, DUST_FX_RADIUS) * world);
+			float size = world * Random::Range(DUST_FX_SIZE_MIN, DUST_FX_SIZE_MAX);
 			Effect::Spawn(EffectType::BroomEffect, GetPos() + offset, { size, size });
 		}
 	}
@@ -117,8 +121,9 @@ void MousePusher::OnCollisionStay(Collider* other)
 
 		Vec2 vel = rb->GetVelocity();
 		float along = vel.Dot(dir);
-		if (along < m_pushPower)
-			rb->SetVelocity(vel + dir * (m_pushPower - along));
+		float pushSpeed = m_pushPower / std::sqrt(rb->GetMass());
+		if (along < pushSpeed)
+			rb->SetVelocity(vel + dir * (pushSpeed - along));
 	}
 	else
 	{
@@ -144,20 +149,21 @@ void MousePusher::RefreshStats()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 
-	float radius = 1.f + gm->GetStat(StatType::BroomRadius);
+	float world = gm->GetWorldScale();
+	float radius = world * (1.f + gm->GetStat(StatType::BroomRadius));
 	m_pushRadius = BASE_PUSH_RADIUS * radius;
 	m_dribbleRadius = BASE_DRIBBLE_RADIUS * radius;
 
-	m_pushPower = BASE_PUSH_POWER * (1.f + gm->GetStat(StatType::BroomPower));
+	m_pushPower = BASE_PUSH_POWER * world * (1.f + gm->GetStat(StatType::BroomPower));
 
-	float pull = 1.f + gm->GetStat(StatType::BroomPower);
+	float pull = 1.f + gm->GetStat(StatType::BroomPower) * PULL_UPGRADE_RATE;
 	m_pullPower = BASE_PULL_POWER * pull;
-	m_damping = BASE_DAMPING * std::sqrt(pull);
+	m_damping = BASE_DAMPING;
 
 	float rate = std::max(1.f + gm->GetStat(StatType::SkillCooldown), 0.2f);
 	m_vacuumSkill->SetCooldown(BASE_VACUUM_COOLDOWN * rate);
 	m_vacuumSkill->SetUnlocked(gm->HasUpgrade(StatType::UnlockVacuum));
-	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * (1.f + gm->GetStat(StatType::VacuumRadius)));
+	m_vacuumSkill->SetRange(BASE_VACUUM_RANGE * world * (1.f + gm->GetStat(StatType::VacuumRadius)));
 	m_vacuumSkill->SetPower(BASE_VACUUM_POWER * (1.f + gm->GetStat(StatType::VacuumPower)));
 
 	SetMode(m_mode);

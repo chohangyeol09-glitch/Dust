@@ -37,7 +37,7 @@ constexpr int BASE_ABILITY_COUNT = 3;
 constexpr float ABILITY_GAP = 150.f;
 constexpr float ABILITY_TITLE_Y = 120.f;
 constexpr float ABILITY_TITLE_H = 36.f;
-constexpr float ROBOT_COOLDOWN = 2.f;
+constexpr float ROBOT_COOLDOWN = 8.f;
 constexpr float ROBOT_MIN_COOLDOWN = 1.f;
 constexpr float ROBOT_SPREAD_DEG = 25.f;
 constexpr float SWAP_COOLDOWN = 1.f;
@@ -46,6 +46,8 @@ constexpr float SLOT_GAP = 44.f;
 constexpr float SLOT_MARGIN = 8.f;
 constexpr float SLOT_KEY_H = 14.f;
 constexpr BYTE SLOT_ALPHA = 90;
+constexpr float TOOL_W = 32.f;
+constexpr float TOOL_H = 48.f;
 
 static void DrawSkillSlot(HDC hdc, Vec2 pos, const wstring& iconKey, const wstring& keyText, float ratio)
 {
@@ -131,11 +133,13 @@ void GameScene::OnRender(HDC hdc)
 			std::format(L"남은 시간 {}초", seconds));
 
 		int score = GET_SINGLE(GameManager)->GetRoundScore();
-		int target = m_round->targetValue;
+		int target = GetTargetValue();
 		float quotaRatio = (target > 0) ? (float)score / target : 1.f;
 		BrushType quotaFill = (score >= target) ? BrushType::Green : BrushType::Yellow;
 		Utils::DrawBar(hdc, { WINDOW_WIDTH / 2.f, QUOTA_BAR_Y }, { BAR_W, BAR_H }, quotaRatio, quotaFill,
-			std::format(L"{} / {}", score, target));
+			GET_SINGLE(GameManager)->IsEndless()
+			? std::format(L"{}라운드  {} / {}", GET_SINGLE(GameManager)->GetRoundIndex() + 1, score, target)
+			: std::format(L"{} / {}", score, target));
 
 		RenderSkillSlots(hdc);
 	}
@@ -251,7 +255,7 @@ void GameScene::StartRound()
 		stain->Destroy();
 	for (const DustSpawnInfo& spawn : m_round->spawns)
 	{
-		float radius = DustData::GetInfo(spawn.type).size / 2.f;
+		float radius = DustData::GetInfo(spawn.type).size * gm->GetWorldScale() / 2.f;
 		for (int i = 0; i < spawn.count; ++i)
 			Dust::Spawn(spawn.type, GetRandomSpawnPos(radius));
 	}
@@ -299,13 +303,15 @@ void GameScene::EndRound()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 	int score = gm->GetRoundScore();
-	int targetValue = m_round->targetValue;
+	int targetValue = GetTargetValue();
 
 	Time::SetScale(0.f);
 
 	if (score < targetValue)
 	{
 		GET_SINGLE(SoundManager)->Play("round_fail");
+		if (gm->IsEndless())
+			gm->RecordEndless();
 		ShowResult(L"실패", RGB(176, 50, 62));
 		gm->ResetRun();
 		return;
@@ -332,7 +338,9 @@ void GameScene::ShowResult(const wstring& title, COLORREF titleColor)
 	m_resultPanel->SetTitle(title);
 	m_resultPanel->SetTitleColor(titleColor);
 	m_resultPanel->SetLines({
-		std::format(L"진행한 라운드: {} / {}", gm->GetRoundIndex() + 1, gm->GetRoundCount()),
+		gm->IsEndless()
+		? std::format(L"도달 라운드: {} (최고 {})", gm->GetRoundIndex() + 1, gm->GetEndlessBest())
+		: std::format(L"진행한 라운드: {} / {}", gm->GetRoundIndex() + 1, gm->GetRoundCount()),
 		std::format(L"획득한 골드: {}", gm->GetRunMoney()),
 		});
 	m_resultPanel->SetActive(true);
@@ -345,8 +353,6 @@ void GameScene::OnAbilitySelected(int abilityId)
 	GameManager* gm = GET_SINGLE(GameManager);
 	gm->AddAbility(abilityId);
 	GET_SINGLE(SoundManager)->Play("card_pick");
-	m_pan->RefreshStats();
-	m_pusher->RefreshStats();
 
 	for (Button* button : m_abilityButtons)
 		button->SetActive(false);
@@ -356,6 +362,7 @@ void GameScene::OnAbilitySelected(int abilityId)
 	RobotVacuum::DestroyAll();
 
 	gm->NextRound();
+	RefreshTools();
 	StartRound();
 }
 
@@ -375,12 +382,21 @@ void GameScene::CreateTools()
 
 	m_pusher = AddObject<MousePusher>(Layer::Player);
 	m_pusher->SetPos(Input::GetMousePos());
-	m_pusher->SetSize({ 32.f, 48.f });
 
 	m_mop = AddObject<Mop>(Layer::Player);
 	m_mop->SetPos(Input::GetMousePos());
-	m_mop->SetSize({ 32.f, 48.f });
 	m_mop->SetActive(false);
+
+	RefreshTools();
+}
+
+void GameScene::RefreshTools()
+{
+	Vec2 size = Vec2{ TOOL_W, TOOL_H } * GET_SINGLE(GameManager)->GetWorldScale();
+	m_pusher->SetSize(size);
+	m_mop->SetSize(size);
+	m_pan->RefreshStats();
+	m_pusher->RefreshStats();
 }
 
 void GameScene::UpdateRobotSkill()
@@ -406,6 +422,12 @@ void GameScene::UpdateRobotSkill()
 	float rate = 1.f + GET_SINGLE(GameManager)->GetStat(StatType::SkillCooldown);  
 	m_robotCooldown = std::max(ROBOT_COOLDOWN * rate, ROBOT_MIN_COOLDOWN);
 	m_robotCooldownMax = m_robotCooldown;
+}
+
+int GameScene::GetTargetValue() const
+{
+	float rate = std::max(1.f + GET_SINGLE(GameManager)->GetStat(StatType::QuotaRate), 0.1f);
+	return std::max((int)(m_round->targetValue * rate + 0.5f), 1);
 }
 
 bool GameScene::CanUseRobot() const
@@ -440,9 +462,10 @@ void GameScene::SwapWeapon()
 
 void GameScene::RollAbilities()
 {
-	vector<int> pool(AbilityData::GetCount());
-	for (int i = 0; i < (int)pool.size(); ++i)
-		pool[i] = i;
+	vector<int> pool;
+	for (int i = 0; i < AbilityData::GetCount(); ++i)
+		if (!GET_SINGLE(GameManager)->IsAbilityMaxed(i))
+			pool.push_back(i);
 
 	for (int i = 0; i < (int)m_abilityButtons.size(); ++i)
 	{

@@ -63,7 +63,7 @@ void DustPan::PullDust()
 			continue;
 
 		float t = 1.f - dist / m_magnetRadius;
-		float power = MAGNET_POWER * (0.5f + 0.5f * t);
+		float power = MAGNET_POWER * GET_SINGLE(GameManager)->GetWorldScale() * (0.5f + 0.5f * t);
 		rb->AddForce(toPan / dist * power * rb->GetMass());
 	}
 }
@@ -133,13 +133,14 @@ void DustPan::RefreshStats()
 {
 	GameManager* gm = GET_SINGLE(GameManager);
 	float scale = 1.f + gm->GetStat(StatType::DustPanSize);
-	SetSize(m_size * scale);
+	float world = gm->GetWorldScale();
+	SetSize(m_size * (scale * world));
 	UpdateCollider();
 
 	m_moveInterval = BASE_MOVE_INTERVAL * std::max(1.f + gm->GetStat(StatType::DustPanSpeed), 0.2f);
 
 	m_magnet = gm->HasUpgrade(StatType::MagnetDustPan);
-	m_magnetRadius = MAGNET_BASE_RADIUS * (1.f + gm->GetStat(StatType::MagnetRadius));
+	m_magnetRadius = MAGNET_BASE_RADIUS * world * (1.f + gm->GetStat(StatType::MagnetRadius));
 }
 
 void DustPan::Update()
@@ -167,6 +168,7 @@ void DustPan::CatchAllDust()
 {
 	int count = 0;
 	int total = 0;
+	int baseTotal = 0;
 
 	for (Dust* dust : Dust::GetAll())
 	{
@@ -176,6 +178,7 @@ void DustPan::CatchAllDust()
 		Vec2 pos = dust->GetPos();
 		int score = dust->Catch();
 		total += score;
+		baseTotal += dust->GetBaseScore();
 
 		PopupText::Spawn(pos, L"+" + std::to_wstring(score), RGB(255, 220, 80), count * POPUP_STAGGER);
 		++count;
@@ -189,7 +192,7 @@ void DustPan::CatchAllDust()
 	{
 		GameManager* gm = GET_SINGLE(GameManager);
 		gm->AddScore(bonus);
-		gm->EarnMoney(bonus);
+		gm->EarnMoney((int)(baseTotal * rate));
 		PopupText::Spawn(GetBodyCenter() + Vec2{ 0.f, -20.f },
 			L"BONUS +" + std::to_wstring(bonus), RGB(255, 90, 60),
 			count * POPUP_STAGGER + 0.1f, true);

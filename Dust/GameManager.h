@@ -13,9 +13,17 @@ public:
 	const StageInfo* GetCurrentStage() const;
 	const RoundInfo* GetCurrentRoundInfo() const;
 	bool IsLastRound() const;
-	void NextRound() { ++m_roundIndex; }
+	void NextRound();
+
+	static constexpr int ENDLESS_STAGE_INDEX = -2;
+	bool IsEndless() const { return m_stageIndex == ENDLESS_STAGE_INDEX; }
+	bool IsEndlessUnlocked() const;
+	float GetWorldScale() const;
+	void RecordEndless() { m_endlessBest = std::max(m_endlessBest, m_roundIndex + 1); }
+	int GetEndlessBest() const { return m_endlessBest; }
 
 	void AddAbility(int abilityId);
+	bool IsAbilityMaxed(int abilityId) const;
 	const vector<int>& GetAbilities() const { return m_abilities; }
 
 	void ResetRoundScore() { m_roundScore = 0; }
@@ -39,8 +47,12 @@ public:
 	float GetStat(StatType stat) const;
 	bool HasUpgrade(StatType stat) const { return GetStat(stat) > 0.f; }
 private:
+	void AddRunStat(StatType stat, float value);
+private:
 	int m_stageIndex = -1;
 	int m_roundIndex = 0;
+	RoundInfo m_endlessRound = {};
+	int m_endlessBest = 0;
 	vector<int> m_abilities;
 	int m_roundScore = 0;
 	int m_money = 0;

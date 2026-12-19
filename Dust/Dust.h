@@ -21,6 +21,7 @@ public:
 
 	void Setup(DustType type);
 	int Catch();
+	int GetBaseScore() const { return m_info->score; }
 
 	void Lock(DustPan* pan);
 	bool IsLocked() const { return m_pan != nullptr; }
@@ -36,6 +37,8 @@ private:
 	Rigidbody* m_rigidbody = nullptr;
 	Vec2  m_moveDir;
 	float m_turnTimer = 0.f;
+	float m_speed = 0.f;
+	float m_scale = 1.f;
 	Animator* m_animator = nullptr;
 	float m_skillTimer = 0.f;
 	inline static vector<Dust*> s_all;

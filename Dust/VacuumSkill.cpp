@@ -37,6 +37,6 @@ void VacuumSkill::Activate()
 			continue;
 
 		if (Rigidbody* rb = dust->GetComponent<Rigidbody>())
-			rb->SetVelocity(toCenter * m_power);
+			rb->SetVelocity(toCenter * (m_power / std::sqrt(rb->GetMass())));
 	}
 }
